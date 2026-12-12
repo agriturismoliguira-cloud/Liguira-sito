@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agriturismo Li Guira — Stio, Cilento</title>
+<meta name="claude:search" content="Anteprima del nuovo sito di un agriturismo in un casale di pietra tra gli ulivi nel Cilento. Pagina scura con foto a tutta larghezza, alloggi, esperienze, adozione di un ulivo, colazione, recensioni degli ospiti e pulsanti di prenotazione e WhatsApp. Sito vetrina per strutture ricettive rurali.">
+<meta name="robots" content="noindex">
+<meta name="description" content="Un casale in pietra tra gli ulivi di Stio, nel Parco Nazionale del Cilento. Sei alloggi, silenzio, cervi e volpi al tramonto.">
+<meta name="theme-color" content="#16120f">
+<meta property="og:title" content="Agriturismo Li Guira — Il lusso del vuoto">
+<meta property="og:description" content="Un casale in pietra tra gli ulivi di Stio, nel cuore del Cilento.">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --notte:#16120f; --pietra:#221c17; --pietra-2:#2d251e; --cenere:#8f8172;
+  --lino:#ece3d4; --lino-2:#cfc4b3; --brace:#d2733a; --brace-2:#e89a5c; --ulivo:#8a9466;
+  --serif:'Fraunces',Georgia,serif; --sans:'Archivo',system-ui,sans-serif;
+  --w:1180px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--notte);color:var(--lino);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+.eyebrow{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--brace)}
+h1,h2,h3{font-family:var(--serif);font-weight:350;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(34px,5vw,58px);margin:14px 0 22px}
+h2 em,h1 em{font-style:italic;color:var(--brace-2);font-weight:300}
+.lead{font-size:19px;color:var(--lino-2);max-width:56ch}
+section{padding:110px 0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:16px 26px;border-radius:2px;transition:.25s}
+.btn-brace{background:var(--brace);color:#1a110b}
+.btn-brace:hover{background:var(--brace-2)}
+.btn-ghost{border:1px solid rgba(236,227,212,.4);color:var(--lino)}
+.btn-ghost:hover{border-color:var(--lino);background:rgba(236,227,212,.06)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s}
+nav.solid{background:rgba(22,18,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(236,227,212,.08)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:var(--serif);font-size:24px;text-decoration:none;letter-spacing:.01em}
+.logo span{font-style:italic;color:var(--brace-2)}
+.links{display:flex;gap:30px;align-items:center}
+.links a{text-decoration:none;font-size:14px;color:var(--lino-2)}
+.links a:hover{color:var(--lino)}
+.links .btn{padding:11px 18px;font-size:12px;color:#1a110b}
+@media(max-width:860px){.links a:not(.btn){display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:0 0 9vh;overflow:hidden}
+.hero-media{position:absolute;inset:0}
+.hero-media img,.hero-media video{width:100%;height:100%;object-fit:cover}
+.hero-media img{animation:drift 30s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.05)}to{transform:scale(1.16) translate(-2%,1%)}}
+.hero-media video{display:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,18,15,.55) 0%,rgba(22,18,15,.15) 35%,rgba(22,18,15,.85) 85%,var(--notte) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero .eyebrow{color:var(--brace-2);text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.hero p,.rating{text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.hero h1{font-size:clamp(52px,9vw,120px);max-width:11ch;margin:18px 0 22px}
+.hero p{font-size:clamp(17px,2vw,21px);color:var(--lino-2);max-width:46ch;margin-bottom:34px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.rating{display:inline-flex;align-items:center;gap:10px;margin-top:34px;font-size:14px;color:var(--lino-2)}
+.rating b{color:var(--brace-2);letter-spacing:2px;font-weight:400}
+@media(max-width:700px){
+  .hero-media img{display:none}
+  .hero-media video{display:block}
+}
+
+/* vuoto */
+.vuoto{background:var(--notte)}
+.vuoto-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:50px}
+.vuoto ul{list-style:none}
+.vuoto li{font-family:var(--serif);font-size:clamp(24px,3vw,34px);line-height:1.5;font-weight:300}
+.senza li{color:#5c5249;text-decoration:line-through;text-decoration-color:rgba(210,115,58,.7);text-decoration-thickness:1px}
+.con li{color:var(--lino)}
+.con li::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--brace);margin:0 16px 6px 0;box-shadow:0 0 14px var(--brace)}
+.col-label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--cenere);margin-bottom:18px}
+@media(max-width:760px){.vuoto-grid{grid-template-columns:1fr;gap:40px}}
+
+/* casa */
+.casa{background:var(--pietra)}
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:center}
+.split img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;border-top:1px solid rgba(236,227,212,.12);padding-top:28px}
+.facts strong{display:block;font-family:var(--serif);font-size:38px;font-weight:300;color:var(--brace-2)}
+.facts span{font-size:14px;color:var(--cenere)}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:40px}}
+
+/* dettagli */
+.dettagli{padding:0;display:grid;grid-template-columns:1fr 1.4fr 1fr 1.4fr;height:62vh;min-height:380px}
+.dettagli figure{position:relative;overflow:hidden}
+.dettagli img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.dettagli figure:hover img{transform:scale(1.05)}
+.dettagli figcaption{position:absolute;left:18px;bottom:16px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+@media(max-width:760px){.dettagli{grid-template-columns:1fr 1fr;height:auto}.dettagli figure{aspect-ratio:1}}
+
+/* alloggi */
+.alloggi-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:50px}
+.grid-alloggi{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:var(--pietra);border-radius:2px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:4/3;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .9s}
+.card:hover img{transform:scale(1.05)}
+.card .body{padding:22px 22px 26px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card h3{font-size:28px}
+.card .pax{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--brace-2);white-space:nowrap}
+.card p{padding:0 22px 26px;margin-top:-12px;color:var(--cenere);font-size:15px}
+@media(max-width:900px){.grid-alloggi{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid-alloggi{grid-template-columns:1fr}}
+
+/* esperienze */
+.esperienze{background:var(--pietra)}
+.exp{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:50px}
+.exp article{position:relative;aspect-ratio:3/4.4;overflow:hidden;border-radius:2px;background:#000}
+.exp img{width:100%;height:100%;object-fit:cover;opacity:.78;transition:transform 1s,opacity .4s}
+.exp article:hover img{transform:scale(1.05);opacity:.6}
+.exp .txt{position:absolute;inset:auto 0 0 0;padding:24px;background:linear-gradient(transparent,rgba(10,8,6,.92))}
+.exp h3{font-size:26px;margin-bottom:6px}
+.exp p{font-size:14px;color:var(--lino-2)}
+@media(max-width:900px){.exp{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.exp{grid-template-columns:1fr}.exp article{aspect-ratio:4/3.6}}
+
+/* adotta */
+.adotta{position:relative;overflow:hidden}
+.adotta .split{grid-template-columns:1fr 1.1fr}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.reels video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:2px;background:var(--pietra)}
+.reels video:nth-child(2){transform:translateY(40px)}
+@media(max-width:860px){.adotta .split{grid-template-columns:1fr}.reels video:nth-child(2){transform:none}}
+
+/* colazione */
+.colazione{background:var(--lino);color:#2a211a}
+.colazione .eyebrow{color:#a9541f}
+.colazione h2 em{color:#a9541f}
+.colazione .lead{color:#5a4c3f}
+.colazione .split img{aspect-ratio:4/3}
+
+/* voci */
+.voci{background:var(--notte)}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:50px}
+blockquote{border-top:1px solid rgba(210,115,58,.5);padding-top:24px}
+blockquote p{font-family:var(--serif);font-size:23px;font-weight:300;line-height:1.4;font-style:italic}
+blockquote cite{display:block;margin-top:16px;font-style:normal;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--cenere)}
+.big-rating{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.big-rating strong{font-family:var(--serif);font-size:96px;font-weight:300;color:var(--brace-2);line-height:1}
+@media(max-width:860px){.quotes{grid-template-columns:1fr}}
+
+/* stagione + contatti */
+.finale{position:relative;padding:150px 0 120px;text-align:center;overflow:hidden}
+.finale>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.finale::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(22,18,15,.35),var(--notte) 80%)}
+.finale .wrap{position:relative;z-index:2}
+.finale h2{max-width:16ch;margin-left:auto;margin-right:auto}
+.finale .lead{margin:0 auto 36px}
+.finale .cta{justify-content:center}
+footer{border-top:1px solid rgba(236,227,212,.08);padding:50px 0;font-size:14px;color:var(--cenere)}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--lino)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hero-media img{animation:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="#">Li <span>Guira</span></a>
+    <div class="links">
+      <a href="#casa">La casa</a>
+      <a href="#alloggi">Alloggi</a>
+      <a href="#esperienze">Esperienze</a>
+      <a href="#ospiti">Ospiti</a>
+      <a class="btn btn-brace" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener">Prenota</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-media">
+    <img src="img/hero.jpg" alt="Il casale di Li Guira tra boschi e uliveti, visto dall'alto">
+    <video src="video/hero-v.mp4" poster="img/hero-v.jpg" autoplay muted loop playsinline></video>
+  </div>
+  <div class="wrap">
+    <div class="eyebrow">Agriturismo · Stio · Parco Nazionale del Cilento</div>
+    <h1>Il lusso del <em>vuoto.</em></h1>
+    <p>Un casale in pietra del Cinquecento tra gli ulivi, lontano da tutto quello che fa rumore. Sei alloggi, una valle intera di silenzio.</p>
+    <div class="cta">
+      <a class="btn btn-brace" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener">Verifica disponibilità</a>
+      <a class="btn btn-ghost" href="https://wa.me/393201464485" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
+    </div>
+    <div class="rating"><b>★★★★★</b> 5,0 su Google · 31 recensioni</div>
+  </div>
+</header>
+
+<section class="vuoto">
+  <div class="wrap">
+    <div class="eyebrow rv">Cosa (non) troverai</div>
+    <h2 class="rv">Abbiamo tolto il superfluo.<br><em>È rimasto l'essenziale.</em></h2>
+    <div class="vuoto-grid">
+      <div class="rv">
+        <div class="col-label">Non troverai</div>
+        <ul class="senza">
+          <li>Traffico e clacson</li>
+          <li>Animazione e musica a palla</li>
+          <li>Ombrelloni in fila</li>
+          <li>Luci che coprono le stelle</li>
+        </ul>
+      </div>
+      <div class="rv">
+        <div class="col-label">Troverai</div>
+        <ul class="con">
+          <li>Silenzio, giorno e notte</li>
+          <li>Cervi e volpi al tramonto</li>
+          <li>L'olio del nostro uliveto</li>
+          <li>Un cielo pieno di stelle</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="casa" id="casa">
+  <div class="wrap split">
+    <div class="rv">
+      <div class="eyebrow">La casa</div>
+      <h2>Pietra, legno e <em>cinque secoli</em> di storia.</h2>
+      <p class="lead">Li Guira è un casale del XVI secolo in Contrada Cannavali, sopra Stio, restaurato con materiali naturali: muri in pietra, travi a vista, cotto e maioliche. Intorno solo uliveti, boschi e montagne.</p>
+      <div class="facts">
+        <div><strong>6</strong><span>alloggi indipendenti</span></div>
+        <div><strong>2–9</strong><span>ospiti per alloggio</span></div>
+        <div><strong>XVI</strong><span>secolo, il casale</span></div>
+      </div>
+    </div>
+    <img class="rv" src="img/casale.jpg" alt="La facciata in pietra del casale con la scala esterna" loading="lazy">
+  </div>
+</section>
+
+<div class="dettagli">
+  <figure><img src="img/orologio.jpg" alt="Orologio d'epoca sul camino" loading="lazy"><figcaption>Dettagli</figcaption></figure>
+  <figure><img src="img/camino.jpg" alt="Poltrone davanti al camino in cotto" loading="lazy"><figcaption>Il camino</figcaption></figure>
+  <figure><img src="img/maioliche.jpg" alt="Bagno con maioliche colorate e pavimento in cotto" loading="lazy"><figcaption>Maioliche</figcaption></figure>
+  <figure><img src="img/lattiera.jpg" alt="Lattiera d'epoca con cuore in rilievo" loading="lazy"><figcaption>Oggetti di casa</figcaption></figure>
+</div>
+
+<section id="alloggi">
+  <div class="wrap">
+    <div class="alloggi-head">
+      <div class="rv">
+        <div class="eyebrow">Alloggi</div>
+        <h2>Sei modi di <em>restare.</em></h2>
+      </div>
+      <p class="lead rv">Dalla stanza per due all'intera ala per famiglie e gruppi di amici. Ognuno con il suo ingresso e il suo bagno.</p>
+    </div>
+    <div class="grid-alloggi">
+      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/fienile.jpg" alt="Il Fienile" loading="lazy"></div><div class="body"><h3>Il Fienile</h3><span class="pax">2 ospiti</span></div><p>Il rifugio per due, sotto le travi del vecchio fienile.</p></a>
+      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/nido.jpg" alt="Il Nido" loading="lazy"></div><div class="body"><h3>Il Nido</h3><span class="pax">2 ospiti</span></div><p>Soggiorno con camino, angolo cottura e vista sugli ulivi.</p></a>
+      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/gardenia.jpg" alt="La Gardenia" loading="lazy"></div><div class="body"><h3>La Gardenia</h3><span class="pax">4 ospiti</span></div><p>Travi in legno, cucina e porta-finestra sul giardino.</p></a>
+      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/casale.jpg" alt="Il Casale" loading="lazy"></div><div class="body"><h3>Il Casale</h3><span class="pax">4 ospiti</span></div><p>Nel cuore della casa in pietra, per famiglie o due coppie.</p></a>
+      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/ulivo.jpg" alt="L'Ulivo" loading="lazy"></div><div class="body"><h3>L'Ulivo</h3><span class="pax">7 ospiti</span></div><p>Più camere e più bagni, per stare insieme senza stare stretti.</p></a>
+      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/quercia.jpg" alt="La Quercia" loading="lazy"></div><div class="body"><h3>La Quercia</h3><span class="pax">9 ospiti</span></div><p>Il Nido e L'Ulivo uniti: un'ala intera per gruppi.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="esperienze" id="esperienze">
+  <div class="wrap">
+    <div class="eyebrow rv">Esperienze</div>
+    <h2 class="rv">Il Cilento, <em>vissuto da dentro.</em></h2>
+    <p class="lead rv">Niente pacchetti turistici: quello che facciamo noi, condiviso con chi è ospite.</p>
+    <div class="exp">
+      <article class="rv"><img src="img/terrazza.jpg" alt="Tavola apparecchiata all'aperto con vista" loading="lazy"><div class="txt"><h3>Aperitivo al tramonto</h3><p>Prodotti del territorio, la valle che cambia colore.</p></div></article>
+      <article class="rv"><img src="img/uliveto.jpg" alt="Uliveto con le montagne sullo sfondo" loading="lazy"><div class="txt"><h3>Lo Zainetto del Mugnaio</h3><p>Il kit per il trekking fino al fiume e ai vecchi mulini.</p></div></article>
+      <article class="rv"><img src="img/panorama.jpg" alt="Colline e boschi del Cilento" loading="lazy"><div class="txt"><h3>E-bike</h3><p>Borghi, crinali e strade bianche, senza fatica in salita.</p></div></article>
+      <article class="rv"><img src="img/fusilli.jpg" alt="Fusilli cilentani fatti a mano col ferretto" loading="lazy"><div class="txt"><h3>Mani in pasta</h3><p>Fusilli cilentani fatti a mano, col ferretto.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="adotta">
+  <div class="wrap split">
+    <div class="rv">
+      <div class="eyebrow">Adotta un ulivo</div>
+      <h2>Un albero tuo, <em>tutto l'anno.</em></h2>
+      <p class="lead">Una targhetta col tuo nome sul tuo ulivo, le sue foto durante l'anno e 9 litri di Ostium, il nostro olio extravergine, raccolto e molito nella stessa notte. In più, il 10% di sconto sul tuo prossimo soggiorno.</p>
+      <p style="margin-top:30px"><a class="btn btn-ghost" href="https://wa.me/393201464485?text=Ciao%2C%20vorrei%20informazioni%20su%20Adotta%20un%20ulivo" target="_blank" rel="noopener">Scopri come funziona</a></p>
+    </div>
+    <div class="reels rv">
+      <video src="video/caduta.mp4" poster="img/hero-v.jpg" muted loop playsinline autoplay preload="none"></video>
+      <video src="video/molitura.mp4" muted loop playsinline autoplay preload="none"></video>
+      <video src="video/olio.mp4" muted loop playsinline autoplay preload="none"></video>
+    </div>
+  </div>
+</section>
+
+<section class="colazione">
+  <div class="wrap split">
+    <img class="rv" src="img/colazione.jpg" alt="Vassoio della colazione con cornetti, pane tostato, yogurt, frutta e marmellate fatte in casa" loading="lazy">
+    <div class="rv">
+      <div class="eyebrow">Colazione</div>
+      <h2>Il giorno comincia <em>lento.</em></h2>
+      <p class="lead">Cornetti, pane tostato, yogurt con frutta e frutta secca, spremuta e marmellate di fichi e more. Su richiesta, ogni mattina.</p>
+    </div>
+  </div>
+</section>
+
+<section class="voci" id="ospiti">
+  <div class="wrap">
+    <div class="big-rating rv"><strong>5,0</strong><div><div class="eyebrow">Dicono di noi</div><p class="lead">31 recensioni su Google, tutte da 4 o 5 stelle.</p></div></div>
+    <div class="quotes">
+      <blockquote class="rv"><p>«Super rilassante, immersi letteralmente nella natura incontaminata, incontri super ravvicinati con cervi e volpi.»</p><cite>Paola B. · Google</cite></blockquote>
+      <blockquote class="rv"><p>«Perfetta per chi cerca tranquillità, silenzio e relax.»</p><cite>Marco C. · Google</cite></blockquote>
+      <blockquote class="rv"><p>«Tutto molto pulito, con arredamento nuovo, curato e davvero molto bello.»</p><cite>Moira F. · Google</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="finale" id="contatti">
+  <img src="img/giardino.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <div class="eyebrow rv">Stagione 2027 · dal 3 aprile ai primi di novembre</div>
+    <h2 class="rv">Vieni a sentire <em>il silenzio.</em></h2>
+    <p class="lead rv">Contrada Cannavali, Stio (SA). Ai primi di novembre c'è la Festa della castagna: è il ponte che va via per primo.</p>
+    <div class="cta rv">
+      <a class="btn btn-brace" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener">Prenota il tuo soggiorno</a>
+      <a class="btn btn-ghost" href="https://wa.me/393201464485" target="_blank" rel="noopener">WhatsApp +39 320 146 4485</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><span class="logo">Li <span>Guira</span></span><br>Agriturismo · Contrada Cannavali, 84075 Stio (SA)</div>
+    <div><a href="https://www.google.com/maps/place/?q=place_id:ChIJ74JvErpNORMRMhG416fkG_o" target="_blank" rel="noopener">Come arrivare</a> · <a href="https://wa.me/393201464485" target="_blank" rel="noopener">WhatsApp</a> · <a href="tel:+393201464485">Telefono</a></div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
