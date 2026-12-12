@@ -6,14 +6,14 @@
 <title>Agriturismo Li Guira — Stio, Cilento</title>
 <meta name="claude:search" content="Anteprima del nuovo sito di un agriturismo in un casale di pietra tra gli ulivi nel Cilento. Pagina scura con foto a tutta larghezza, alloggi, esperienze, adozione di un ulivo, colazione, recensioni degli ospiti e pulsanti di prenotazione e WhatsApp. Sito vetrina per strutture ricettive rurali.">
 <meta name="robots" content="noindex">
-<meta name="description" content="Un casale in pietra tra gli ulivi di Stio, nel Parco Nazionale del Cilento. Sei alloggi, silenzio, cervi e volpi al tramonto.">
+<meta name="description" content="Un casale in pietra tra gli ulivi di Stio, nel Parco Nazionale del Cilento. Pochi alloggi, molto spazio, il privilegio del silenzio.">
 <meta name="theme-color" content="#16120f">
-<meta property="og:title" content="Agriturismo Li Guira — Il lusso del vuoto">
+<meta property="og:title" content="Agriturismo Li Guira — Selvaggio, autentico">
 <meta property="og:description" content="Un casale in pietra tra gli ulivi di Stio, nel cuore del Cilento.">
 <meta property="og:image" content="img/hero-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Archivo:wght@400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{
   --notte:#16120f; --pietra:#221c17; --pietra-2:#2d251e; --cenere:#8f8172;
@@ -169,6 +169,57 @@ footer a:hover{color:var(--lino)}
 .rv{opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1s}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+
+/* strip */
+.strip{border-bottom:1px solid rgba(236,227,212,.08);padding:34px 0}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.strip strong{display:block;font-family:var(--serif);font-weight:300;font-size:30px;color:var(--brace-2);line-height:1.1}
+.strip span{font-size:14px;color:var(--cenere)}
+@media(max-width:760px){.strip .wrap{grid-template-columns:1fr 1fr}}
+.punto{margin-top:70px;font-family:var(--serif);font-size:clamp(28px,4vw,46px);font-weight:300;line-height:1.2;border-left:2px solid var(--brace);padding-left:28px}
+.punto em{color:var(--brace-2)}
+.nota{margin-top:40px;color:var(--lino-2);font-size:17px;max-width:70ch}
+/* servizi */
+.servizi{background:var(--notte);padding-top:40px}
+.serv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px;margin-top:40px}
+.serv-grid div{border-top:1px solid rgba(210,115,58,.45);padding-top:20px}
+.serv-grid h3{font-size:25px;margin-bottom:8px}
+.serv-grid p{color:var(--cenere);font-size:15px}
+@media(max-width:860px){.serv-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.serv-grid{grid-template-columns:1fr}}
+.exp{grid-template-columns:repeat(3,minmax(0,1fr))}
+.exp article{aspect-ratio:4/5}
+.tag{display:inline-block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--brace-2);margin-bottom:10px}
+.exp-more{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:50px}
+.exp-more li{border-top:1px solid rgba(236,227,212,.14);padding-top:20px}
+.exp-more h3{font-size:25px;margin-bottom:6px}.exp-more p{color:var(--cenere);font-size:15px}
+@media(max-width:520px){.exp-more{grid-template-columns:1fr}}
+/* fauna */
+.fauna{position:relative;overflow:hidden;min-height:80vh;display:flex;align-items:flex-end}
+.fauna video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fauna::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,18,15,.2),rgba(22,18,15,.9) 85%)}
+.fauna .wrap{position:relative;z-index:2;width:100%}
+.fauna .lead{color:var(--lino)}
+/* olio */
+.olio{background:var(--pietra)}
+.olio .split{align-items:start}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px;margin-top:36px}
+.pillars div{border-top:1px solid rgba(236,227,212,.14);padding-top:16px}
+.pillars h3{font-size:22px;margin-bottom:6px}.pillars p{font-size:15px;color:var(--cenere)}
+.adotta-box{margin-top:70px;background:var(--notte);padding:30px;border-left:2px solid var(--brace)}
+.adotta-box h3{font-size:28px;margin-bottom:10px}.adotta-box p{color:var(--lino-2);margin-bottom:22px}
+/* galleria */
+.galleria{background:var(--notte)}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.gal figcaption{font-family:'Caveat',cursive;font-size:30px;color:var(--brace-2);text-align:center;margin-top:10px}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr;gap:18px}.gal figcaption{font-size:24px}}
+.contatti{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 48px;margin-top:50px;font-size:15px}
+.contatti dt{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--cenere)}
+.contatti dd{color:var(--lino)}.contatti a{text-decoration:none}
+.sticky{position:fixed;left:50%;bottom:18px;transform:translate(-50%,120px);z-index:60;transition:transform .4s;box-shadow:0 8px 30px rgba(0,0,0,.5);white-space:nowrap}
+.sticky.show{transform:translate(-50%,0)}
+@media(min-width:861px){.sticky{display:none}}
 </style>
 </head>
 <body>
@@ -177,9 +228,10 @@ footer a:hover{color:var(--lino)}
   <div class="wrap">
     <a class="logo" href="#">Li <span>Guira</span></a>
     <div class="links">
-      <a href="#casa">La casa</a>
+      <a href="#luogo">Il luogo</a>
       <a href="#alloggi">Alloggi</a>
       <a href="#esperienze">Esperienze</a>
+      <a href="#olio">L'olio</a>
       <a href="#ospiti">Ospiti</a>
       <a class="btn btn-brace" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener">Prenota</a>
     </div>
@@ -191,21 +243,31 @@ footer a:hover{color:var(--lino)}
     <video src="video/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline aria-label="Una giornata a Li Guira, dal mattino alla sera"></video>
   </div>
   <div class="wrap">
-    <div class="eyebrow">Agriturismo · Stio · Parco Nazionale del Cilento</div>
-    <h1>Il lusso del <em>vuoto.</em></h1>
-    <p>Un casale in pietra del Cinquecento tra gli ulivi, lontano da tutto quello che fa rumore. Sei alloggi, una valle intera di silenzio.</p>
+    <div class="eyebrow">Stio · Parco Nazionale del Cilento · 500 m s.l.m.</div>
+    <h1>Selvaggio, <em>autentico.</em></h1>
+    <p>Un rifugio rurale tra ulivi e natura. Pochi alloggi, molto spazio, il privilegio del silenzio.</p>
     <div class="cta">
       <a class="btn btn-brace" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener">Verifica disponibilità</a>
       <a class="btn btn-ghost" href="https://wa.me/393201464485" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
     </div>
-    <div class="rating"><b>★★★★★</b> 5,0 su Google · 31 recensioni</div>
+    <div class="rating"><b>★★★★★</b> 5,0 su Google · 31 recensioni · Selezionato da Naturhäuschen</div>
   </div>
 </header>
 
-<section class="vuoto">
+<div class="strip">
   <div class="wrap">
-    <div class="eyebrow rv">Cosa (non) troverai</div>
-    <h2 class="rv">Abbiamo tolto il superfluo.<br><em>È rimasto l'essenziale.</em></h2>
+    <div><strong>5</strong><span>alloggi indipendenti</span></div>
+    <div><strong>500 m</strong><span>sul livello del mare</span></div>
+    <div><strong>0</strong><span>folla e turismo di massa</span></div>
+    <div><strong>Naturhäuschen</strong><span>selezionato per un turismo nella natura</span></div>
+  </div>
+</div>
+
+<section class="vuoto" id="luogo">
+  <div class="wrap">
+    <div class="eyebrow rv">Il luogo</div>
+    <h2 class="rv">Non è un agriturismo <em>nel senso tradizionale.</em></h2>
+    <p class="lead rv">Meno persone, più spazio. Meno rumore, più silenzio. Qui non trovi folla né turismo di massa, ma natura selvaggia e tempo per rallentare.</p>
     <div class="vuoto-grid">
       <div class="rv">
         <div class="col-label">Non troverai</div>
@@ -226,20 +288,16 @@ footer a:hover{color:var(--lino)}
         </ul>
       </div>
     </div>
+    <p class="punto rv">Non siamo sul mare. <em>Ed è proprio questo il punto.</em></p>
   </div>
 </section>
 
-<section class="casa" id="casa">
+<section class="casa">
   <div class="wrap split">
     <div class="rv">
       <div class="eyebrow">La casa</div>
       <h2>Pietra, legno e <em>cinque secoli</em> di storia.</h2>
-      <p class="lead">Li Guira è un casale del XVI secolo in Contrada Cannavali, sopra Stio, restaurato con materiali naturali: muri in pietra, travi a vista, cotto e maioliche. Intorno solo uliveti, boschi e montagne.</p>
-      <div class="facts">
-        <div><strong>6</strong><span>alloggi indipendenti</span></div>
-        <div><strong>2–9</strong><span>ospiti per alloggio</span></div>
-        <div><strong>XVI</strong><span>secolo, il casale</span></div>
-      </div>
+      <p class="lead">Un casale del Cinquecento in Contrada Cannavali, sopra Stio. Antichi spazi rurali, la stalla e il fienile, recuperati con materiali naturali e trasformati in alloggi indipendenti: muri in pietra, travi a vista, cotto e maioliche.</p>
     </div>
     <img class="rv" src="img/casale.jpg" alt="La facciata in pietra del casale con la scala esterna" loading="lazy">
   </div>
@@ -257,17 +315,31 @@ footer a:hover{color:var(--lino)}
     <div class="alloggi-head">
       <div class="rv">
         <div class="eyebrow">Alloggi</div>
-        <h2>Sei modi di <em>restare.</em></h2>
+        <h2>Pochi alloggi, <em>molto spazio.</em></h2>
       </div>
-      <p class="lead rv">Dalla stanza per due all'intera ala per famiglie e gruppi di amici. Ognuno con il suo ingresso e il suo bagno.</p>
+      <p class="lead rv">Autonomia, privacy e natura tutto intorno. Ogni alloggio ha il suo ingresso, la sua cucina e il suo bagno.</p>
     </div>
     <div class="grid-alloggi">
-      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/fienile.jpg" alt="Il Fienile" loading="lazy"></div><div class="body"><h3>Il Fienile</h3><span class="pax">2 ospiti</span></div><p>Il rifugio per due, sotto le travi del vecchio fienile.</p></a>
-      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/nido.jpg" alt="Il Nido" loading="lazy"></div><div class="body"><h3>Il Nido</h3><span class="pax">2 ospiti</span></div><p>Camera matrimoniale e cucina-soggiorno con il camino.</p></a>
-      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/gardenia.jpg" alt="La Gardenia" loading="lazy"></div><div class="body"><h3>La Gardenia</h3><span class="pax">4 ospiti</span></div><p>Travi in legno, cucina e porta-finestra sul giardino.</p></a>
-      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/casale.jpg" alt="Il Casale" loading="lazy"></div><div class="body"><h3>Il Casale</h3><span class="pax">4 ospiti</span></div><p>Su due piani con due ingressi, salotto, terrazza panoramica e barbecue.</p></a>
-      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/ulivo.jpg" alt="L'Ulivo" loading="lazy"></div><div class="body"><h3>L'Ulivo</h3><span class="pax">7 ospiti</span></div><p>Più camere e più bagni, per stare insieme senza stare stretti.</p></a>
-      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/quercia.jpg" alt="La Quercia" loading="lazy"></div><div class="body"><h3>La Quercia</h3><span class="pax">9 ospiti</span></div><p>Il Nido e L'Ulivo uniti: tre camere e tre bagni per gruppi.</p></a>
+      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/casale.jpg" alt="Il Casale" loading="lazy"></div><div class="body"><h3>Il Casale</h3><span class="pax">3 ospiti</span></div><p>L'antico casale in pietra, su due livelli con due ingressi: due camere, due bagni, un grande salotto e la terrazza panoramica con barbecue. Il modo più intimo di vivere Li Guira.</p></a>
+      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/nido.jpg" alt="Il Nido" loading="lazy"></div><div class="body"><h3>Il Nido</h3><span class="pax">2 ospiti</span></div><p>Al primo piano, sopra l'antica stalla: ambienti luminosi, cucina-soggiorno con il camino. Pensato per le coppie.</p></a>
+      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/ulivo.jpg" alt="L'Ulivo" loading="lazy"></div><div class="body"><h3>L'Ulivo</h3><span class="pax">7 ospiti</span></div><p>Ampio appartamento al primo piano, con due bagni, per famiglie numerose o gruppi di amici.</p></a>
+      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/gardenia.jpg" alt="La Gardenia" loading="lazy"></div><div class="body"><h3>La Gardenia</h3><span class="pax">4 ospiti</span></div><p>Al piano terra, travi in legno e cucina attrezzata, con la porta che si apre sul giardino.</p></a>
+      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/fienile.jpg" alt="Il Fienile" loading="lazy"></div><div class="body"><h3>Il Fienile</h3><span class="pax">2 ospiti</span></div><p>Camera matrimoniale al piano terra con bagno accessibile alle persone con disabilità.</p></a>
+      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/quercia.jpg" alt="La Quercia" loading="lazy"></div><div class="body"><h3>La Quercia</h3><span class="pax">fino a 9</span></div><p>Il Nido e L'Ulivo insieme: tre camere e tre bagni per i gruppi più grandi.</p></a>
+    </div>
+    <p class="nota rv">Wi-Fi veloce in tutta la struttura: va bene anche per lavorare, con le pause tra gli ulivi. E i cani sono i benvenuti.</p>
+  </div>
+</section>
+
+<section class="servizi">
+  <div class="wrap">
+    <div class="eyebrow rv">Ciò che conta davvero</div>
+    <h2 class="rv">Pochi servizi. <em>Quelli giusti.</em></h2>
+    <div class="serv-grid">
+      <div class="rv"><h3>Colazione locale</h3><p>Prodotti dell'azienda e del territorio, stagionali e fatti in casa.</p></div>
+      <div class="rv"><h3>Natura e silenzio</h3><p>Ulivi, bosco, luce naturale e spazio intorno. Qui il silenzio è reale.</p></div>
+      <div class="rv"><h3>Alloggi indipendenti</h3><p>Spazi riservati, essenziali e curati. Senza condivisioni.</p></div>
+      <div class="rv"><h3>Wi-Fi veloce</h3><p>C'è, ed è ottimo. Ma non è il motivo per cui si viene qui.</p></div>
     </div>
   </div>
 </section>
@@ -275,41 +347,83 @@ footer a:hover{color:var(--lino)}
 <section class="esperienze" id="esperienze">
   <div class="wrap">
     <div class="eyebrow rv">Esperienze</div>
-    <h2 class="rv">Il Cilento, <em>vissuto da dentro.</em></h2>
-    <p class="lead rv">Niente pacchetti turistici: quello che facciamo noi, condiviso con chi è ospite.</p>
+    <h2 class="rv">Qui non si viene <em>solo a dormire.</em></h2>
+    <p class="lead rv">Le giornate scorrono lente e diventano parte del viaggio. Fuoco, natura, sapori, silenzio: scegli il tuo modo di vivere questo luogo.</p>
     <div class="exp">
-      <article class="rv"><img src="img/terrazza.jpg" alt="Tavola apparecchiata all'aperto con vista" loading="lazy"><div class="txt"><h3>Aperitivo al tramonto</h3><p>Prodotti del territorio, la valle che cambia colore.</p></div></article>
-      <article class="rv"><img src="img/uliveto.jpg" alt="Uliveto con le montagne sullo sfondo" loading="lazy"><div class="txt"><h3>Lo Zainetto del Mugnaio</h3><p>Il kit per il trekking fino al fiume e ai vecchi mulini.</p></div></article>
-      <article class="rv"><img src="img/panorama.jpg" alt="Colline e boschi del Cilento" loading="lazy"><div class="txt"><h3>E-bike</h3><p>Borghi, crinali e strade bianche, senza fatica in salita.</p></div></article>
-      <article class="rv"><img src="img/pasta.jpg" alt="Corso di cucina a Li Guira con le zucchine dell'orto" loading="lazy"><div class="txt"><h3>Mani in pasta</h3><p>Dall'orto alla cucina: fusilli cilentani fatti a mano, col ferretto.</p></div></article>
+      <article class="rv"><img src="img/fiume.jpg" alt="Il fiume nel bosco sotto Li Guira" loading="lazy"><div class="txt"><span class="tag">Sentieri antichi</span><h3>Giù al fiume</h3><p>Cammini tra ulivi e bosco fino al fiume, senza rumori e senza fretta. Con lo Zainetto del Mugnaio, il nostro kit da trekking.</p></div></article>
+      <article class="rv"><img src="img/pasta.jpg" alt="Corso di cucina a Li Guira" loading="lazy"><div class="txt"><span class="tag">Pasta fatta a mano</span><h3>Mani in pasta</h3><p>Farina, uova e gesti antichi. Prepari la pasta fresca come si è sempre fatto qui, poi ti siedi e la mangi con calma.</p></div></article>
+      <article class="rv"><img src="img/griglia.jpg" alt="Braciere e tavoli tra gli alberi con le luci accese" loading="lazy"><div class="txt"><span class="tag">Braciere sotto le stelle</span><h3>Griglia cilentana &amp; asado</h3><p>Il braciere si accende tra gli alberi, la carne cuoce piano, le luci si accendono. Noi cuciniamo, tu vivi il momento.</p></div></article>
+      <article class="rv"><img src="img/terrazza.jpg" alt="Tavola apparecchiata all'aperto con vista" loading="lazy"><div class="txt"><span class="tag">Golden hour in campagna</span><h3>Aperitivo al tramonto</h3><p>Un tavolo sul prato, un calice in mano e il sole che scende sulle colline. Non c'è nulla da fare. Ed è perfetto.</p></div></article>
+      <article class="rv"><img src="img/cane.jpg" alt="Il cane di casa sul prato" loading="lazy"><div class="txt"><span class="tag">Cani benvenuti</span><h3>Pet friendly, davvero</h3><p>Il tuo cane corre libero sul prato, tra ulivi e bosco. Proprio come te.</p></div></article>
+      <article class="rv"><img src="img/panorama.jpg" alt="Colline e boschi del Parco del Cilento" loading="lazy"><div class="txt"><span class="tag">In e-bike</span><h3>Wild Forest Ride</h3><p>Pedala tra boschi, borghi e sentieri del Parco. Senza fretta, senza fatica in salita.</p></div></article>
     </div>
+    <ul class="exp-more">
+      <li class="rv"><h3>Yoga tra gli ulivi</h3><p>Respira, rallenta, ritrova il tuo ritmo. Sessioni immerse nella natura.</p></li>
+      <li class="rv"><h3>Degustazioni</h3><p>Vino del territorio, mozzarella e ricotta di bufala, salumi e verdure dell'orto.</p></li>
+    </ul>
   </div>
 </section>
 
-<section class="adotta">
+<section class="fauna">
+  <video src="video/fauna.mp4" poster="img/fauna-poster.jpg" autoplay muted loop playsinline aria-label="Cinghiale, volpe e mucche al pascolo vicino a Li Guira"></video>
+  <div class="wrap">
+    <div class="eyebrow rv">Natura selvaggia</div>
+    <h2 class="rv">Nel bosco trovi tracce, <em>non attrazioni.</em></h2>
+    <p class="lead rv">Mucche al pascolo, cinghiali nel bosco, volpi al tramonto, gruccioni e gufi. Nel cuore del Parco la natura è padrona: non è una scenografia, è la realtà.</p>
+  </div>
+</section>
+
+<section class="olio" id="olio">
   <div class="wrap split">
     <div class="rv">
-      <div class="eyebrow">Adotta un ulivo</div>
-      <h2>Un albero tuo, <em>tutto l'anno.</em></h2>
-      <p class="lead">Una targhetta col tuo nome sul tuo ulivo, le sue foto durante l'anno e 9 litri di Ostium, il nostro olio extravergine, raccolto e molito nella stessa notte. In più, il 10% di sconto sul tuo prossimo soggiorno.</p>
-      <p style="margin-top:30px"><a class="btn btn-ghost" href="https://wa.me/393201464485?text=Ciao%2C%20vorrei%20informazioni%20su%20Adotta%20un%20ulivo" target="_blank" rel="noopener">Scopri come funziona</a></p>
+      <div class="eyebrow">L'anima agricola</div>
+      <h2>Coltiviamo ulivi. <em>Produciamo identità.</em></h2>
+      <p class="lead">Li Guira è prima di tutto un'azienda agricola familiare. Il nostro olio extravergine si chiama Ostium, dal nome antico di Stio, e segue un principio semplice: qualità prima di quantità. Gli ulivi, l'orto e il ritmo delle stagioni non sono un contorno: sono ciò che dà forma a tutto.</p>
+      <div class="pillars">
+        <div><h3>La terra</h3><p>Uliveti su colline ventilate, coltivati nel rispetto dei cicli naturali e della biodiversità.</p></div>
+        <div><h3>Il metodo</h3><p>Le olive raccolte di giorno arrivano al frantoio la sera stessa.</p></div>
+        <div><h3>La filosofia</h3><p>Controllo di ogni fase. Non inseguiamo volumi: costruiamo qualità.</p></div>
+        <div><h3>Le persone</h3><p>Francesco e Paolo, competenze diverse e complementari.</p></div>
+      </div>
     </div>
-    <div class="reels rv">
-      <video src="video/caduta.mp4" muted loop playsinline autoplay preload="none"></video>
-      <video src="video/molitura.mp4" muted loop playsinline autoplay preload="none"></video>
-      <video src="video/olio.mp4" muted loop playsinline autoplay preload="none"></video>
+    <div class="rv">
+      <div class="reels">
+        <video src="video/caduta.mp4" muted loop playsinline autoplay preload="none" aria-label="La raccolta delle olive"></video>
+        <video src="video/molitura.mp4" muted loop playsinline autoplay preload="none" aria-label="La molitura al frantoio"></video>
+        <video src="video/olio.mp4" muted loop playsinline autoplay preload="none" aria-label="L'olio nuovo"></video>
+      </div>
+      <div class="adotta-box">
+        <h3>Adotta un ulivo</h3>
+        <p>Una targhetta col tuo nome sul tuo ulivo, le sue foto durante l'anno e 9 litri di Ostium dal raccolto. In più, il 10% di sconto sul prossimo soggiorno.</p>
+        <a class="btn btn-ghost" href="https://wa.me/393201464485?text=Ciao%2C%20vorrei%20informazioni%20su%20Adotta%20un%20ulivo" target="_blank" rel="noopener">Scopri come funziona</a>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="colazione">
   <div class="wrap split">
-    <img class="rv" src="img/colazione.jpg" alt="Vassoio della colazione con cornetti, pane tostato, yogurt, frutta e marmellate fatte in casa" loading="lazy">
+    <img class="rv" src="img/colazione.jpg" alt="Vassoio della colazione con cornetti, pane tostato, yogurt, frutta e marmellate" loading="lazy">
     <div class="rv">
-      <div class="eyebrow">Colazione</div>
+      <div class="eyebrow">Sapori della terra</div>
       <h2>Il giorno comincia <em>lento.</em></h2>
-      <p class="lead">Cornetti, pane tostato, yogurt con frutta e frutta secca, spremuta e marmellate di fichi e more. Su richiesta, ogni mattina.</p>
+      <p class="lead">Cornetti, pane tostato, yogurt con frutta e frutta secca, spremuta e marmellate di fichi e more. I prodotti dell'azienda e del territorio, l'orto a km 0 e la valle davanti agli occhi.</p>
       <blockquote><p>«Colazione spettacolare, ricca di prodotti locali e fatti in casa.»</p><cite>Federica I. · Google</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="galleria">
+  <div class="wrap">
+    <div class="eyebrow rv">Senza filtri</div>
+    <h2 class="rv">Il posto, <em>com'è davvero.</em></h2>
+    <div class="gal">
+      <figure class="rv"><img src="img/cartello.jpg" alt="Il cartello di legno di Li Guira" loading="lazy"><figcaption>sei arrivato</figcaption></figure>
+      <figure class="rv"><img src="img/mucche.jpg" alt="Mucche al pascolo" loading="lazy"><figcaption>le vicine di casa</figcaption></figure>
+      <figure class="rv"><img src="img/ulivi.jpg" alt="Un ulivo contro il cielo" loading="lazy"><figcaption>gli ulivi, contro il cielo</figcaption></figure>
+      <figure class="rv"><img src="img/luci.jpg" alt="Il giardino con le luci accese la sera" loading="lazy"><figcaption>quando si accendono le luci</figcaption></figure>
+      <figure class="rv"><img src="img/fiume.jpg" alt="Il fiume nel bosco" loading="lazy"><figcaption>giù al fiume</figcaption></figure>
+      <figure class="rv"><img src="img/orto.jpg" alt="Un cesto di zucchine nell'orto" loading="lazy"><figcaption>dall'orto, in tavola</figcaption></figure>
     </div>
   </div>
 </section>
@@ -329,31 +443,40 @@ footer a:hover{color:var(--lino)}
 </section>
 
 <section class="finale" id="contatti">
-  <img src="img/giardino.jpg" alt="" loading="lazy">
+  <img src="img/luci.jpg" alt="" loading="lazy">
   <div class="wrap">
     <div class="eyebrow rv">Stagione 2027 · dal 3 aprile ai primi di novembre</div>
-    <h2 class="rv">Vieni a sentire <em>il silenzio.</em></h2>
-    <p class="lead rv">Contrada Cannavali, Stio (SA). Ai primi di novembre c'è la Festa della castagna: è il ponte che va via per primo.</p>
+    <h2 class="rv">Vivi il Cilento <em>con calma.</em></h2>
+    <p class="lead rv">Scegli le date e l'alloggio e prenota online, oppure scrivici: ti rispondiamo presto e troviamo insieme la soluzione giusta. Ai primi di novembre c'è la Festa della castagna, ed è il ponte che va via per primo.</p>
     <div class="cta rv">
-      <a class="btn btn-brace" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener">Prenota il tuo soggiorno</a>
-      <a class="btn btn-ghost" href="https://wa.me/393201464485" target="_blank" rel="noopener">WhatsApp +39 320 146 4485</a>
+      <a class="btn btn-brace" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener">Prenota online</a>
+      <a class="btn btn-ghost" href="https://wa.me/393201464485" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
     </div>
+    <dl class="contatti rv">
+      <div><dt>Indirizzo</dt><dd>Contrada Cannavali s.n.c., 84075 Stio (SA)</dd></div>
+      <div><dt>Telefono</dt><dd><a href="tel:+393201464485">+39 320 146 4485</a> · <a href="tel:+393357812447">+39 335 781 2447</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:info@liguira.it">info@liguira.it</a></dd></div>
+    </dl>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <div><span class="logo">Li <span>Guira</span></span><br>Agriturismo · Contrada Cannavali, 84075 Stio (SA)</div>
-    <div><a href="https://www.google.com/maps/place/?q=place_id:ChIJ74JvErpNORMRMhG416fkG_o" target="_blank" rel="noopener">Come arrivare</a> · <a href="https://wa.me/393201464485" target="_blank" rel="noopener">WhatsApp</a> · <a href="tel:+393201464485">Telefono</a></div>
+    <div><a href="https://www.google.com/maps/place/?q=place_id:ChIJ74JvErpNORMRMhG416fkG_o" target="_blank" rel="noopener">Come arrivare</a> · <a href="https://wa.me/393201464485" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:info@liguira.it">Email</a></div>
   </div>
 </footer>
 
+<a class="sticky btn btn-brace" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener">Prenota il tuo soggiorno</a>
+
 <script>
-const nav=document.getElementById('nav');
-const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
+{
+const nav=document.getElementById('nav'), st=document.querySelector('.sticky');
+const onScroll=()=>{nav.classList.toggle('solid',scrollY>40);st.classList.toggle('show',scrollY>innerHeight*.8&&scrollY<document.body.scrollHeight-innerHeight*1.6)};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
 </script>
 </body>
 </html>
