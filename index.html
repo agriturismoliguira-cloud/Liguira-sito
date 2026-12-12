@@ -207,7 +207,13 @@ footer a:hover{color:var(--lino)}
 .pillars div{border-top:1px solid rgba(236,227,212,.14);padding-top:16px}
 .pillars h3{font-size:22px;margin-bottom:6px}.pillars p{font-size:15px;color:var(--cenere)}
 .adotta-box{margin-top:70px;background:var(--notte);padding:30px;border-left:2px solid var(--brace)}
-.adotta-box h3{font-size:28px;margin-bottom:10px}.adotta-box p{color:var(--lino-2);margin-bottom:22px}
+.adotta-box h3{font-size:30px;margin:10px 0 12px}.adotta-box h3 em{color:var(--brace-2);font-style:italic;font-weight:300}.adotta-box p{color:var(--lino-2);margin-bottom:22px}
+.offerte{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.offerte a{display:block;text-decoration:none;padding:16px 18px;border:1px solid var(--brace);border-radius:2px;transition:.25s}
+.offerte a:first-child{background:var(--brace);color:#1a110b}.offerte a:hover{filter:brightness(1.1)}
+.offerte strong{display:block;font-size:16px}.offerte span{font-size:13px;opacity:.85}
+.adotta-box .small{font-size:14px;color:var(--cenere);margin:0}.adotta-box .small a{color:var(--brace-2)}
+@media(max-width:420px){.offerte{grid-template-columns:1fr}}
 /* galleria */
 .galleria{background:var(--notte)}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}
@@ -231,7 +237,7 @@ footer a:hover{color:var(--lino)}
       <a href="#luogo">Il luogo</a>
       <a href="#alloggi">Alloggi</a>
       <a href="#esperienze">Esperienze</a>
-      <a href="#olio">L'olio</a>
+      <a href="https://app.liguira.it/adotta/it/" target="_blank" rel="noopener">Adotta un ulivo</a>
       <a href="#ospiti">Ospiti</a>
       <a class="btn btn-brace" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener">Prenota</a>
     </div>
@@ -393,9 +399,14 @@ footer a:hover{color:var(--lino)}
         <video src="video/olio.mp4" muted loop playsinline autoplay preload="none" aria-label="L'olio nuovo"></video>
       </div>
       <div class="adotta-box">
-        <h3>Adotta un ulivo</h3>
-        <p>Una targhetta col tuo nome sul tuo ulivo, le sue foto durante l'anno e 9 litri di Ostium dal raccolto. In più, il 10% di sconto sul prossimo soggiorno.</p>
-        <a class="btn btn-ghost" href="https://wa.me/393201464485?text=Ciao%2C%20vorrei%20informazioni%20su%20Adotta%20un%20ulivo" target="_blank" rel="noopener">Scopri come funziona</a>
+        <div class="eyebrow">Raccolto 2026 · disponibilità limitata</div>
+        <h3>Adotta un ulivo. <em>O porta a casa il suo olio.</em></h3>
+        <p>Una targhetta in legno col tuo nome sul tuo ulivo, il certificato di adozione, le sue foto durante l'anno e 9 litri di Ostium. In più, il 10% di sconto su un soggiorno a Li Guira.</p>
+        <div class="offerte">
+          <a href="https://app.liguira.it/adotta/it/#prenota" target="_blank" rel="noopener"><strong>Adotta un ulivo</strong><span>195 € · 3 latte da 3 litri</span></a>
+          <a href="https://app.liguira.it/adotta/it/#prenota" target="_blank" rel="noopener"><strong>Solo olio</strong><span>49 € · latta da 3 litri</span></a>
+        </div>
+        <p class="small">Prenoti ora e paghi solo dopo la nostra conferma. Spedizione a fine gennaio, o ritiro a Li Guira. <a href="https://app.liguira.it/adotta/it/" target="_blank" rel="noopener">Tutti i dettagli →</a></p>
       </div>
     </div>
   </div>
@@ -463,7 +474,7 @@ footer a:hover{color:var(--lino)}
 <footer>
   <div class="wrap">
     <div><span class="logo">Li <span>Guira</span></span><br>Agriturismo · Contrada Cannavali, 84075 Stio (SA)</div>
-    <div><a href="https://www.google.com/maps/place/?q=place_id:ChIJ74JvErpNORMRMhG416fkG_o" target="_blank" rel="noopener">Come arrivare</a> · <a href="https://wa.me/393201464485" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:info@liguira.it">Email</a></div>
+    <div><a href="https://www.google.com/maps/place/?q=place_id:ChIJ74JvErpNORMRMhG416fkG_o" target="_blank" rel="noopener">Come arrivare</a> · <a href="https://wa.me/393201464485" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:info@liguira.it">Email</a> · <a href="https://app.liguira.it/adotta/it/" target="_blank" rel="noopener">Olio Ostium e Adotta un ulivo</a></div>
   </div>
 </footer>
 
