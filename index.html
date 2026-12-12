@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#16120f">
 <meta property="og:title" content="Agriturismo Li Guira — Il lusso del vuoto">
 <meta property="og:description" content="Un casale in pietra tra gli ulivi di Stio, nel cuore del Cilento.">
-<meta property="og:image" content="img/hero.jpg">
+<meta property="og:image" content="img/hero-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
@@ -57,9 +57,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:0 0 9vh;overflow:hidden}
 .hero-media{position:absolute;inset:0}
 .hero-media img,.hero-media video{width:100%;height:100%;object-fit:cover}
-.hero-media img{animation:drift 30s ease-in-out infinite alternate}
-@keyframes drift{from{transform:scale(1.05)}to{transform:scale(1.16) translate(-2%,1%)}}
-.hero-media video{display:none}
+
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,18,15,.55) 0%,rgba(22,18,15,.15) 35%,rgba(22,18,15,.85) 85%,var(--notte) 100%)}
 .hero .wrap{position:relative;z-index:2;width:100%}
 .hero .eyebrow{color:var(--brace-2);text-shadow:0 1px 10px rgba(0,0,0,.8)}
@@ -69,10 +67,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .cta{display:flex;gap:14px;flex-wrap:wrap}
 .rating{display:inline-flex;align-items:center;gap:10px;margin-top:34px;font-size:14px;color:var(--lino-2)}
 .rating b{color:var(--brace-2);letter-spacing:2px;font-weight:400}
-@media(max-width:700px){
-  .hero-media img{display:none}
-  .hero-media video{display:block}
-}
+
 
 /* vuoto */
 .vuoto{background:var(--notte)}
@@ -169,7 +164,7 @@ footer a:hover{color:var(--lino)}
 /* reveal */
 .rv{opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1s}
 .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hero-media img{animation:none}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -189,8 +184,7 @@ footer a:hover{color:var(--lino)}
 
 <header class="hero">
   <div class="hero-media">
-    <img src="img/hero.jpg" alt="Il casale di Li Guira tra boschi e uliveti, visto dall'alto">
-    <video src="video/hero-v.mp4" poster="img/hero-v.jpg" autoplay muted loop playsinline></video>
+    <video src="video/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline aria-label="Una giornata a Li Guira, dal mattino alla sera"></video>
   </div>
   <div class="wrap">
     <div class="eyebrow">Agriturismo · Stio · Parco Nazionale del Cilento</div>
@@ -283,7 +277,7 @@ footer a:hover{color:var(--lino)}
       <article class="rv"><img src="img/terrazza.jpg" alt="Tavola apparecchiata all'aperto con vista" loading="lazy"><div class="txt"><h3>Aperitivo al tramonto</h3><p>Prodotti del territorio, la valle che cambia colore.</p></div></article>
       <article class="rv"><img src="img/uliveto.jpg" alt="Uliveto con le montagne sullo sfondo" loading="lazy"><div class="txt"><h3>Lo Zainetto del Mugnaio</h3><p>Il kit per il trekking fino al fiume e ai vecchi mulini.</p></div></article>
       <article class="rv"><img src="img/panorama.jpg" alt="Colline e boschi del Cilento" loading="lazy"><div class="txt"><h3>E-bike</h3><p>Borghi, crinali e strade bianche, senza fatica in salita.</p></div></article>
-      <article class="rv"><img src="img/fusilli.jpg" alt="Fusilli cilentani fatti a mano col ferretto" loading="lazy"><div class="txt"><h3>Mani in pasta</h3><p>Fusilli cilentani fatti a mano, col ferretto.</p></div></article>
+      <article class="rv"><img src="img/pasta.jpg" alt="Corso di cucina a Li Guira con le zucchine dell'orto" loading="lazy"><div class="txt"><h3>Mani in pasta</h3><p>Dall'orto alla cucina: fusilli cilentani fatti a mano, col ferretto.</p></div></article>
     </div>
   </div>
 </section>
@@ -297,7 +291,7 @@ footer a:hover{color:var(--lino)}
       <p style="margin-top:30px"><a class="btn btn-ghost" href="https://wa.me/393201464485?text=Ciao%2C%20vorrei%20informazioni%20su%20Adotta%20un%20ulivo" target="_blank" rel="noopener">Scopri come funziona</a></p>
     </div>
     <div class="reels rv">
-      <video src="video/caduta.mp4" poster="img/hero-v.jpg" muted loop playsinline autoplay preload="none"></video>
+      <video src="video/caduta.mp4" muted loop playsinline autoplay preload="none"></video>
       <video src="video/molitura.mp4" muted loop playsinline autoplay preload="none"></video>
       <video src="video/olio.mp4" muted loop playsinline autoplay preload="none"></video>
     </div>
