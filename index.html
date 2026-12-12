@@ -189,6 +189,8 @@ footer a:hover{color:var(--lino)}
 @media(max-width:520px){.serv-grid{grid-template-columns:1fr}}
 .exp{grid-template-columns:repeat(3,minmax(0,1fr))}
 .exp article{aspect-ratio:4/5}
+@media(max-width:900px){.exp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.exp{grid-template-columns:1fr}.exp article{aspect-ratio:4/4.4}}
 .tag{display:inline-block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--brace-2);margin-bottom:10px}
 .exp-more{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:50px}
 .exp-more li{border-top:1px solid rgba(236,227,212,.14);padding-top:20px}
