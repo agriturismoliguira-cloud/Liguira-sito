@@ -140,7 +140,11 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 
 /* voci */
 .voci{background:var(--notte)}
-.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:50px}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:50px 40px;margin-top:50px}
+blockquote small{display:block;margin-top:10px;font-size:15px;color:var(--cenere);font-style:italic}
+.colazione blockquote{border-color:rgba(169,84,31,.5);margin-top:30px}
+.colazione blockquote p{font-size:21px;color:#2a211a}
+.colazione blockquote cite{color:#8a7a6a}
 blockquote{border-top:1px solid rgba(210,115,58,.5);padding-top:24px}
 blockquote p{font-family:var(--serif);font-size:23px;font-weight:300;line-height:1.4;font-style:italic}
 blockquote cite{display:block;margin-top:16px;font-style:normal;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--cenere)}
@@ -209,7 +213,7 @@ footer a:hover{color:var(--lino)}
           <li>Traffico e clacson</li>
           <li>Animazione e musica a palla</li>
           <li>Ombrelloni in fila</li>
-          <li>Luci che coprono le stelle</li>
+          <li>Lampioni che coprono il cielo</li>
         </ul>
       </div>
       <div class="rv">
@@ -218,7 +222,7 @@ footer a:hover{color:var(--lino)}
           <li>Silenzio, giorno e notte</li>
           <li>Cervi e volpi al tramonto</li>
           <li>L'olio del nostro uliveto</li>
-          <li>Un cielo pieno di stelle</li>
+          <li>Stelle e lucciole, la notte</li>
         </ul>
       </div>
     </div>
@@ -259,11 +263,11 @@ footer a:hover{color:var(--lino)}
     </div>
     <div class="grid-alloggi">
       <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/fienile.jpg" alt="Il Fienile" loading="lazy"></div><div class="body"><h3>Il Fienile</h3><span class="pax">2 ospiti</span></div><p>Il rifugio per due, sotto le travi del vecchio fienile.</p></a>
-      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/nido.jpg" alt="Il Nido" loading="lazy"></div><div class="body"><h3>Il Nido</h3><span class="pax">2 ospiti</span></div><p>Soggiorno con camino, angolo cottura e vista sugli ulivi.</p></a>
+      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/nido.jpg" alt="Il Nido" loading="lazy"></div><div class="body"><h3>Il Nido</h3><span class="pax">2 ospiti</span></div><p>Camera matrimoniale e cucina-soggiorno con il camino.</p></a>
       <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/gardenia.jpg" alt="La Gardenia" loading="lazy"></div><div class="body"><h3>La Gardenia</h3><span class="pax">4 ospiti</span></div><p>Travi in legno, cucina e porta-finestra sul giardino.</p></a>
-      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/casale.jpg" alt="Il Casale" loading="lazy"></div><div class="body"><h3>Il Casale</h3><span class="pax">4 ospiti</span></div><p>Nel cuore della casa in pietra, per famiglie o due coppie.</p></a>
+      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/casale.jpg" alt="Il Casale" loading="lazy"></div><div class="body"><h3>Il Casale</h3><span class="pax">4 ospiti</span></div><p>Su due piani con due ingressi, salotto, terrazza panoramica e barbecue.</p></a>
       <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/ulivo.jpg" alt="L'Ulivo" loading="lazy"></div><div class="body"><h3>L'Ulivo</h3><span class="pax">7 ospiti</span></div><p>Più camere e più bagni, per stare insieme senza stare stretti.</p></a>
-      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/quercia.jpg" alt="La Quercia" loading="lazy"></div><div class="body"><h3>La Quercia</h3><span class="pax">9 ospiti</span></div><p>Il Nido e L'Ulivo uniti: un'ala intera per gruppi.</p></a>
+      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/quercia.jpg" alt="La Quercia" loading="lazy"></div><div class="body"><h3>La Quercia</h3><span class="pax">9 ospiti</span></div><p>Il Nido e L'Ulivo uniti: tre camere e tre bagni per gruppi.</p></a>
     </div>
   </div>
 </section>
@@ -305,17 +309,21 @@ footer a:hover{color:var(--lino)}
       <div class="eyebrow">Colazione</div>
       <h2>Il giorno comincia <em>lento.</em></h2>
       <p class="lead">Cornetti, pane tostato, yogurt con frutta e frutta secca, spremuta e marmellate di fichi e more. Su richiesta, ogni mattina.</p>
+      <blockquote><p>«Colazione spettacolare, ricca di prodotti locali e fatti in casa.»</p><cite>Federica I. · Google</cite></blockquote>
     </div>
   </div>
 </section>
 
 <section class="voci" id="ospiti">
   <div class="wrap">
-    <div class="big-rating rv"><strong>5,0</strong><div><div class="eyebrow">Dicono di noi</div><p class="lead">31 recensioni su Google, tutte da 4 o 5 stelle.</p></div></div>
+    <div class="big-rating rv"><strong>5,0</strong><div><div class="eyebrow">Dicono di noi</div><p class="lead">31 recensioni su Google: 30 da cinque stelle, una da quattro.</p></div></div>
     <div class="quotes">
-      <blockquote class="rv"><p>«Super rilassante, immersi letteralmente nella natura incontaminata, incontri super ravvicinati con cervi e volpi.»</p><cite>Paola B. · Google</cite></blockquote>
-      <blockquote class="rv"><p>«Perfetta per chi cerca tranquillità, silenzio e relax.»</p><cite>Marco C. · Google</cite></blockquote>
-      <blockquote class="rv"><p>«Tutto molto pulito, con arredamento nuovo, curato e davvero molto bello.»</p><cite>Moira F. · Google</cite></blockquote>
+      <blockquote class="rv"><p>«Il silenzio ti avvolge… e la notte un cielo stellato con una miriade di lucciole che non vedevo da tantissimi anni.»</p><cite>Bruno P. · Google</cite></blockquote>
+      <blockquote class="rv"><p lang="de">«Das ist genau der Ort, an dem man seinen Roman schreibt.»</p><small>«È proprio il posto dove scrivere il proprio romanzo.»</small><cite>Tobias L. · Germania</cite></blockquote>
+      <blockquote class="rv"><p>«Incontri super ravvicinati con cervi e volpi, e la ciliegina sulla torta: la vicina sagra della castagna.»</p><cite>Paola B. · Google</cite></blockquote>
+      <blockquote class="rv"><p lang="nl">«We zagen of hoorden vossen, wilde zwijnen, herten, bijeneters, uilen en meer.»</p><small>«Abbiamo visto o sentito volpi, cinghiali, cervi, gruccioni, gufi e altro ancora.»</small><cite>Colleen S. · Paesi Bassi</cite></blockquote>
+      <blockquote class="rv"><p>«La socialità e la cortesia dei gestori, che ti sembrano quelle di tempi lontani.»</p><cite>Ivano F. · Google</cite></blockquote>
+      <blockquote class="rv"><p>«I bambini hanno tantissimo spazio all'aperto a disposizione.»</p><cite>Julieta C. · Google</cite></blockquote>
     </div>
   </div>
 </section>
