@@ -4,7 +4,7 @@
 
 const INFO = `
 Agriturismo Li Guira, Contrada Cannavali s.n.c., 84075 Stio (SA), nel Parco Nazionale del Cilento, a 500 m s.l.m.
-Casale in pietra del Cinquecento della famiglia Guida ("Li Guira" è il dialetto per "Li Guida"). Seguono l'agriturismo Francesco e Paolo con Fernando e Agustina, che vivono sul posto.
+Casale in pietra del Cinquecento della famiglia Guida ("Li Guira" è il dialetto per "I Guida"). Seguono l'agriturismo Francesco e Paolo con Fernando e Agustina, che vivono sul posto.
 40 ettari tra uliveto e bosco. Selezionato da Naturhäuschen. 5,0 su Google (31 recensioni).
 
 ALLOGGI (tutti indipendenti, con bagno; Wi-Fi veloce):
@@ -24,7 +24,7 @@ SENTIERI: Mulino Terrano – Fiume (facile, passa da Li Guira), Via dei Mulini (
 DINTORNI: Gole del Calore a Felitto (22 min, kayak, fusilli), Roscigno Vecchia (30 min), Sacco e gole del Sammaro (30 min), Trentinara e Volo dell'Angelo (30 min), Grotte di Castelcivita (50 min).
 COME ARRIVARE: 90 min da Napoli, 40 min dall'uscita A3 Petina; ultimo tratto in montagna, meglio un'auto non troppo bassa.
 OLIO: Ostium, dal nome antico di Stio. Adotta un ulivo: 195 € (targhetta col nome, certificato, foto durante l'anno, 9 litri in 3 latte da 3 L, 10% di sconto su un soggiorno). Solo olio: 49 € la latta da 3 L. Pagina: https://app.liguira.it/adotta/it/
-CONTATTI: WhatsApp +39 320 146 4485, telefono +39 335 781 2447, info@liguira.it.
+CONTATTI: WhatsApp e telefono +39 320 146 4485, info@liguira.it.
 `;
 
 const LANG = {
