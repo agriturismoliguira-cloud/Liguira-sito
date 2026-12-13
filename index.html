@@ -228,6 +228,30 @@ footer a:hover{color:var(--lino)}
 .sticky{position:fixed;left:50%;bottom:18px;transform:translate(-50%,120px);z-index:60;transition:transform .4s;box-shadow:0 8px 30px rgba(0,0,0,.5);white-space:nowrap}
 .sticky.show{transform:translate(-50%,0)}
 @media(min-width:861px){.sticky{display:none}}
+
+.claim{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(26px,3.6vw,44px);line-height:1.25;max-width:24ch;margin:0 0 80px;color:var(--lino)}
+.casa .body{color:var(--lino-2);margin-top:18px;max-width:60ch}
+.stio{margin-top:70px;border-top:1px solid rgba(236,227,212,.12);padding-top:36px;max-width:820px}
+.stio h3{font-size:28px;margin-bottom:14px}.stio p{color:var(--lino-2)}.stio em{color:var(--brace-2)}
+.card p i{display:block;color:var(--lino-2);margin-bottom:6px}
+.exp-more{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:700px){.exp-more{grid-template-columns:1fr}}
+.dintorni{background:var(--pietra)}
+.dint-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:40px}
+@media(max-width:800px){.dint-grid{grid-template-columns:1fr}}
+.col-h{font-size:26px;margin-bottom:18px}
+.trails,.places{list-style:none}
+.trails li,.places li{border-top:1px solid rgba(236,227,212,.12)}
+.trails a{display:block;text-decoration:none;padding:16px 0}
+.trails a:hover strong{color:var(--brace-2)}
+.trails strong,.places strong{display:block;font-family:var(--serif);font-weight:400;font-size:21px}
+.trails strong::after{content:" ↗";color:var(--brace);font-size:16px}
+.trails span{font-size:14px;color:var(--cenere)}
+.places li{display:flex;gap:18px;padding:16px 0}
+.places li>span{flex:0 0 64px;font-size:13px;letter-spacing:.08em;color:var(--brace-2);padding-top:5px}
+.places p{font-size:14px;color:var(--cenere)}
+.dintorni .small{font-size:14px;color:var(--cenere);margin-top:18px}.dintorni .small a{color:var(--brace-2)}
+.contatti{max-width:900px;margin-left:auto;margin-right:auto}
 </style>
 </head>
 <body>
@@ -237,8 +261,10 @@ footer a:hover{color:var(--lino)}
     <a class="logo" href="#">Li <span>Guira</span></a>
     <div class="links">
       <a href="#luogo">Il luogo</a>
+      <a href="#storia">Storia</a>
       <a href="#alloggi">Alloggi</a>
       <a href="#esperienze">Esperienze</a>
+      <a href="#dintorni">Dintorni</a>
       <a href="https://app.liguira.it/adotta/it/" target="_blank" rel="noopener">Adotta un ulivo</a>
       <a href="#ospiti">Ospiti</a>
       <a class="btn btn-brace" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener">Prenota</a>
@@ -266,7 +292,7 @@ footer a:hover{color:var(--lino)}
   <div class="wrap">
     <div><strong>5</strong><span>alloggi indipendenti</span></div>
     <div><strong>500 m</strong><span>sul livello del mare</span></div>
-    <div><strong>0</strong><span>folla e turismo di massa</span></div>
+    <div><strong>40 ha</strong><span>tra uliveto e bosco</span></div>
     <div><strong>Naturhäuschen</strong><span>selezionato per un turismo nella natura</span></div>
   </div>
 </div>
@@ -300,14 +326,23 @@ footer a:hover{color:var(--lino)}
   </div>
 </section>
 
-<section class="casa">
+<section class="casa" id="storia">
+  <div class="wrap">
+    <p class="claim rv">«Non vendiamo letti. Vendiamo il silenzio, il tempo lento e la quiete sotto le stelle del Cilento interno.»</p>
+  </div>
   <div class="wrap split">
     <div class="rv">
-      <div class="eyebrow">La casa</div>
-      <h2>Pietra, legno e <em>cinque secoli</em> di storia.</h2>
-      <p class="lead">Un casale del Cinquecento in Contrada Cannavali, sopra Stio. Antichi spazi rurali, la stalla e il fienile, recuperati con materiali naturali e trasformati in alloggi indipendenti: muri in pietra, travi a vista, cotto e maioliche.</p>
+      <div class="eyebrow">La storia</div>
+      <h2>Li Guira, <em>cioè Li Guida.</em></h2>
+      <p class="lead">Il nome del posto è il nome della famiglia: «Li Guira» è il modo in cui in dialetto cilentano si dice «Li Guida». I Guida sono a Stio da secoli.</p>
+      <p class="body">Il Casale, che in paese chiamano ancora «il Casino», è del Cinquecento: era un rifugio per le pecore, e nelle sue pietre restano le tracce di contratti scritti in latino. Angelo Guida fu il primo a lasciare Stio, per studiare medicina a Napoli, ma ogni estate riportava qui i suoi tre figli. Oggi Francesco e Paolo seguono l'agriturismo insieme a Fernando e Agustina, che vivono a Li Guira e si prendono cura degli ospiti e del posto.</p>
+      <p class="body">Li Guira non è nato per fare profitto. È nato per tenere viva una terra che la famiglia ha sempre amato, e per farla conoscere a chi non l'avrebbe mai scoperta.</p>
     </div>
-    <img class="rv" src="img/casale.jpg" alt="La facciata in pietra del casale con la scala esterna" loading="lazy">
+    <img class="rv" src="img/casale.jpg" alt="Il Casale in pietra del Cinquecento" loading="lazy">
+  </div>
+  <div class="wrap stio rv">
+    <h3>Stio, un luogo più antico del suo nome</h3>
+    <p>Il borgo, a 675 metri nel cuore del Parco, era abitato già in epoca enotria, prima delle strade romane. Il nome forse viene dal latino <em>ostium</em>, «ingresso»: la porta del Cilento interno, e il nome del nostro olio. Tra Quattrocento e Seicento la Fiera della Croce era la più importante del Cilento, e si tiene ancora ogni anno ai primi di settembre. Qui nasce il fiume Alento, e a piedi si raggiunge la Valle dei Mulini, dove il bosco ha inglobato gli antichi mulini ad acqua.</p>
   </div>
 </section>
 
@@ -328,12 +363,12 @@ footer a:hover{color:var(--lino)}
       <p class="lead rv">Autonomia, privacy e natura tutto intorno. Ogni alloggio ha il suo ingresso, la sua cucina e il suo bagno.</p>
     </div>
     <div class="grid-alloggi">
-      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/casale.jpg" alt="Il Casale" loading="lazy"></div><div class="body"><h3>Il Casale</h3><span class="pax">3 ospiti</span></div><p>L'antico casale in pietra, su due livelli con due ingressi: due camere, due bagni, un grande salotto e la terrazza panoramica con barbecue. Il modo più intimo di vivere Li Guira.</p></a>
-      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/nido.jpg" alt="Il Nido" loading="lazy"></div><div class="body"><h3>Il Nido</h3><span class="pax">2 ospiti</span></div><p>Al primo piano, sopra l'antica stalla: ambienti luminosi, cucina-soggiorno con il camino. Pensato per le coppie.</p></a>
-      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/ulivo.jpg" alt="L'Ulivo" loading="lazy"></div><div class="body"><h3>L'Ulivo</h3><span class="pax">7 ospiti</span></div><p>Ampio appartamento al primo piano, con due bagni, per famiglie numerose o gruppi di amici.</p></a>
-      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/gardenia.jpg" alt="La Gardenia" loading="lazy"></div><div class="body"><h3>La Gardenia</h3><span class="pax">4 ospiti</span></div><p>Al piano terra, travi in legno e cucina attrezzata, con la porta che si apre sul giardino.</p></a>
-      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/fienile.jpg" alt="Il Fienile" loading="lazy"></div><div class="body"><h3>Il Fienile</h3><span class="pax">2 ospiti</span></div><p>Camera matrimoniale al piano terra con bagno accessibile alle persone con disabilità.</p></a>
-      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/quercia.jpg" alt="La Quercia" loading="lazy"></div><div class="body"><h3>La Quercia</h3><span class="pax">fino a 9</span></div><p>Il Nido e L'Ulivo insieme: tre camere e tre bagni per i gruppi più grandi.</p></a>
+      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/casale.jpg" alt="Il Casale" loading="lazy"></div><div class="body"><h3>Il Casale</h3><span class="pax">4 ospiti</span></div><p><i>Il rifugio per le pecore del Cinquecento.</i> Su due livelli con due ingressi: due camere, due bagni, un grande salotto e la terrazza panoramica con barbecue.</p></a>
+      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/nido.jpg" alt="Il Nido" loading="lazy"></div><div class="body"><h3>Il Nido</h3><span class="pax">2 ospiti</span></div><p><i>Con L'Ulivo, era la casa delle estati di famiglia.</i> Al primo piano, cucina-soggiorno con il camino di sempre. Pensato per le coppie.</p></a>
+      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/ulivo.jpg" alt="L'Ulivo" loading="lazy"></div><div class="body"><h3>L'Ulivo</h3><span class="pax">7 ospiti</span></div><p><i>Prende il nome dall'ulivo secolare davanti alla porta.</i> Ampio appartamento al primo piano, con due bagni, per famiglie numerose o gruppi di amici.</p></a>
+      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/gardenia.jpg" alt="La Gardenia" loading="lazy"></div><div class="body"><h3>La Gardenia</h3><span class="pax">4 ospiti</span></div><p><i>Un tempo qui si teneva la legna per l'inverno.</i> Al piano terra, travi in legno e cucina attrezzata, con la porta sul giardino.</p></a>
+      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/fienile.jpg" alt="Il Fienile" loading="lazy"></div><div class="body"><h3>Il Fienile</h3><span class="pax">2 ospiti</span></div><p><i>Era la stalla delle vacche: le travi sono quelle di allora.</i> Camera al piano terra con bagno accessibile alle persone con disabilità.</p></a>
+      <a class="card rv" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener"><div class="ph"><img src="img/quercia.jpg" alt="La Quercia" loading="lazy"></div><div class="body"><h3>La Quercia</h3><span class="pax">fino a 9</span></div><p><i>Come la quercia secolare ai margini del terreno.</i> Il Nido e L'Ulivo insieme: tre bagni e cucina grande per i gruppi più numerosi.</p></a>
     </div>
     <p class="nota rv">Wi-Fi veloce in tutta la struttura: va bene anche per lavorare, con le pause tra gli ulivi. E i cani sono i benvenuti.</p>
   </div>
@@ -344,7 +379,7 @@ footer a:hover{color:var(--lino)}
     <div class="eyebrow rv">Ciò che conta davvero</div>
     <h2 class="rv">Pochi servizi. <em>Quelli giusti.</em></h2>
     <div class="serv-grid">
-      <div class="rv"><h3>Colazione locale</h3><p>Prodotti dell'azienda e del territorio, stagionali e fatti in casa.</p></div>
+      <div class="rv"><h3>Colazione locale</h3><p>Prodotti dell'azienda e del territorio, stagionali e fatti in casa. Inclusa in alcune tariffe.</p></div>
       <div class="rv"><h3>Natura e silenzio</h3><p>Ulivi, bosco, luce naturale e spazio intorno. Qui il silenzio è reale.</p></div>
       <div class="rv"><h3>Alloggi indipendenti</h3><p>Spazi riservati, essenziali e curati. Senza condivisioni.</p></div>
       <div class="rv"><h3>Wi-Fi veloce</h3><p>C'è, ed è ottimo. Ma non è il motivo per cui si viene qui.</p></div>
@@ -367,8 +402,39 @@ footer a:hover{color:var(--lino)}
     </div>
     <ul class="exp-more">
       <li class="rv"><h3>Yoga tra gli ulivi</h3><p>Respira, rallenta, ritrova il tuo ritmo. Sessioni immerse nella natura.</p></li>
+      <li class="rv"><h3>Stargazing</h3><p>Un cielo senza inquinamento luminoso: le stelle che le città hanno dimenticato.</p></li>
       <li class="rv"><h3>Degustazioni</h3><p>Vino del territorio, mozzarella e ricotta di bufala, salumi e verdure dell'orto.</p></li>
     </ul>
+  </div>
+</section>
+
+<section class="dintorni" id="dintorni">
+  <div class="wrap">
+    <div class="eyebrow rv">Sentieri e dintorni</div>
+    <h2 class="rv">Si parte <em>a piedi dalla porta.</em></h2>
+    <div class="dint-grid">
+      <div class="rv">
+        <h3 class="col-h">Sentieri</h3>
+        <ul class="trails">
+          <li><a href="https://es.wikiloc.com/rutas-senderismo/mulino-terrano-fiume-a-agriturismo-li-guira-verso-il-fiume-266379095" target="_blank" rel="noopener"><strong>Mulino Terrano – Fiume</strong><span>Facile · passa da Li Guira · lungo il corso d'acqua</span></a></li>
+          <li><a href="https://loc.wiki/t/255901539" target="_blank" rel="noopener"><strong>Via dei Mulini</strong><span>Facile · mulini storici, boschi e ruscelli · adatta alle famiglie</span></a></li>
+          <li><a href="https://es.wikiloc.com/rutas-senderismo/campora-agriturismo-li-guira-verso-il-fiume-267384470" target="_blank" rel="noopener"><strong>Campora – Li Guira – Fiume</strong><span>Media · attraverso il bosco, tra due borghi</span></a></li>
+          <li><a href="https://loc.wiki/t/139913855" target="_blank" rel="noopener"><strong>Via del Silenzio</strong><span>Media · il percorso più selvaggio</span></a></li>
+        </ul>
+        <p class="small">Per la strada, lo Zainetto del Mugnaio: prodotti locali per una sosta nel bosco. Chiedetelo al check-in.</p>
+      </div>
+      <div class="rv">
+        <h3 class="col-h">In auto, nei dintorni</h3>
+        <ul class="places">
+          <li><span>22 min</span><div><strong>Gole del Calore, Felitto</strong><p>Kayak e trekking tra le gole. E i fusilli fatti a mano.</p></div></li>
+          <li><span>30 min</span><div><strong>Roscigno Vecchia</strong><p>Il borgo abbandonato, museo a cielo aperto.</p></div></li>
+          <li><span>30 min</span><div><strong>Sacco e le gole del Sammaro</strong><p>L'eremo scavato nella roccia, sentieri selvaggi.</p></div></li>
+          <li><span>30 min</span><div><strong>Trentinara</strong><p>La terrazza del Cilento e il Volo dell'Angelo.</p></div></li>
+          <li><span>50 min</span><div><strong>Grotte di Castelcivita</strong><p>Stalattiti e leggende, per tutte le età.</p></div></li>
+        </ul>
+        <p class="small">La nostra guida ai borghi intorno a Stio: <a href="pdf/Guida_Borghi_Cilento_IT.pdf" target="_blank">italiano</a> · <a href="pdf/Guide_Villages_Cilento_EN.pdf" target="_blank">English</a> · <a href="pdf/Fuehrer_Doerfer_Cilento_DE.pdf" target="_blank">Deutsch</a> (PDF)</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -420,7 +486,7 @@ footer a:hover{color:var(--lino)}
     <div class="rv">
       <div class="eyebrow">Sapori della terra</div>
       <h2>Il giorno comincia <em>lento.</em></h2>
-      <p class="lead">Cornetti, pane tostato, yogurt con frutta e frutta secca, spremuta e marmellate di fichi e more. I prodotti dell'azienda e del territorio, l'orto a km 0 e la valle davanti agli occhi.</p>
+      <p class="lead">Cornetti, pane tostato, yogurt con frutta e frutta secca, spremuta e marmellate di fichi e more. I prodotti dell'azienda e del territorio, l'orto a km 0 e la valle davanti agli occhi. Inclusa o su richiesta, a seconda della tariffa.</p>
       <blockquote><p>«Colazione spettacolare, ricca di prodotti locali e fatti in casa.»</p><cite>Federica I. · Google</cite></blockquote>
     </div>
   </div>
@@ -468,6 +534,8 @@ footer a:hover{color:var(--lino)}
     <dl class="contatti rv">
       <div><dt>Indirizzo</dt><dd>Contrada Cannavali s.n.c., 84075 Stio (SA)</dd></div>
       <div><dt>Telefono</dt><dd><a href="tel:+393201464485">+39 320 146 4485</a> · <a href="tel:+393357812447">+39 335 781 2447</a></dd></div>
+      <div><dt>Come arrivare</dt><dd>90 min da Napoli · 40 min dall'uscita A3 Petina · ultimo tratto in montagna, meglio un'auto non troppo bassa</dd></div>
+      <div><dt>Orari</dt><dd>Check-in dalle 15:00 · check-out entro le 11:00</dd></div>
       <div><dt>Email</dt><dd><a href="mailto:info@liguira.it">info@liguira.it</a></dd></div>
     </dl>
   </div>
