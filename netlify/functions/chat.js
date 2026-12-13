@@ -1,0 +1,73 @@
+// Assistente del sito Li Guira.
+// Il testo con le informazioni (SYSTEM) sta qui sul server: il browser manda solo la conversazione.
+// Serve la variabile d'ambiente ANTHROPIC_API_KEY nelle impostazioni del sito su Netlify.
+
+const INFO = `
+Agriturismo Li Guira, Contrada Cannavali s.n.c., 84075 Stio (SA), nel Parco Nazionale del Cilento, a 500 m s.l.m.
+Casale in pietra del Cinquecento della famiglia Guida ("Li Guira" è il dialetto per "Li Guida"). Seguono l'agriturismo Francesco e Paolo con Fernando e Agustina, che vivono sul posto.
+40 ettari tra uliveto e bosco. Selezionato da Naturhäuschen. 5,0 su Google (31 recensioni).
+
+ALLOGGI (tutti indipendenti, con bagno; Wi-Fi veloce):
+- Il Fienile: 2 persone, camera al piano terra con bagno accessibile alle persone con disabilità. Era la stalla.
+- Il Nido: 2 persone, primo piano, cucina-soggiorno con camino. Per coppie.
+- La Gardenia: 4 persone, piano terra, cucina attrezzata, porta sul giardino.
+- Il Casale: 4 persone, su due livelli con due ingressi, 2 camere, 2 bagni, salotto, terrazza panoramica con barbecue.
+- L'Ulivo: 7 persone, primo piano, 2 bagni.
+- La Quercia: fino a 9 persone, è Il Nido + L'Ulivo insieme (3 bagni).
+Prezzi e disponibilità: non darli, rimanda alla prenotazione online https://liguira.it/hotelier-appartamenti/ o a WhatsApp.
+Colazione: con prodotti dell'azienda e del territorio; inclusa o a parte a seconda della tariffa.
+Check-in dalle 15:00, check-out entro le 11:00. Cani benvenuti (segnalarlo alla prenotazione).
+Stagione 2027: dal 3 aprile ai primi di novembre. Ai primi di novembre c'è la Festa della castagna.
+
+ESPERIENZE (si prenotano con l'alloggio o durante il soggiorno): aperitivo al tramonto (signature), Mani in pasta (pasta fatta a mano), griglia cilentana e asado al braciere, barbecue privato nel giardino panoramico, e-bike nel Parco (Gioi, Laurino, Magliano), stargazing (cielo senza inquinamento luminoso), yoga tra gli ulivi, degustazioni di prodotti locali. Zainetto del Mugnaio: prodotti locali per una sosta sul sentiero, da chiedere al check-in.
+SENTIERI: Mulino Terrano – Fiume (facile, passa da Li Guira), Via dei Mulini (facile, adatta a famiglie), Campora – Li Guira – Fiume (media), Via del Silenzio (media, la più selvaggia).
+DINTORNI: Gole del Calore a Felitto (22 min, kayak, fusilli), Roscigno Vecchia (30 min), Sacco e gole del Sammaro (30 min), Trentinara e Volo dell'Angelo (30 min), Grotte di Castelcivita (50 min).
+COME ARRIVARE: 90 min da Napoli, 40 min dall'uscita A3 Petina; ultimo tratto in montagna, meglio un'auto non troppo bassa.
+OLIO: Ostium, dal nome antico di Stio. Adotta un ulivo: 195 € (targhetta col nome, certificato, foto durante l'anno, 9 litri in 3 latte da 3 L, 10% di sconto su un soggiorno). Solo olio: 49 € la latta da 3 L. Pagina: https://app.liguira.it/adotta/it/
+CONTATTI: WhatsApp +39 320 146 4485, telefono +39 335 781 2447, info@liguira.it.
+`;
+
+const LANG = {
+  it: 'Rispondi in italiano.',
+  en: 'Reply in English.',
+  de: 'Antworte auf Deutsch.',
+};
+
+const system = (lang) => `Sei l'assistente del sito dell'Agriturismo Li Guira. Tono caldo, semplice, breve (al massimo 4-5 frasi). ${LANG[lang] || LANG.it}
+Usa solo queste informazioni. Se non sai qualcosa, non inventare: invita a scrivere su WhatsApp al +39 320 146 4485 o a info@liguira.it.
+Non confermare prenotazioni né prezzi: per quelli rimanda alla prenotazione online o a WhatsApp.
+${INFO}`;
+
+const headers = { 'Content-Type': 'application/json' };
+
+exports.handler = async (event) => {
+  if (event.httpMethod !== 'POST') return { statusCode: 405, headers, body: '{"error":"method"}' };
+  const key = process.env.ANTHROPIC_API_KEY;
+  if (!key) return { statusCode: 500, headers, body: '{"error":"config"}' };
+
+  let body;
+  try { body = JSON.parse(event.body || '{}'); } catch { return { statusCode: 400, headers, body: '{"error":"json"}' }; }
+
+  // Solo testo, solo gli ultimi 12 messaggi, massimo 1000 caratteri ciascuno.
+  const messages = (Array.isArray(body.messages) ? body.messages : [])
+    .filter(m => (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
+    .slice(-12)
+    .map(m => ({ role: m.role, content: m.content.slice(0, 1000) }));
+  if (!messages.length || messages[messages.length - 1].role !== 'user') {
+    return { statusCode: 400, headers, body: '{"error":"messages"}' };
+  }
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({ model: 'claude-haiku-4-5-20251001', max_tokens: 400, system: system(body.lang), messages }),
+    });
+    const data = await res.json();
+    const reply = data && data.content && data.content[0] && data.content[0].text;
+    if (!reply) return { statusCode: 502, headers, body: '{"error":"upstream"}' };
+    return { statusCode: 200, headers, body: JSON.stringify({ reply }) };
+  } catch (e) {
+    return { statusCode: 500, headers, body: '{"error":"network"}' };
+  }
+};
