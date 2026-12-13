@@ -742,6 +742,8 @@ sugg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>send(b
 }
 
 {
+/* URL dell'app web di Google Apps Script (apps-script/richieste-sito.gs). Vuoto = solo Netlify Forms. */
+const SCRIPT_URL='';
 const f=document.getElementById('reqForm'),msg=document.getElementById('reqMsg'),btn=document.getElementById('reqBtn'),
  inD=document.getElementById('reqIn'),outD=document.getElementById('reqOut');
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -751,9 +753,16 @@ f.addEventListener('submit',async e=>{
   e.preventDefault();msg.className='req-msg';
   if(outD.value<=inD.value){msg.className='req-msg err';msg.textContent='La data di partenza deve essere dopo quella di arrivo.';outD.focus();return}
   btn.disabled=true;msg.textContent='Invio in corso…';
+  const data=new URLSearchParams(new FormData(f)).toString();
   try{
-    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
-    if(!r.ok)throw new Error(r.status);
+    let sent=false;
+    // 1. Email a info@liguira.it + foglio Google (Apps Script, gratuito)
+    if(SCRIPT_URL){
+      try{await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data});sent=true}catch(x){}
+    }
+    // 2. Copia di riserva nei Forms di Netlify
+    try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data});if(r.ok)sent=true}catch(x){}
+    if(!sent)throw new Error('invio');
     f.reset();msg.className='req-msg ok';msg.textContent='Grazie! Abbiamo ricevuto la tua richiesta: ti rispondiamo entro 24 ore da info@liguira.it.';
   }catch(err){
     msg.className='req-msg err';msg.textContent='Non siamo riusciti a inviare la richiesta. Scrivici su WhatsApp: ';
