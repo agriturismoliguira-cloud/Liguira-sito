@@ -254,11 +254,15 @@ footer a:hover{color:var(--lino)}
 .contatti{max-width:900px;margin-left:auto;margin-right:auto}
 
 /* chat */
-.chat-fab{position:fixed;right:18px;bottom:18px;z-index:70;display:flex;align-items:center;gap:10px;background:var(--lino);color:#1a110b;border:0;border-radius:30px;padding:13px 18px;font:600 14px var(--sans);cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.45)}
-.chat-fab:focus-visible,.chat button:focus-visible,.chat input:focus-visible{outline:2px solid var(--brace-2);outline-offset:2px}
-@media(max-width:860px){.chat-fab{bottom:84px;padding:14px}.chat-fab span{display:none}}
+.fabs{position:fixed;right:18px;bottom:18px;z-index:70;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.fabs[hidden]{display:none}
+.fab{display:flex;align-items:center;gap:10px;border:0;border-radius:30px;padding:12px 18px;font:600 14px var(--sans);cursor:pointer;text-decoration:none;box-shadow:0 8px 30px rgba(0,0,0,.45);min-height:48px}
+.fab-chat{background:var(--lino);color:#1a110b}
+.fab-wa{background:#1f7a4d;color:#fff}
+.fab:focus-visible,.chat button:focus-visible,.chat input:focus-visible{outline:2px solid var(--brace-2);outline-offset:2px}
+@media(max-width:860px){.fabs{bottom:84px;right:14px}.fab{padding:0;width:52px;height:52px;justify-content:center}.fab span{display:none}}
 .chat{position:fixed;right:18px;bottom:18px;z-index:80;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100svh - 110px));background:var(--pietra);border:1px solid rgba(236,227,212,.14);border-radius:6px;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden}
-.chat[hidden],.chat-sugg[hidden],.chat-fab[hidden]{display:none}
+.chat[hidden],.chat-sugg[hidden]{display:none}
 @media(max-width:600px){.chat{right:12px;left:12px;width:auto;bottom:12px;height:calc(100svh - 90px)}}
 .chat-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--notte);border-bottom:1px solid rgba(236,227,212,.1)}
 .chat-head strong{display:block;font-family:var(--serif);font-weight:400;font-size:19px}
@@ -574,10 +578,16 @@ footer a:hover{color:var(--lino)}
 <a class="sticky btn btn-brace" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener">Prenota il tuo soggiorno</a>
 
 
-<button class="chat-fab" id="chatFab" aria-label="Apri l'assistente di Li Guira" aria-expanded="false">
-  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
-  <span>Chiedi a noi</span>
-</button>
+<div class="fabs" id="fabs">
+  <a class="fab fab-wa" href="https://wa.me/393201464485?text=Ciao%2C%20vorrei%20informazioni%20su%20Li%20Guira" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+  <button class="fab fab-chat" id="chatFab" aria-label="Apri l'assistente di Li Guira" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+    <span>Chiedi a noi</span>
+  </button>
+</div>
 <div class="chat" id="chat" role="dialog" aria-label="Assistente di Li Guira" hidden>
   <div class="chat-head">
     <div><strong>Assistente Li Guira</strong><small>Alloggi, esperienze, come arrivare</small></div>
@@ -620,7 +630,8 @@ function add(text,who,link){
   if(link){const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent='+39 320 146 4485';d.appendChild(a)}
   msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;
 }
-function open(o){box.hidden=!o;fab.hidden=o;fab.setAttribute('aria-expanded',o);if(o){if(!msgs.children.length)add(T.hi,'bot');inp.focus()}}
+const fabs=document.getElementById('fabs');
+function open(o){box.hidden=!o;fabs.hidden=o;fab.setAttribute('aria-expanded',o);if(o){if(!msgs.children.length)add(T.hi,'bot');inp.focus()}}
 fab.addEventListener('click',()=>open(true));
 document.getElementById('chatClose').addEventListener('click',()=>open(false));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)open(false)});
