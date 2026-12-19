@@ -11,9 +11,9 @@
 <meta property="og:title" content="Agriturismo Li Guira — Real nature. Genuine hospitality.">
 <meta property="og:description" content="A stone farmhouse among the olive trees of Stio, in the heart of Cilento.">
 <meta property="og:image" content="../img/hero-poster.jpg">
-<link rel="alternate" hreflang="it" href="https://liguira-sito.netlify.app/">
-<link rel="alternate" hreflang="en" href="https://liguira-sito.netlify.app/en/">
-<link rel="alternate" hreflang="de" href="https://liguira-sito.netlify.app/de/">
+<link rel="alternate" hreflang="it" href="/">
+<link rel="alternate" hreflang="en" href="/en/">
+<link rel="alternate" hreflang="de" href="/de/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Archivo:wght@400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
@@ -580,7 +580,7 @@ footer a:hover{color:var(--lino)}
     <div class="eyebrow rv">Availability request</div>
     <h2 class="rv">Send us your dates, <em>we'll take care of the rest.</em></h2>
     <p class="lead rv">This isn't a booking: we'll reply within 24 hours from info@liguira.it with availability and a quote.</p>
-    <form class="req rv" id="reqForm" name="richiesta" method="POST" data-netlify="true" netlify-honeypot="sito-web">
+    <form class="req rv" id="reqForm" name="richiesta" method="POST">
       <input type="hidden" name="form-name" value="richiesta">
       <input type="hidden" name="lingua" value="EN">
       <p class="hp"><label>Leave empty: <input name="sito-web" tabindex="-1" autocomplete="off"></label></p>
@@ -736,7 +736,7 @@ async function send(text){
   add(text,'me');history.push({role:'user',content:text});
   const w=add(T.wait,'bot wait');
   try{
-    const r=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang,messages:history})});
+    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang,messages:history})});
     const d=await r.json();w.remove();
     if(r.ok&&d.reply){history.push({role:'assistant',content:d.reply});add(d.reply,'bot')}
     else{history.pop();add(T.err,'bot',WA)}
@@ -748,7 +748,7 @@ sugg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>send(b
 }
 
 {
-/* URL dell'app web di Google Apps Script (apps-script/richieste-sito.gs). Vuoto = solo Netlify Forms. */
+/* URL dell'app web di Google Apps Script (apps-script/richieste-sito.gs): email a info@ + foglio Google. */
 const SCRIPT_URL='https://script.google.com/macros/s/AKfycbwLnDWLlOrMOcDZOhoWxZca8gIgxB5kjy2agHkDxiPBG4KZgXanuWHLs5qoqV55DtU/exec';
 const f=document.getElementById('reqForm'),msg=document.getElementById('reqMsg'),btn=document.getElementById('reqBtn'),
  inD=document.getElementById('reqIn'),outD=document.getElementById('reqOut');
@@ -766,8 +766,6 @@ f.addEventListener('submit',async e=>{
     if(SCRIPT_URL){
       try{await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data});sent=true}catch(x){}
     }
-    // 2. Copia di riserva nei Forms di Netlify
-    try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data});if(r.ok)sent=true}catch(x){}
     if(!sent)throw new Error('invio');
     f.reset();msg.className='req-msg ok';msg.textContent='Thank you! We have received your request and will reply within 24 hours from info@liguira.it.';
   }catch(err){

@@ -1,6 +1,6 @@
-// Assistente del sito Li Guira.
-// Il testo con le informazioni (SYSTEM) sta qui sul server: il browser manda solo la conversazione.
-// Serve la variabile d'ambiente ANTHROPIC_API_KEY nelle impostazioni del sito su Netlify.
+// Assistente del sito Li Guira (Cloudflare Pages Function: risponde su /api/chat).
+// Il testo con le informazioni sta qui sul server: il browser manda solo la conversazione.
+// Serve il segreto ANTHROPIC_API_KEY nelle impostazioni del progetto su Cloudflare.
 
 const INFO = `
 Agriturismo Li Guira, Contrada Cannavali s.n.c., 84075 Stio (SA), nel Parco Nazionale del Cilento, a 500 m s.l.m.
@@ -38,24 +38,21 @@ Usa solo queste informazioni. Se non sai qualcosa, non inventare: invita a scriv
 Non confermare prenotazioni né prezzi: per quelli rimanda alla prenotazione online o a WhatsApp.
 ${INFO}`;
 
-const headers = { 'Content-Type': 'application/json' };
+const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json' } });
 
-exports.handler = async (event) => {
-  if (event.httpMethod !== 'POST') return { statusCode: 405, headers, body: '{"error":"method"}' };
-  const key = process.env.ANTHROPIC_API_KEY;
-  if (!key) return { statusCode: 500, headers, body: '{"error":"config"}' };
+export async function onRequestPost({ request, env }) {
+  const key = env.ANTHROPIC_API_KEY;
+  if (!key) return json({ error: 'config' }, 500);
 
   let body;
-  try { body = JSON.parse(event.body || '{}'); } catch { return { statusCode: 400, headers, body: '{"error":"json"}' }; }
+  try { body = await request.json(); } catch { return json({ error: 'json' }, 400); }
 
   // Solo testo, solo gli ultimi 12 messaggi, massimo 1000 caratteri ciascuno.
   const messages = (Array.isArray(body.messages) ? body.messages : [])
-    .filter(m => (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
+    .filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
     .slice(-12)
     .map(m => ({ role: m.role, content: m.content.slice(0, 1000) }));
-  if (!messages.length || messages[messages.length - 1].role !== 'user') {
-    return { statusCode: 400, headers, body: '{"error":"messages"}' };
-  }
+  if (!messages.length || messages[messages.length - 1].role !== 'user') return json({ error: 'messages' }, 400);
 
   try {
     const res = await fetch('https://api.anthropic.com/v1/messages', {
@@ -65,9 +62,11 @@ exports.handler = async (event) => {
     });
     const data = await res.json();
     const reply = data && data.content && data.content[0] && data.content[0].text;
-    if (!reply) return { statusCode: 502, headers, body: '{"error":"upstream"}' };
-    return { statusCode: 200, headers, body: JSON.stringify({ reply }) };
+    if (!reply) return json({ error: 'upstream' }, 502);
+    return json({ reply });
   } catch (e) {
-    return { statusCode: 500, headers, body: '{"error":"network"}' };
+    return json({ error: 'network' }, 500);
   }
-};
+}
+
+export function onRequest() { return json({ error: 'method' }, 405); }
