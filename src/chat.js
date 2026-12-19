@@ -71,6 +71,6 @@ async function onRequestPost({ request, env }) {
 }
 
 export async function handleChat(request, env) {
-  if (request.method !== 'POST') return json({ error: 'method' }, 405);
+  if (request.method !== 'POST') return json({ error: 'method', key: Boolean(env.ANTHROPIC_API_KEY) }, 405);
   return onRequestPost({ request, env });
 }
