@@ -14,7 +14,7 @@ ALLOGGI (tutti indipendenti, con bagno; Wi-Fi veloce):
 - Il Casale: 4 persone, su due livelli con due ingressi, 2 camere, 2 bagni, salotto, terrazza panoramica con barbecue.
 - L'Ulivo: 7 persone, primo piano, 2 bagni.
 - La Quercia: fino a 9 persone, è Il Nido + L'Ulivo insieme (3 bagni).
-Prezzi e disponibilità: non darli, rimanda alla prenotazione online https://liguira.it/hotelier-appartamenti/ o a WhatsApp.
+Prezzi e disponibilità: non darli, rimanda alla prenotazione online (link indicato sopra) o a WhatsApp.
 Colazione: con prodotti dell'azienda e del territorio; inclusa o a parte a seconda della tariffa.
 Check-in dalle 15:00, check-out entro le 10:00. Cani benvenuti (segnalarlo alla prenotazione).
 Stagione 2027: dal 3 aprile ai primi di novembre. Ai primi di novembre c'è la Festa della castagna.
@@ -28,14 +28,20 @@ CONTATTI: WhatsApp e telefono +39 320 146 4485, info@liguira.it.
 `;
 
 const LANG = {
-  it: 'Rispondi in italiano.',
+  it: 'Rispondi in italiano, dando del tu.',
   en: 'Reply in English.',
-  de: 'Antworte auf Deutsch.',
+  de: 'Antworte auf Deutsch und sieze den Gast (Sie).',
+};
+const BOOK = {
+  it: 'https://liguira.it/hotelier-appartamenti/',
+  en: 'https://liguira.it/en/hotelier-apartments/',
+  de: 'https://liguira.it/de/hotelier-hunterkunfte/',
 };
 
 const system = (lang) => `Sei l'assistente del sito dell'Agriturismo Li Guira. Tono caldo, semplice, breve (al massimo 4-5 frasi). ${LANG[lang] || LANG.it}
 Usa solo queste informazioni. Se non sai qualcosa, non inventare: invita a scrivere su WhatsApp al +39 320 146 4485 o a info@liguira.it.
-Non confermare prenotazioni né prezzi: per quelli rimanda alla prenotazione online o a WhatsApp.
+Non confermare prenotazioni né prezzi: per quelli rimanda alla prenotazione online (${BOOK[lang] || BOOK.it}) o a WhatsApp.
+Scrivi in testo semplice: niente markdown, niente asterischi, niente elenchi puntati; al massimo un'emoji.
 ${INFO}`;
 
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json' } });

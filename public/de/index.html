@@ -51,11 +51,13 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .logo{font-family:var(--serif);font-size:24px;text-decoration:none;letter-spacing:.01em}
 .logo span{font-style:italic;color:var(--brace-2)}
 .links{display:flex;gap:30px;align-items:center}
-.links a{text-decoration:none;font-size:14px;color:var(--lino-2)}
+.links a{text-decoration:none;font-size:14px;color:var(--lino-2);white-space:nowrap}
+.logo{white-space:nowrap}
+@media(max-width:1240px){.links{gap:20px}}
 .links a:hover{color:var(--lino)}
 .links .btn{padding:11px 18px;font-size:12px;color:#1a110b}
 .lang{display:flex;gap:12px}.links .lg{font-size:12px;letter-spacing:.12em;font-weight:600}.links .lg[aria-current]{color:var(--brace-2)}
-@media(max-width:860px){.links a:not(.btn):not(.lg){display:none}.links{gap:16px}}
+@media(max-width:1100px){.links a:not(.btn):not(.lg){display:none}.links{gap:16px}}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:0 0 9vh;overflow:hidden}
@@ -738,7 +740,7 @@ async function send(text){
   try{
     const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang,messages:history})});
     const d=await r.json();w.remove();
-    if(r.ok&&d.reply){history.push({role:'assistant',content:d.reply});add(d.reply,'bot')}
+    if(r.ok&&d.reply){history.push({role:'assistant',content:d.reply});add(d.reply.replace(/\*\*(.+?)\*\*/g,'$1').replace(/^\s*[-*] /gm,'• '),'bot')}
     else{history.pop();add(T.err,'bot',WA)}
   }catch(e){w.remove();history.pop();add(T.err,'bot',WA)}
   busy=false;
