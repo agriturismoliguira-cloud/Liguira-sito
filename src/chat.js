@@ -42,7 +42,7 @@ const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, 
 
 async function onRequestPost({ request, env }) {
   const key = env.ANTHROPIC_API_KEY;
-  if (!key) return json({ error: 'config' }, 500);
+  if (!key) { console.error('chat: manca il segreto ANTHROPIC_API_KEY'); return json({ error: 'config' }, 500); }
 
   let body;
   try { body = await request.json(); } catch { return json({ error: 'json' }, 400); }
@@ -62,9 +62,10 @@ async function onRequestPost({ request, env }) {
     });
     const data = await res.json();
     const reply = data && data.content && data.content[0] && data.content[0].text;
-    if (!reply) return json({ error: 'upstream' }, 502);
+    if (!reply) { console.error('chat: errore Anthropic', res.status, JSON.stringify(data && data.error)); return json({ error: 'upstream', status: res.status }, 502); }
     return json({ reply });
   } catch (e) {
+    console.error('chat: errore di rete', String(e));
     return json({ error: 'network' }, 500);
   }
 }
