@@ -8,8 +8,10 @@
     "binding": "ASSETS",
     "run_worker_first": true
   },
-  // liguira.com e www.liguira.com reindirizzano a liguira.it (vedi src/worker.js).
+  // liguira.it: nuovo sito + WordPress per le prenotazioni; www e liguira.com reindirizzano a liguira.it (vedi src/worker.js).
   "routes": [
+    { "pattern": "liguira.it/*", "zone_name": "liguira.it" },
+    { "pattern": "www.liguira.it/*", "zone_name": "liguira.it" },
     { "pattern": "liguira.com/*", "zone_name": "liguira.com" },
     { "pattern": "www.liguira.com/*", "zone_name": "liguira.com" }
   ],
