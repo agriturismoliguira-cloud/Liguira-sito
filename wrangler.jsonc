@@ -1,6 +1,6 @@
 {
   // Sito Li Guira su Cloudflare Workers: file statici in public/, assistente su /api/chat.
-  "name": "liguira",
+  "name": "liguira-sito",
   "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
   "assets": {
