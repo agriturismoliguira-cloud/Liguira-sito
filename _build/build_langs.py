@@ -8,7 +8,7 @@ ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 SRC = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 
 BOOK = {'en': 'https://liguira.it/en/hotelier-apartments/', 'de': 'https://liguira.it/de/hotelier-hunterkunfte/'}
-ADOTTA = 'https://app.liguira.it/adotta/'
+ADOTTA = {'en': 'https://app.liguira.it/adotta/en/', 'de': 'https://app.liguira.it/adotta/de/'}
 
 # (italiano, inglese, tedesco)
 T = [
@@ -227,11 +227,11 @@ T = [
 ("Una targhetta in legno col tuo nome sul tuo ulivo, il certificato di adozione, le sue foto durante l'anno e 9 litri di Ostium. In più, il 10% di sconto su un soggiorno a Li Guira.",
  'A wooden name tag on your own tree, an adoption certificate, photos of it through the year and 9 litres of Ostium. Plus 10% off a stay at Li Guira.',
  'Ein Holzschild mit Ihrem Namen an Ihrem Baum, eine Adoptionsurkunde, Fotos im Lauf des Jahres und 9 Liter Ostium. Dazu 10 % Rabatt auf einen Aufenthalt in Li Guira.'),
-('<strong>Adotta un ulivo</strong><span>195 € · 3 latte da 3 litri</span>', '<strong>Adopt an olive tree</strong><span>€195 · three 3-litre tins</span>', '<strong>Olivenbaum adoptieren</strong><span>195 € · 3 Kanister à 3 Liter</span>'),
-('<strong>Solo olio</strong><span>49 € · latta da 3 litri</span>', '<strong>Oil only</strong><span>€49 · one 3-litre tin</span>', '<strong>Nur Öl</strong><span>49 € · 1 Kanister à 3 Liter</span>'),
+('<strong>Adotta un ulivo</strong><span>195 € · 3 latte da 3 litri</span>', '<strong>Adopt an olive tree</strong><span>€249 · 9 litres · delivery included</span>', '<strong>Olivenbaum adoptieren</strong><span>249 € · 9 Liter · Lieferung inklusive</span>'),
+('<strong>Solo olio</strong><span>49 € · latta da 3 litri</span>', '<strong>Oil box</strong><span>€199 · three 3-litre tins · delivery included</span>', '<strong>Öl-Box</strong><span>199 € · 3 Kanister à 3 Liter · Lieferung inklusive</span>'),
 ('Prenoti ora e paghi solo dopo la nostra conferma. Spedizione a fine gennaio, o ritiro a Li Guira.',
- 'Reserve now and pay only after we confirm. Shipped at the end of January, or collect it at Li Guira.',
- 'Jetzt reservieren, bezahlen erst nach unserer Bestätigung. Versand Ende Januar oder Abholung in Li Guira.'),
+ 'Reserve now and pay only after we confirm. Delivered to your home, shipping included.',
+ 'Jetzt reservieren, bezahlen erst nach unserer Bestätigung. Lieferung nach Hause inklusive.'),
 ('rel="noopener">Tutti i dettagli →</a>', 'rel="noopener">All the details →</a>', 'rel="noopener">Alle Details →</a>'),
 # --- colazione
 ('alt="Vassoio della colazione con cornetti, pane tostato, yogurt, frutta e marmellate"', 'alt="Breakfast tray with croissants, toast, yogurt, fruit and jams"', 'alt="Frühstückstablett mit Hörnchen, Toast, Joghurt, Obst und Marmeladen"'),
@@ -381,7 +381,7 @@ def build(lang):
     s = re.sub(r'(src|poster|href|content)="(img|video|pdf)/', r'\1="../\2/', s)
     # prenotazione e Adotta nella lingua giusta
     s = s.replace('https://liguira.it/hotelier-appartamenti/', BOOK[lang])
-    s = s.replace('https://app.liguira.it/adotta/it/#prenota', ADOTTA).replace('https://app.liguira.it/adotta/it/', ADOTTA)
+    s = s.replace('https://app.liguira.it/adotta/it/#prenota', ADOTTA[lang] + '#prenota').replace('https://app.liguira.it/adotta/it/', ADOTTA[lang])
     # selettore lingua
     s = s.replace('<a class="lg" href="./" hreflang="it" aria-current="true">IT</a><a class="lg" href="en/" hreflang="en">EN</a><a class="lg" href="de/" hreflang="de">DE</a>',
                   '<a class="lg" href="../" hreflang="it">IT</a>'
