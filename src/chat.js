@@ -16,7 +16,7 @@ ALLOGGI (tutti indipendenti, con bagno; Wi-Fi veloce):
 - La Quercia: fino a 9 persone, è Il Nido + L'Ulivo insieme (3 bagni).
 Prezzi e disponibilità: non darli, rimanda alla prenotazione online https://liguira.it/hotelier-appartamenti/ o a WhatsApp.
 Colazione: con prodotti dell'azienda e del territorio; inclusa o a parte a seconda della tariffa.
-Check-in dalle 15:00, check-out entro le 11:00. Cani benvenuti (segnalarlo alla prenotazione).
+Check-in dalle 15:00, check-out entro le 10:00. Cani benvenuti (segnalarlo alla prenotazione).
 Stagione 2027: dal 3 aprile ai primi di novembre. Ai primi di novembre c'è la Festa della castagna.
 
 ESPERIENZE (si prenotano con l'alloggio o durante il soggiorno): aperitivo al tramonto (signature), Mani in pasta (pasta fatta a mano), griglia cilentana e asado al braciere, barbecue privato nel giardino panoramico, e-bike nel Parco (Gioi, Laurino, Magliano), stargazing (cielo senza inquinamento luminoso), yoga tra gli ulivi, degustazioni di prodotti locali. Zainetto del Mugnaio: prodotti locali per una sosta sul sentiero, da chiedere al check-in.

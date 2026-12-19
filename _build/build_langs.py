@@ -343,7 +343,7 @@ T = [
 ('<dt>Come arrivare</dt><dd>90 min da Napoli · 40 min dall\'uscita A3 Petina · ultimo tratto in montagna, meglio un\'auto non troppo bassa</dd>',
  '<dt>Getting here</dt><dd>90 min from Naples · 40 min from the A3 Petina exit · the last stretch is a mountain road, so avoid very low cars</dd>',
  '<dt>Anreise</dt><dd>90 Min. ab Neapel · 40 Min. ab der Ausfahrt Petina (A3) · das letzte Stück ist eine Bergstraße, besser kein sehr tiefes Auto</dd>'),
-('<dt>Orari</dt><dd>Check-in dalle 15:00 · check-out entro le 11:00</dd>', '<dt>Times</dt><dd>Check-in from 3 pm · check-out by 11 am</dd>', '<dt>Zeiten</dt><dd>Check-in ab 15:00 Uhr · Check-out bis 11:00 Uhr</dd>'),
+('<dt>Orari</dt><dd>Check-in dalle 15:00 · check-out entro le 10:00</dd>', '<dt>Times</dt><dd>Check-in from 3 pm · check-out by 10 am</dd>', '<dt>Zeiten</dt><dd>Check-in ab 15:00 Uhr · Check-out bis 10:00 Uhr</dd>'),
 # --- footer
 ('rel="noopener">Come arrivare</a>', 'rel="noopener">Directions</a>', 'rel="noopener">Anfahrt</a>'),
 ('rel="noopener">Olio Ostium e Adotta un ulivo</a>', 'rel="noopener">Ostium oil and Adopt an olive tree</a>', 'rel="noopener">Ostium-Öl und Olivenbaum-Adoption</a>'),
