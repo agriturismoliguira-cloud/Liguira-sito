@@ -8,5 +8,7 @@
     "binding": "ASSETS",
     "run_worker_first": true
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Non cancellare le variabili impostate dal pannello di Cloudflare a ogni pubblicazione.
+  "keep_vars": true
 }
