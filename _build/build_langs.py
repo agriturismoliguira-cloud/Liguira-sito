@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Genera en/index.html e de/index.html a partire da index.html (italiano).
-Uso: python3 _build/build_langs.py   (dalla cartella del sito)
+Uso: python3 _build/build_langs.py   (genera public/en e public/de da public/index.html)
 Ogni testo italiano modificato in index.html va aggiornato anche qui, altrimenti lo script si ferma."""
 import re, sys, os
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'public')
 SRC = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 
 BOOK = {'en': 'https://liguira.it/en/hotelier-apartments/', 'de': 'https://liguira.it/de/hotelier-hunterkunfte/'}

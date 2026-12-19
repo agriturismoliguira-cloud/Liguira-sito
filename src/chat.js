@@ -1,6 +1,6 @@
-// Assistente del sito Li Guira (Cloudflare Pages Function: risponde su /api/chat).
+// Assistente del sito Li Guira: risponde su /api/chat (vedi src/worker.js).
 // Il testo con le informazioni sta qui sul server: il browser manda solo la conversazione.
-// Serve il segreto ANTHROPIC_API_KEY nelle impostazioni del progetto su Cloudflare.
+// Serve il segreto ANTHROPIC_API_KEY nelle impostazioni del Worker su Cloudflare.
 
 const INFO = `
 Agriturismo Li Guira, Contrada Cannavali s.n.c., 84075 Stio (SA), nel Parco Nazionale del Cilento, a 500 m s.l.m.
@@ -40,7 +40,7 @@ ${INFO}`;
 
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json' } });
 
-export async function onRequestPost({ request, env }) {
+async function onRequestPost({ request, env }) {
   const key = env.ANTHROPIC_API_KEY;
   if (!key) return json({ error: 'config' }, 500);
 
@@ -69,4 +69,7 @@ export async function onRequestPost({ request, env }) {
   }
 }
 
-export function onRequest() { return json({ error: 'method' }, 405); }
+export async function handleChat(request, env) {
+  if (request.method !== 'POST') return json({ error: 'method' }, 405);
+  return onRequestPost({ request, env });
+}
