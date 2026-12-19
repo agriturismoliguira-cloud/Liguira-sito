@@ -8,7 +8,8 @@ ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 SRC = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 
 BOOK = {'en': 'https://liguira.it/en/hotelier-apartments/', 'de': 'https://liguira.it/de/hotelier-hunterkunfte/'}
-ADOTTA = {'en': 'https://app.liguira.it/adotta/en/', 'de': 'https://app.liguira.it/adotta/de/'}
+# Da passare a /adotta/en/ e /adotta/de/ quando Netlify pubblica le nuove pagine dell'app.
+ADOTTA = {'en': 'https://app.liguira.it/adotta/', 'de': 'https://app.liguira.it/adotta/'}
 
 # (italiano, inglese, tedesco)
 T = [
