@@ -15,11 +15,11 @@ ADOTTA = {'en': 'https://app.liguira.it/adotta/', 'de': 'https://app.liguira.it/
 T = [
 # --- head
 ('<html lang="it">', '<html lang="en">', '<html lang="de">'),
-('<title>Agriturismo Li Guira — Stio, Cilento</title>', '<title>Agriturismo Li Guira — Stio, Cilento, Italy</title>', '<title>Agriturismo Li Guira — Stio, Cilento, Italien</title>'),
+('<title>Agriturismo Li Guira — Stio, Cilento</title>', '<title>Agriturismo Li Guira — Stio, Cilento, Italy</title>', '<title>Agriturismo Li Guira – Stio, Cilento, Italien</title>'),
 ('content="Un casale in pietra tra gli ulivi di Stio, nel Parco Nazionale del Cilento. Pochi alloggi, molto spazio, il privilegio del silenzio."',
  'content="A stone farmhouse among the olive trees of Stio, in Cilento National Park, southern Italy. Few apartments, lots of space, the luxury of silence."',
  'content="Ein Landhaus aus Stein zwischen den Olivenbäumen von Stio im Nationalpark Cilento, Süditalien. Wenige Unterkünfte, viel Raum, der Luxus der Stille."'),
-('content="Agriturismo Li Guira — Natura vera. Ospitalità autentica."', 'content="Agriturismo Li Guira — Real nature. Genuine hospitality."', 'content="Agriturismo Li Guira — Echte Natur. Ehrliche Gastfreundschaft."'),
+('content="Agriturismo Li Guira — Natura vera. Ospitalità autentica."', 'content="Agriturismo Li Guira — Real nature. Genuine hospitality."', 'content="Agriturismo Li Guira – Echte Natur. Ehrliche Gastfreundschaft."'),
 ('content="Un casale in pietra tra gli ulivi di Stio, nel cuore del Cilento."', 'content="A stone farmhouse among the olive trees of Stio, in the heart of Cilento."', 'content="Ein Landhaus aus Stein zwischen den Olivenbäumen von Stio, im Herzen des Cilento."'),
 # --- nav
 ('<a href="#luogo">Il luogo</a>', '<a href="#luogo">The place</a>', '<a href="#luogo">Der Ort</a>'),
@@ -74,7 +74,7 @@ T = [
  'Der Ort trägt den Namen der Familie: „Li Guira“ heißt im Dialekt des Cilento „I Guida“, also die Guidas. Die Familie Guida lebt seit Jahrhunderten in Stio.'),
 ("Il Casale, che in paese chiamano ancora «il Casino», è del Cinquecento: era un rifugio per le pecore, e nelle sue pietre restano le tracce di contratti scritti in latino. Angelo Guida fu il primo a lasciare Stio, per studiare medicina a Napoli, ma ogni estate riportava qui i suoi tre figli. Oggi Francesco e Paolo seguono l'agriturismo insieme a Fernando e Agustina, che vivono a Li Guira e si prendono cura degli ospiti e del posto.",
  'The Casale, still called “il Casino” in the village, dates from the 1500s. It was a shelter for sheep, and its stones still bear traces of contracts written in Latin. Angelo Guida was the first to leave Stio, to study medicine in Naples, yet every summer he brought his three children back here. Today Francesco and Paolo run the farm stay together with Fernando and Agustina, who live at Li Guira and look after the guests and the land.',
- 'Das Casale, im Dorf noch immer „il Casino“ genannt, stammt aus dem 16. Jahrhundert. Es war ein Unterschlupf für Schafe, und in seinen Steinen sind noch Spuren lateinischer Verträge zu sehen. Angelo Guida verließ Stio als Erster, um in Neapel Medizin zu studieren, doch jeden Sommer kehrte er mit seinen drei Kindern hierher zurück. Heute führen Francesco und Paolo das Agriturismo gemeinsam mit Fernando und Agustina, die in Li Guira leben und sich um die Gäste und den Ort kümmern.'),
+ 'Das Casale, im Dorf noch immer „il Casino“ genannt, stammt aus dem 16. Jahrhundert. Es war ein Unterschlupf für Schafe, und in seinen Steinen sind noch Spuren lateinischer Verträge zu sehen. Angelo Guida verließ Stio als Erster, um in Neapel Medizin zu studieren, doch jeden Sommer kehrte er mit seinen drei Kindern hierher zurück. Heute führen Francesco und Paolo den Agriturismo gemeinsam mit Fernando und Agustina, die in Li Guira leben und sich um die Gäste und den Ort kümmern.'),
 ("Li Guira non è nato per fare profitto. È nato per tenere viva una terra che la famiglia ha sempre amato, e per farla conoscere a chi non l'avrebbe mai scoperta.",
  'Li Guira was not created to make a profit. It was created to keep alive a land the family has always loved, and to share it with people who would never have found it.',
  'Li Guira ist nicht entstanden, um Gewinn zu machen. Es soll ein Stück Land lebendig halten, das die Familie immer geliebt hat, und es Menschen zeigen, die es sonst nie entdeckt hätten.'),
@@ -116,7 +116,7 @@ T = [
  '<i>Früher lagerte hier das Brennholz für den Winter.</i> Im Erdgeschoss, mit Holzbalken, ausgestatteter Küche und Tür zum Garten.'),
 ('<i>Era la stalla delle mucche: le travi sono quelle di allora.</i> Camera al piano terra con bagno accessibile alle persone con disabilità.',
  '<i>This was the cowshed: the beams are the original ones.</i> A ground-floor room with a wheelchair-accessible bathroom.',
- '<i>Hier war der Kuhstall: die Balken sind noch die alten.</i> Zimmer im Erdgeschoss mit barrierefreiem Bad.'),
+ '<i>Hier war der Kuhstall: Die alten Balken sind noch erhalten.</i> Zimmer im Erdgeschoss mit barrierefreiem Bad.'),
 ('<i>Come la quercia secolare ai margini del terreno.</i> Il Nido e L\'Ulivo insieme: tre bagni e cucina grande per i gruppi più numerosi.',
  '<i>Like the ancient oak at the edge of the land.</i> Il Nido and L\'Ulivo together: three bathrooms and a big kitchen for larger groups.',
  '<i>Wie die jahrhundertealte Eiche am Rand des Grundstücks.</i> Il Nido und L\'Ulivo zusammen: drei Bäder und eine große Küche für größere Gruppen.'),
@@ -167,7 +167,7 @@ T = [
 ('alt="Colline e boschi del Parco del Cilento"', 'alt="Hills and woods of Cilento National Park"', 'alt="Hügel und Wälder im Nationalpark Cilento"'),
 ('<span class="tag">In e-bike</span><h3>Wild Forest Ride</h3><p>Pedala tra boschi, borghi e sentieri del Parco. Senza fretta, senza fatica in salita.</p>',
  '<span class="tag">By e-bike</span><h3>Wild Forest Ride</h3><p>Ride through the woods, villages and trails of the Park. No hurry, no strain on the climbs.</p>',
- '<span class="tag">Mit dem E-Bike</span><h3>Wild Forest Ride</h3><p>Radeln Sie durch Wälder, Dörfer und Wege des Parks. Ohne Eile, ohne Mühe bergauf.</p>'),
+ '<span class="tag">Mit dem E-Bike</span><h3>Wild Forest Ride</h3><p>Radeln Sie durch Wälder und Dörfer, über die Wege des Parks. Ohne Eile, ohne Mühe bergauf.</p>'),
 ('<h3>Yoga tra gli ulivi</h3><p>Respira, rallenta, ritrova il tuo ritmo. Sessioni immerse nella natura.</p>',
  '<h3>Yoga among the olive trees</h3><p>Breathe, slow down, find your own rhythm. Sessions surrounded by nature.</p>',
  '<h3>Yoga zwischen Olivenbäumen</h3><p>Atmen, langsamer werden, den eigenen Rhythmus finden. Yogastunden mitten in der Natur.</p>'),
@@ -194,7 +194,7 @@ T = [
 ('<strong>Sacco e le gole del Sammaro</strong><p>L\'eremo scavato nella roccia, sentieri selvaggi.</p>', '<strong>Sacco and the Sammaro gorges</strong><p>The hermitage carved into the rock, wild trails.</p>', '<strong>Sacco und die Sammaro-Schlucht</strong><p>Die in den Fels gehauene Einsiedelei, wilde Pfade.</p>'),
 ("<p>La terrazza del Cilento e il Volo dell'Angelo.</p>", '<p>The “balcony of Cilento” and the Flight of the Angel zipline.</p>', '<p>Die „Terrasse des Cilento“ und die Seilrutsche Volo dell\'Angelo.</p>'),
 ('<strong>Grotte di Castelcivita</strong><p>Stalattiti e leggende, per tutte le età.</p>', '<strong>Castelcivita Caves</strong><p>Stalactites and legends, for all ages.</p>', '<strong>Grotten von Castelcivita</strong><p>Tropfsteine und Legenden, für jedes Alter.</p>'),
-('La nostra guida ai borghi intorno a Stio:', 'Our guide to the villages around Stio:', 'Unser Führer zu den Dörfern rund um Stio:'),
+('La nostra guida ai borghi intorno a Stio:', 'Our guide to the villages around Stio:', 'Unser Reiseführer zu den Dörfern rund um Stio:'),
 # --- fauna
 ('aria-label="Cinghiale, volpe e mucche al pascolo vicino a Li Guira"', 'aria-label="Wild boar, fox and grazing cows near Li Guira"', 'aria-label="Wildschwein, Fuchs und weidende Kühe bei Li Guira"'),
 ('<div class="eyebrow rv">Natura selvaggia</div>', '<div class="eyebrow rv">Wild nature</div>', '<div class="eyebrow rv">Wilde Natur</div>'),
@@ -210,7 +210,7 @@ T = [
  'Li Guira ist vor allem ein Familienbetrieb. Unser natives Olivenöl extra heißt Ostium, nach dem alten Namen von Stio, und folgt einem einfachen Grundsatz: Qualität vor Menge. Die Olivenbäume, der Gemüsegarten und der Rhythmus der Jahreszeiten sind keine Dekoration: Sie prägen alles.'),
 ('<h3>La terra</h3><p>Uliveti su colline ventilate, coltivati nel rispetto dei cicli naturali e della biodiversità.</p>',
  '<h3>The land</h3><p>Olive groves on breezy hillsides, farmed with respect for natural cycles and biodiversity.</p>',
- '<h3>Das Land</h3><p>Olivenhaine auf luftigen Hügeln, bewirtschaftet im Einklang mit den natürlichen Kreisläufen und der Artenvielfalt.</p>'),
+ '<h3>Das Land</h3><p>Olivenhaine auf windumwehten Hügeln, bewirtschaftet im Einklang mit den natürlichen Kreisläufen und der Artenvielfalt.</p>'),
 ('<h3>Il metodo</h3><p>Le olive raccolte di giorno arrivano al frantoio la sera stessa.</p>',
  '<h3>The method</h3><p>Olives picked during the day reach the mill that same evening.</p>',
  '<h3>Die Methode</h3><p>Die tagsüber geernteten Oliven kommen noch am selben Abend in die Ölmühle.</p>'),
@@ -334,7 +334,7 @@ T = [
 ('id="reqBtn">Invia la richiesta</button>', 'id="reqBtn">Send request</button>', 'id="reqBtn">Anfrage senden</button>'),
 # --- finale
 ('Stagione 2027 · dal 3 aprile ai primi di novembre', '2027 season · from 3 April to early November', 'Saison 2027 · vom 3. April bis Anfang November'),
-('<h2 class="rv">Vivi il Cilento <em>con calma.</em></h2>', '<h2 class="rv">Experience Cilento <em>at your own pace.</em></h2>', '<h2 class="rv">Erleben Sie das Cilento <em>in aller Ruhe.</em></h2>'),
+('<h2 class="rv">Vivi il Cilento <em>con calma.</em></h2>', '<h2 class="rv">Experience Cilento <em>at your own pace.</em></h2>', '<h2 class="rv">Erleben Sie den Cilento <em>in aller Ruhe.</em></h2>'),
 ("Scegli le date e l'alloggio e prenota online, oppure scrivici: ti rispondiamo presto e troviamo insieme la soluzione giusta. Ai primi di novembre c'è la Festa della castagna, ed è il ponte che va via per primo.",
  'Choose your dates and apartment and book online, or write to us: we reply quickly and will find the right option together. The chestnut festival is in early November, and that weekend is always the first to fill up.',
  'Wählen Sie Reisedaten und Unterkunft und buchen Sie online, oder schreiben Sie uns: Wir antworten schnell und finden gemeinsam das Richtige. Anfang November ist das Kastanienfest, und dieses Wochenende ist immer als Erstes ausgebucht.'),
@@ -347,12 +347,15 @@ T = [
  '<dt>Anreise</dt><dd>90 Min. ab Neapel · 40 Min. ab der Ausfahrt Petina (A3) · das letzte Stück ist eine Bergstraße, ein tiefergelegtes Auto ist nicht ideal</dd>'),
 ('<dt>Orari</dt><dd>Check-in dalle 15:00 · check-out entro le 10:00</dd>', '<dt>Times</dt><dd>Check-in from 3 pm · check-out by 10 am</dd>', '<dt>Zeiten</dt><dd>Check-in ab 15:00 Uhr · Check-out bis 10:00 Uhr</dd>'),
 # --- footer
+('<dt>Email</dt>', '<dt>Email</dt>', '<dt>E-Mail</dt>'),
+('href="mailto:info@liguira.it">Email</a>', 'href="mailto:info@liguira.it">Email</a>', 'href="mailto:info@liguira.it">E-Mail</a>'),
+('target="_blank">italiano</a>', 'target="_blank">italiano</a>', 'target="_blank">Italiano</a>'),
 ('rel="noopener">Come arrivare</a>', 'rel="noopener">Directions</a>', 'rel="noopener">Anfahrt</a>'),
 ('rel="noopener">Olio Ostium e Adotta un ulivo</a>', 'rel="noopener">Ostium oil and Adopt an olive tree</a>', 'rel="noopener">Ostium-Öl und Olivenbaum-Adoption</a>'),
 ('rel="noopener">Prenota il tuo soggiorno</a>', 'rel="noopener">Book your stay</a>', 'rel="noopener">Aufenthalt buchen</a>'),
 # --- pulsanti e chat
 ('?text=Ciao%2C%20vorrei%20informazioni%20su%20Li%20Guira', '?text=Hello%2C%20I%27d%20like%20some%20information%20about%20Li%20Guira', '?text=Hallo%2C%20ich%20h%C3%A4tte%20gerne%20Informationen%20zu%20Li%20Guira'),
-('aria-label="Scrivici su WhatsApp"', 'aria-label="Message us on WhatsApp"', 'aria-label="Schreiben Sie uns auf WhatsApp"'),
+('aria-label="Scrivici su WhatsApp"', 'aria-label="Message us on WhatsApp"', 'aria-label="Schreiben Sie uns per WhatsApp"'),
 ('aria-label="Apri l\'assistente di Li Guira"', 'aria-label="Open the Li Guira assistant"', 'aria-label="Assistent von Li Guira öffnen"'),
 ('<span>Chiedi a noi</span>', '<span>Ask us</span>', '<span>Fragen Sie uns</span>'),
 ('aria-label="Assistente di Li Guira"', 'aria-label="Li Guira assistant"', 'aria-label="Assistent von Li Guira"'),
@@ -368,7 +371,7 @@ T = [
 ("'La data di partenza deve essere dopo quella di arrivo.'", "'The departure date must be after the arrival date.'", "'Das Abreisedatum muss nach dem Anreisedatum liegen.'"),
 ("'Invio in corso…'", "'Sending…'", "'Wird gesendet…'"),
 ("'Grazie! Abbiamo ricevuto la tua richiesta: ti rispondiamo entro 24 ore da info@liguira.it.'", "'Thank you! We have received your request and will reply within 24 hours from info@liguira.it.'", "'Vielen Dank! Wir haben Ihre Anfrage erhalten und antworten innerhalb von 24 Stunden von info@liguira.it.'"),
-("'Non siamo riusciti a inviare la richiesta. Scrivici su WhatsApp: '", "'We couldn\\'t send your request. Message us on WhatsApp: '", "'Die Anfrage konnte nicht gesendet werden. Schreiben Sie uns auf WhatsApp: '"),
+("'Non siamo riusciti a inviare la richiesta. Scrivici su WhatsApp: '", "'We couldn\\'t send your request. Message us on WhatsApp: '", "'Die Anfrage konnte nicht gesendet werden. Schreiben Sie uns per WhatsApp: '"),
 ]
 
 def build(lang):
