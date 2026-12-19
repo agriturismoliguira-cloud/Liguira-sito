@@ -71,18 +71,6 @@ async function onRequestPost({ request, env }) {
 }
 
 export async function handleChat(request, env) {
-  if (request.method !== 'POST') {
-    // Diagnostica temporanea: /api/chat?diag=1 prova la chiave con una richiesta minima (non mostra la chiave).
-    if (new URL(request.url).searchParams.get('diag') === '1' && env.ANTHROPIC_API_KEY) {
-      const r = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
-        body: JSON.stringify({ model: 'claude-haiku-4-5-20251001', max_tokens: 5, messages: [{ role: 'user', content: 'ciao' }] }),
-      });
-      const d = await r.json().catch(() => ({}));
-      return json({ status: r.status, error: d.error || null, ok: Boolean(d.content) });
-    }
-    return json({ error: 'method', key: Boolean(env.ANTHROPIC_API_KEY) }, 405);
-  }
+  if (request.method !== 'POST') return json({ error: 'method' }, 405);
   return onRequestPost({ request, env });
 }
