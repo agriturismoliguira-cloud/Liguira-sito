@@ -11,6 +11,9 @@
 <meta property="og:title" content="Agriturismo Li Guira — Natura vera. Ospitalità autentica.">
 <meta property="og:description" content="Un casale in pietra tra gli ulivi di Stio, nel cuore del Cilento.">
 <meta property="og:image" content="img/hero-poster.jpg">
+<link rel="alternate" hreflang="it" href="https://liguira-sito.netlify.app/">
+<link rel="alternate" hreflang="en" href="https://liguira-sito.netlify.app/en/">
+<link rel="alternate" hreflang="de" href="https://liguira-sito.netlify.app/de/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Archivo:wght@400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
@@ -51,7 +54,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .links a{text-decoration:none;font-size:14px;color:var(--lino-2)}
 .links a:hover{color:var(--lino)}
 .links .btn{padding:11px 18px;font-size:12px;color:#1a110b}
-@media(max-width:860px){.links a:not(.btn){display:none}}
+.lang{display:flex;gap:12px}.links .lg{font-size:12px;letter-spacing:.12em;font-weight:600}.links .lg[aria-current]{color:var(--brace-2)}
+@media(max-width:860px){.links a:not(.btn):not(.lg){display:none}.links{gap:16px}}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:0 0 9vh;overflow:hidden}
@@ -316,6 +320,7 @@ footer a:hover{color:var(--lino)}
       <a href="#dintorni">Dintorni</a>
       <a href="https://app.liguira.it/adotta/it/" target="_blank" rel="noopener">Adotta un ulivo</a>
       <a href="#ospiti">Ospiti</a>
+      <span class="lang"><a class="lg" href="./" hreflang="it" aria-current="true">IT</a><a class="lg" href="en/" hreflang="en">EN</a><a class="lg" href="de/" hreflang="de">DE</a></span>
       <a class="btn btn-brace" href="https://liguira.it/hotelier-appartamenti/" target="_blank" rel="noopener">Prenota</a>
     </div>
   </div>
@@ -577,6 +582,7 @@ footer a:hover{color:var(--lino)}
     <p class="lead rv">Non è una prenotazione: ti rispondiamo entro 24 ore da info@liguira.it con disponibilità e preventivo.</p>
     <form class="req rv" id="reqForm" name="richiesta" method="POST" data-netlify="true" netlify-honeypot="sito-web">
       <input type="hidden" name="form-name" value="richiesta">
+      <input type="hidden" name="lingua" value="IT">
       <p class="hp"><label>Non compilare: <input name="sito-web" tabindex="-1" autocomplete="off"></label></p>
       <fieldset>
         <legend>I tuoi dati</legend>
@@ -596,11 +602,11 @@ footer a:hover{color:var(--lino)}
           <label>Partenza<input type="date" name="partenza" id="reqOut" required></label>
         </div>
         <div class="row">
-          <label>Adulti<select name="adulti" required><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9 o più</option></select></label>
-          <label>Bambini<select name="bambini"><option>0</option><option>1</option><option>2</option><option>3</option><option>4 o più</option></select></label>
+          <label>Adulti<select name="adulti" required><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option value="9 o più">9 o più</option></select></label>
+          <label>Bambini<select name="bambini"><option>0</option><option>1</option><option>2</option><option>3</option><option value="4 o più">4 o più</option></select></label>
         </div>
-        <label>Alloggio preferito<select name="alloggio"><option>Nessuna preferenza</option><option>Il Fienile (2 ospiti)</option><option>Il Nido (2 ospiti)</option><option>La Gardenia (4 ospiti)</option><option>Il Casale (4 ospiti)</option><option>L'Ulivo (7 ospiti)</option><option>La Quercia (fino a 9 ospiti)</option></select></label>
-        <label>Animali al seguito?<select name="animali"><option>No</option><option>Sì, cane</option><option>Sì, altro</option></select></label>
+        <label>Alloggio preferito<select name="alloggio"><option value="Nessuna preferenza">Nessuna preferenza</option><option value="Il Fienile (2 ospiti)">Il Fienile (2 ospiti)</option><option value="Il Nido (2 ospiti)">Il Nido (2 ospiti)</option><option value="La Gardenia (4 ospiti)">La Gardenia (4 ospiti)</option><option value="Il Casale (4 ospiti)">Il Casale (4 ospiti)</option><option value="L'Ulivo (7 ospiti)">L'Ulivo (7 ospiti)</option><option value="La Quercia (fino a 9 ospiti)">La Quercia (fino a 9 ospiti)</option></select></label>
+        <label>Animali al seguito?<select name="animali"><option value="No">No</option><option value="Sì, cane">Sì, cane</option><option value="Sì, altro">Sì, altro</option></select></label>
       </fieldset>
       <fieldset>
         <legend>Esperienze che ti interessano</legend>

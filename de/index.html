@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agriturismo Li Guira — Stio, Cilento, Italien</title>
+<meta name="claude:search" content="Anteprima del nuovo sito di un agriturismo in un casale di pietra tra gli ulivi nel Cilento. Pagina scura con foto a tutta larghezza, alloggi, esperienze, adozione di un ulivo, colazione, recensioni degli ospiti e pulsanti di prenotazione e WhatsApp. Sito vetrina per strutture ricettive rurali.">
+<meta name="robots" content="noindex">
+<meta name="description" content="Ein Landhaus aus Stein zwischen den Olivenbäumen von Stio im Nationalpark Cilento, Süditalien. Wenige Unterkünfte, viel Raum, der Luxus der Stille.">
+<meta name="theme-color" content="#16120f">
+<meta property="og:title" content="Agriturismo Li Guira — Echte Natur. Ehrliche Gastfreundschaft.">
+<meta property="og:description" content="Ein Landhaus aus Stein zwischen den Olivenbäumen von Stio, im Herzen des Cilento.">
+<meta property="og:image" content="../img/hero-poster.jpg">
+<link rel="alternate" hreflang="it" href="https://liguira-sito.netlify.app/">
+<link rel="alternate" hreflang="en" href="https://liguira-sito.netlify.app/en/">
+<link rel="alternate" hreflang="de" href="https://liguira-sito.netlify.app/de/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Archivo:wght@400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --notte:#16120f; --pietra:#221c17; --pietra-2:#2d251e; --cenere:#8f8172;
+  --lino:#ece3d4; --lino-2:#cfc4b3; --brace:#d2733a; --brace-2:#e89a5c; --ulivo:#8a9466;
+  --serif:'Fraunces',Georgia,serif; --sans:'Archivo',system-ui,sans-serif;
+  --w:1180px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--notte);color:var(--lino);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+.eyebrow{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--brace)}
+h1,h2,h3{font-family:var(--serif);font-weight:350;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(34px,5vw,58px);margin:14px 0 22px}
+h2 em,h1 em{font-style:italic;color:var(--brace-2);font-weight:300}
+.lead{font-size:19px;color:var(--lino-2);max-width:56ch}
+section{padding:110px 0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:16px 26px;border-radius:2px;transition:.25s}
+.btn-brace{background:var(--brace);color:#1a110b}
+.btn-brace:hover{background:var(--brace-2)}
+.btn-ghost{border:1px solid rgba(236,227,212,.4);color:var(--lino)}
+.btn-ghost:hover{border-color:var(--lino);background:rgba(236,227,212,.06)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s}
+nav.solid{background:rgba(22,18,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(236,227,212,.08)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:var(--serif);font-size:24px;text-decoration:none;letter-spacing:.01em}
+.logo span{font-style:italic;color:var(--brace-2)}
+.links{display:flex;gap:30px;align-items:center}
+.links a{text-decoration:none;font-size:14px;color:var(--lino-2)}
+.links a:hover{color:var(--lino)}
+.links .btn{padding:11px 18px;font-size:12px;color:#1a110b}
+.lang{display:flex;gap:12px}.links .lg{font-size:12px;letter-spacing:.12em;font-weight:600}.links .lg[aria-current]{color:var(--brace-2)}
+@media(max-width:860px){.links a:not(.btn):not(.lg){display:none}.links{gap:16px}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:0 0 9vh;overflow:hidden}
+.hero-media{position:absolute;inset:0}
+.hero-media img,.hero-media video{width:100%;height:100%;object-fit:cover}
+
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,18,15,.55) 0%,rgba(22,18,15,.15) 35%,rgba(22,18,15,.85) 85%,var(--notte) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero .eyebrow{color:var(--brace-2);text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.hero p,.rating{text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.hero h1{font-size:clamp(46px,7vw,100px);max-width:12ch;margin:18px 0 22px}
+.hero p{font-size:clamp(17px,2vw,21px);color:var(--lino-2);max-width:46ch;margin-bottom:34px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.rating{display:inline-flex;align-items:center;gap:10px;margin-top:34px;font-size:14px;color:var(--lino-2)}
+.rating b{color:var(--brace-2);letter-spacing:2px;font-weight:400}
+
+
+/* vuoto */
+.vuoto{background:var(--notte)}
+.vuoto-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:50px}
+.vuoto ul{list-style:none}
+.vuoto li{font-family:var(--serif);font-size:clamp(24px,3vw,34px);line-height:1.5;font-weight:300}
+.senza li{color:#5c5249;text-decoration:line-through;text-decoration-color:rgba(210,115,58,.7);text-decoration-thickness:1px}
+.con li{color:var(--lino)}
+.con li::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--brace);margin:0 16px 6px 0;box-shadow:0 0 14px var(--brace)}
+.col-label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--cenere);margin-bottom:18px}
+@media(max-width:760px){.vuoto-grid{grid-template-columns:1fr;gap:40px}}
+
+/* casa */
+.casa{background:var(--pietra)}
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:center}
+.split img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;border-top:1px solid rgba(236,227,212,.12);padding-top:28px}
+.facts strong{display:block;font-family:var(--serif);font-size:38px;font-weight:300;color:var(--brace-2)}
+.facts span{font-size:14px;color:var(--cenere)}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:40px}}
+
+/* dettagli */
+.dettagli{padding:0;display:grid;grid-template-columns:1fr 1.4fr 1fr 1.4fr;height:62vh;min-height:380px}
+.dettagli figure{position:relative;overflow:hidden}
+.dettagli img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.dettagli figure:hover img{transform:scale(1.05)}
+.dettagli figcaption{position:absolute;left:18px;bottom:16px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+@media(max-width:760px){.dettagli{grid-template-columns:1fr 1fr;height:auto}.dettagli figure{aspect-ratio:1}}
+
+/* alloggi */
+.alloggi-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:50px}
+.grid-alloggi{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:var(--pietra);border-radius:2px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:4/3;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .9s}
+.card:hover img{transform:scale(1.05)}
+.card .body{padding:22px 22px 26px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card h3{font-size:28px}
+.card .pax{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--brace-2);white-space:nowrap}
+.card p{padding:0 22px 26px;margin-top:-12px;color:var(--cenere);font-size:15px}
+@media(max-width:900px){.grid-alloggi{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid-alloggi{grid-template-columns:1fr}}
+
+/* esperienze */
+.esperienze{background:var(--pietra)}
+.exp{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:50px}
+.exp article{position:relative;aspect-ratio:3/4.4;overflow:hidden;border-radius:2px;background:#000}
+.exp img{width:100%;height:100%;object-fit:cover;opacity:.78;transition:transform 1s,opacity .4s}
+.exp article:hover img{transform:scale(1.05);opacity:.6}
+.exp .txt{position:absolute;inset:auto 0 0 0;padding:24px;background:linear-gradient(transparent,rgba(10,8,6,.92))}
+.exp h3{font-size:26px;margin-bottom:6px}
+.exp p{font-size:14px;color:var(--lino-2)}
+@media(max-width:900px){.exp{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.exp{grid-template-columns:1fr}.exp article{aspect-ratio:4/3.6}}
+
+/* adotta */
+.adotta{position:relative;overflow:hidden}
+.adotta .split{grid-template-columns:1fr 1.1fr}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.reels video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:2px;background:var(--pietra)}
+.reels video:nth-child(2){transform:translateY(40px)}
+@media(max-width:860px){.adotta .split{grid-template-columns:1fr}.reels video:nth-child(2){transform:none}}
+
+/* colazione */
+.colazione{background:var(--lino);color:#2a211a}
+.colazione .eyebrow{color:#a9541f}
+.colazione h2 em{color:#a9541f}
+.colazione .lead{color:#5a4c3f}
+.colazione .split img{aspect-ratio:4/3}
+
+/* voci */
+.voci{background:var(--notte)}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:50px 40px;margin-top:50px}
+blockquote small{display:block;margin-top:10px;font-size:15px;color:var(--cenere);font-style:italic}
+.colazione blockquote{border-color:rgba(169,84,31,.5);margin-top:30px}
+.colazione blockquote p{font-size:21px;color:#2a211a}
+.colazione blockquote cite{color:#8a7a6a}
+blockquote{border-top:1px solid rgba(210,115,58,.5);padding-top:24px}
+blockquote p{font-family:var(--serif);font-size:23px;font-weight:300;line-height:1.4;font-style:italic}
+blockquote cite{display:block;margin-top:16px;font-style:normal;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--cenere)}
+.big-rating{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.big-rating strong{font-family:var(--serif);font-size:96px;font-weight:300;color:var(--brace-2);line-height:1}
+@media(max-width:860px){.quotes{grid-template-columns:1fr}}
+
+/* stagione + contatti */
+.finale{position:relative;padding:150px 0 120px;text-align:center;overflow:hidden}
+.finale>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.finale::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(22,18,15,.35),var(--notte) 80%)}
+.finale .wrap{position:relative;z-index:2}
+.finale h2{max-width:16ch;margin-left:auto;margin-right:auto}
+.finale .lead{margin:0 auto 36px}
+.finale .cta{justify-content:center}
+footer{border-top:1px solid rgba(236,227,212,.08);padding:50px 0;font-size:14px;color:var(--cenere)}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--lino)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+
+/* strip */
+.strip{border-bottom:1px solid rgba(236,227,212,.08);padding:34px 0}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.strip strong{display:block;font-family:var(--serif);font-weight:300;font-size:30px;color:var(--brace-2);line-height:1.1}
+.strip span{font-size:14px;color:var(--cenere)}
+@media(max-width:760px){.strip .wrap{grid-template-columns:1fr 1fr}}
+.punto{margin-top:70px;font-family:var(--serif);font-size:clamp(28px,4vw,46px);font-weight:300;line-height:1.2;border-left:2px solid var(--brace);padding-left:28px}
+.punto em{color:var(--brace-2)}
+.nota{margin-top:40px;color:var(--lino-2);font-size:17px;max-width:70ch}
+/* servizi */
+.servizi{background:var(--notte);padding-top:40px}
+.serv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px;margin-top:40px}
+.serv-grid div{border-top:1px solid rgba(210,115,58,.45);padding-top:20px}
+.serv-grid h3{font-size:25px;margin-bottom:8px}
+.serv-grid p{color:var(--cenere);font-size:15px}
+@media(max-width:860px){.serv-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.serv-grid{grid-template-columns:1fr}}
+.exp{grid-template-columns:repeat(3,minmax(0,1fr))}
+.exp article{aspect-ratio:4/5}
+@media(max-width:900px){.exp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.exp{grid-template-columns:1fr}.exp article{aspect-ratio:4/4.4}}
+.tag{display:inline-block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--brace-2);margin-bottom:10px}
+.exp-more{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:50px}
+.exp-more li{border-top:1px solid rgba(236,227,212,.14);padding-top:20px}
+.exp-more h3{font-size:25px;margin-bottom:6px}.exp-more p{color:var(--cenere);font-size:15px}
+@media(max-width:520px){.exp-more{grid-template-columns:1fr}}
+/* fauna */
+.fauna{position:relative;overflow:hidden;min-height:80vh;display:flex;align-items:flex-end}
+.fauna video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fauna::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,18,15,.2),rgba(22,18,15,.9) 85%)}
+.fauna .wrap{position:relative;z-index:2;width:100%}
+.fauna .lead{color:var(--lino)}
+/* olio */
+.olio{background:var(--pietra)}
+.olio .split{align-items:start}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px;margin-top:36px}
+.pillars div{border-top:1px solid rgba(236,227,212,.14);padding-top:16px}
+.pillars h3{font-size:22px;margin-bottom:6px}.pillars p{font-size:15px;color:var(--cenere)}
+.adotta-box{margin-top:70px;background:var(--notte);padding:30px;border-left:2px solid var(--brace)}
+.adotta-box h3{font-size:30px;margin:10px 0 12px}.adotta-box h3 em{color:var(--brace-2);font-style:italic;font-weight:300}.adotta-box p{color:var(--lino-2);margin-bottom:22px}
+.offerte{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.offerte a{display:block;text-decoration:none;padding:16px 18px;border:1px solid var(--brace);border-radius:2px;transition:.25s}
+.offerte a:first-child{background:var(--brace);color:#1a110b}.offerte a:hover{filter:brightness(1.1)}
+.offerte strong{display:block;font-size:16px}.offerte span{font-size:13px;opacity:.85}
+.adotta-box .small{font-size:14px;color:var(--cenere);margin:0}.adotta-box .small a{color:var(--brace-2)}
+@media(max-width:420px){.offerte{grid-template-columns:1fr}}
+/* galleria */
+.galleria{background:var(--notte)}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.gal figcaption{font-family:'Caveat',cursive;font-size:30px;color:var(--brace-2);text-align:center;margin-top:10px}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr;gap:18px}.gal figcaption{font-size:24px}}
+.contatti{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 48px;margin-top:50px;font-size:15px}
+.contatti dt{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--cenere)}
+.contatti dd{color:var(--lino)}.contatti a{text-decoration:none}
+.sticky{position:fixed;left:50%;bottom:18px;transform:translate(-50%,120px);z-index:60;transition:transform .4s;box-shadow:0 8px 30px rgba(0,0,0,.5);white-space:nowrap}
+.sticky.show{transform:translate(-50%,0)}
+@media(min-width:861px){.sticky{display:none}}
+
+.claim{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(26px,3.6vw,44px);line-height:1.25;max-width:24ch;margin:0 0 80px;color:var(--lino)}
+.casa .body{color:var(--lino-2);margin-top:18px;max-width:60ch}
+.stio{margin-top:70px;border-top:1px solid rgba(236,227,212,.12);padding-top:36px;max-width:820px}
+.stio h3{font-size:28px;margin-bottom:14px}.stio p{color:var(--lino-2)}.stio em{color:var(--brace-2)}
+.card p i{display:block;color:var(--lino-2);margin-bottom:6px}
+.exp-more{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:700px){.exp-more{grid-template-columns:1fr}}
+.dintorni{background:var(--pietra)}
+.dint-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:40px}
+@media(max-width:800px){.dint-grid{grid-template-columns:1fr}}
+.col-h{font-size:26px;margin-bottom:18px}
+.trails,.places{list-style:none}
+.trails li,.places li{border-top:1px solid rgba(236,227,212,.12)}
+.trails a{display:block;text-decoration:none;padding:16px 0}
+.trails a:hover strong{color:var(--brace-2)}
+.trails strong,.places strong{display:block;font-family:var(--serif);font-weight:400;font-size:21px}
+.trails strong::after{content:" ↗";color:var(--brace);font-size:16px}
+.trails span{font-size:14px;color:var(--cenere)}
+.places li{display:flex;gap:18px;padding:16px 0}
+.places li>span{flex:0 0 64px;font-size:13px;letter-spacing:.08em;color:var(--brace-2);padding-top:5px}
+.places p{font-size:14px;color:var(--cenere)}
+.dintorni .small{font-size:14px;color:var(--cenere);margin-top:18px}.dintorni .small a{color:var(--brace-2)}
+.contatti{max-width:900px;margin-left:auto;margin-right:auto}
+
+/* chat */
+.fabs{position:fixed;right:18px;bottom:18px;z-index:70;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.fabs[hidden]{display:none}
+.fab{display:flex;align-items:center;gap:10px;border:0;border-radius:30px;padding:12px 18px;font:600 14px var(--sans);cursor:pointer;text-decoration:none;box-shadow:0 8px 30px rgba(0,0,0,.45);min-height:48px}
+.fab-chat{background:var(--lino);color:#1a110b}
+.fab-wa{background:#1f7a4d;color:#fff}
+.fab:focus-visible,.chat button:focus-visible,.chat input:focus-visible{outline:2px solid var(--brace-2);outline-offset:2px}
+@media(max-width:860px){.fabs{bottom:84px;right:14px}.fab{padding:0;width:52px;height:52px;justify-content:center}.fab span{display:none}}
+.chat{position:fixed;right:18px;bottom:18px;z-index:80;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100svh - 110px));background:var(--pietra);border:1px solid rgba(236,227,212,.14);border-radius:6px;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden}
+.chat[hidden],.chat-sugg[hidden]{display:none}
+@media(max-width:600px){.chat{right:12px;left:12px;width:auto;bottom:12px;height:calc(100svh - 90px)}}
+.chat-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--notte);border-bottom:1px solid rgba(236,227,212,.1)}
+.chat-head strong{display:block;font-family:var(--serif);font-weight:400;font-size:19px}
+.chat-head small{color:var(--cenere);font-size:12px}
+.chat-head button{background:none;border:0;color:var(--lino);font-size:28px;line-height:1;width:44px;height:44px;cursor:pointer}
+.chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.bot{background:var(--pietra-2);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--brace);color:#1a110b;align-self:flex-end;border-bottom-right-radius:4px}
+.msg.wait{color:var(--cenere)}
+.msg a{color:var(--brace-2)}
+.chat-sugg{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 10px}
+.chat-sugg button{background:none;border:1px solid rgba(236,227,212,.25);color:var(--lino-2);border-radius:16px;padding:8px 12px;font:13px var(--sans);cursor:pointer;min-height:36px}
+.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(236,227,212,.1);background:var(--notte)}
+.chat-form input{flex:1;min-width:0;background:var(--pietra);border:1px solid rgba(236,227,212,.18);color:var(--lino);border-radius:22px;padding:11px 16px;font:16px var(--sans)}
+.chat-form button{width:44px;height:44px;border-radius:50%;border:0;background:var(--brace);color:#1a110b;font-size:20px;cursor:pointer}
+
+/* richiesta */
+.richiesta{background:var(--pietra)}
+.req{margin-top:40px;max-width:820px;display:grid;gap:26px}
+.req fieldset{border:0;display:grid;gap:16px}
+.req legend{font-family:var(--serif);font-size:24px;margin-bottom:14px}
+.req .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.req .row{grid-template-columns:1fr}}
+.req label{display:grid;gap:6px;font-size:14px;color:var(--lino-2)}
+.req input:not([type=checkbox]):not([type=radio]),.req select,.req textarea{width:100%;min-width:0;background:var(--notte);border:1px solid rgba(236,227,212,.2);color:var(--lino);border-radius:3px;padding:12px 14px;font:16px var(--sans);color-scheme:dark}
+.req input:focus,.req select:focus,.req textarea:focus{outline:2px solid var(--brace-2);outline-offset:1px}
+.checks{display:flex;flex-wrap:wrap;gap:10px}
+.checks label{display:flex;align-items:center;gap:8px;border:1px solid rgba(236,227,212,.2);border-radius:22px;padding:9px 14px;cursor:pointer;min-height:44px}
+.checks label:has(input:checked){border-color:var(--brace);background:rgba(210,115,58,.15);color:var(--lino)}
+.checks input,.consenso input{accent-color:var(--brace);width:18px;height:18px}
+.consenso{display:flex!important;grid-template-columns:none;align-items:flex-start;gap:10px!important;font-size:13px!important;color:var(--cenere)!important}
+.consenso input{flex:0 0 auto;margin-top:2px}
+.req button{justify-self:start}
+.req-msg{font-size:15px;color:var(--lino-2);min-height:1.5em}
+.req-msg.ok{color:#9fc98a}.req-msg.err{color:#e8a07a}
+.req-msg a{color:var(--brace-2)}
+.hp{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="#">Li <span>Guira</span></a>
+    <div class="links">
+      <a href="#luogo">Der Ort</a>
+      <a href="#storia">Geschichte</a>
+      <a href="#alloggi">Unterkünfte</a>
+      <a href="#esperienze">Erlebnisse</a>
+      <a href="#dintorni">Umgebung</a>
+      <a href="https://app.liguira.it/adotta/" target="_blank" rel="noopener">Olivenbaum adoptieren</a>
+      <a href="#ospiti">Gäste</a>
+      <span class="lang"><a class="lg" href="../" hreflang="it">IT</a><a class="lg" href="../en/" hreflang="en">EN</a><a class="lg" href="./" hreflang="de" aria-current="true">DE</a></span>
+      <a class="btn btn-brace" href="https://liguira.it/de/hotelier-hunterkunfte/" target="_blank" rel="noopener">Buchen</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-media">
+    <video src="../video/hero.mp4" poster="../img/hero-poster.jpg" autoplay muted loop playsinline aria-label="Ein Tag in Li Guira, vom Morgen bis zum Abend"></video>
+  </div>
+  <div class="wrap">
+    <div class="eyebrow">Stio · Nationalpark Cilento · 500 m ü. d. M.</div>
+    <h1>Echte Natur. <em>Ehrliche Gastfreundschaft.</em></h1>
+    <p>Ein ländlicher Rückzugsort zwischen Olivenbäumen und Natur. Wenige Unterkünfte, viel Raum, der Luxus der Stille.</p>
+    <div class="cta">
+      <a class="btn btn-brace" href="https://liguira.it/de/hotelier-hunterkunfte/" target="_blank" rel="noopener">Verfügbarkeit prüfen</a>
+      <a class="btn btn-ghost" href="https://wa.me/393201464485" target="_blank" rel="noopener">Per WhatsApp schreiben</a>
+    </div>
+    <div class="rating"><b>★★★★★</b> 5,0 bei Google · 31 Bewertungen · Ausgewählt von Naturhäuschen</div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap">
+    <div><strong>5</strong><span>eigenständige Unterkünfte</span></div>
+    <div><strong>500 m</strong><span>über dem Meer</span></div>
+    <div><strong>40 ha</strong><span>Olivenhain und Wald</span></div>
+    <div><strong>Naturhäuschen</strong><span>ausgewählt für Naturreisen</span></div>
+  </div>
+</div>
+
+<section class="vuoto" id="luogo">
+  <div class="wrap">
+    <div class="eyebrow rv">Der Ort</div>
+    <h2 class="rv">Kein Agriturismo <em>im üblichen Sinn.</em></h2>
+    <p class="lead rv">Weniger Menschen, mehr Raum. Weniger Lärm, mehr Stille. Keine Menschenmassen, kein Massentourismus: nur wilde Natur und Zeit, um langsamer zu werden.</p>
+    <div class="vuoto-grid">
+      <div class="rv">
+        <div class="col-label">Was Sie nicht finden</div>
+        <ul class="senza">
+          <li>Verkehr und Hupen</li>
+          <li>Animation und laute Musik</li>
+          <li>Sonnenschirme in Reih und Glied</li>
+          <li>Laternen, die den Himmel verdecken</li>
+        </ul>
+      </div>
+      <div class="rv">
+        <div class="col-label">Was Sie finden</div>
+        <ul class="con">
+          <li>Stille, Tag und Nacht</li>
+          <li>Hirsche und Füchse bei Sonnenuntergang</li>
+          <li>Öl aus unserem eigenen Olivenhain</li>
+          <li>Sterne und Glühwürmchen in der Nacht</li>
+        </ul>
+      </div>
+    </div>
+    <p class="punto rv">Wir liegen nicht am Meer. <em>Und genau darum geht es.</em></p>
+  </div>
+</section>
+
+<section class="casa" id="storia">
+  <div class="wrap">
+    <p class="claim rv">„Wir verkaufen keine Betten. Wir bieten Stille, langsame Zeit und Ruhe unter den Sternen des inneren Cilento.“</p>
+  </div>
+  <div class="wrap split">
+    <div class="rv">
+      <div class="eyebrow">Unsere Geschichte</div>
+      <h2>Li Guira, <em>also „die Guidas“.</em></h2>
+      <p class="lead">Der Ort trägt den Namen der Familie: „Li Guira“ ist der Dialekt des Cilento für „I Guida“, die Guidas. Die Familie Guida lebt seit Jahrhunderten in Stio.</p>
+      <p class="body">Das Casale, im Dorf noch immer „il Casino“ genannt, stammt aus dem 16. Jahrhundert. Es war ein Unterschlupf für Schafe, und in seinen Steinen sind noch Spuren lateinischer Verträge zu sehen. Angelo Guida verließ Stio als Erster, um in Neapel Medizin zu studieren, doch jeden Sommer kehrte er mit seinen drei Kindern hierher zurück. Heute führen Francesco und Paolo das Agriturismo gemeinsam mit Fernando und Agustina, die in Li Guira leben und sich um die Gäste und den Ort kümmern.</p>
+      <p class="body">Li Guira ist nicht entstanden, um Gewinn zu machen. Es soll ein Stück Land lebendig halten, das die Familie immer geliebt hat, und es Menschen zeigen, die es sonst nie entdeckt hätten.</p>
+    </div>
+    <img class="rv" src="../img/casale.jpg" alt="Das Casale aus Stein aus dem 16. Jahrhundert" loading="lazy">
+  </div>
+  <div class="wrap stio rv">
+    <h3>Stio, ein Ort, älter als sein Name</h3>
+    <p>Das Dorf auf 675 Metern im Herzen des Parks war schon zur Zeit der Önotrer bewohnt, lange vor den römischen Straßen. Sein Name kommt vielleicht vom lateinischen <em>ostium</em>, „Eingang“: das Tor zum inneren Cilento und der Name unseres Öls. Vom 15. bis zum 17. Jahrhundert war die Fiera della Croce der wichtigste Markt des Cilento, und sie findet bis heute jedes Jahr Anfang September statt. Hier entspringt der Fluss Alento, und zu Fuß erreicht man das Valle dei Mulini, wo der Wald die alten Wassermühlen überwachsen hat.</p>
+  </div>
+</section>
+
+<div class="dettagli">
+  <figure><img src="../img/orologio.jpg" alt="Alte Uhr auf dem Kamin" loading="lazy"><figcaption>Details</figcaption></figure>
+  <figure><img src="../img/camino.jpg" alt="Sessel vor dem Kamin aus Terrakotta" loading="lazy"><figcaption>Der Kamin</figcaption></figure>
+  <figure><img src="../img/maioliche.jpg" alt="Bad mit bunten Majolikafliesen und Terrakottaboden" loading="lazy"><figcaption>Majolika</figcaption></figure>
+  <figure><img src="../img/lattiera.jpg" alt="Alte Milchkanne mit Herz" loading="lazy"><figcaption>Dinge aus dem Haus</figcaption></figure>
+</div>
+
+<section id="alloggi">
+  <div class="wrap">
+    <div class="alloggi-head">
+      <div class="rv">
+        <div class="eyebrow">Unterkünfte</div>
+        <h2>Wenige Unterkünfte, <em>viel Raum.</em></h2>
+      </div>
+      <p class="lead rv">Unabhängigkeit, Privatsphäre und Natur ringsum. Jede Unterkunft hat einen eigenen Eingang, eine eigene Küche und ein eigenes Bad.</p>
+    </div>
+    <div class="grid-alloggi">
+      <a class="card rv" href="https://liguira.it/de/hotelier-hunterkunfte/" target="_blank" rel="noopener"><div class="ph"><img src="../img/casale.jpg" alt="Il Casale" loading="lazy"></div><div class="body"><h3>Il Casale</h3><span class="pax">4 Gäste</span></div><p><i>Der Schafunterstand aus dem 16. Jahrhundert.</i> Auf zwei Ebenen mit zwei Eingängen: zwei Schlafzimmer, zwei Bäder, ein großes Wohnzimmer und eine Panoramaterrasse mit Grill.</p></a>
+      <a class="card rv" href="https://liguira.it/de/hotelier-hunterkunfte/" target="_blank" rel="noopener"><div class="ph"><img src="../img/nido.jpg" alt="Il Nido" loading="lazy"></div><div class="body"><h3>Il Nido</h3><span class="pax">2 Gäste</span></div><p><i>Zusammen mit L'Ulivo war es das Sommerhaus der Familie.</i> Im ersten Stock, Wohnküche mit dem alten Kamin. Ideal für Paare.</p></a>
+      <a class="card rv" href="https://liguira.it/de/hotelier-hunterkunfte/" target="_blank" rel="noopener"><div class="ph"><img src="../img/ulivo.jpg" alt="L'Ulivo" loading="lazy"></div><div class="body"><h3>L'Ulivo</h3><span class="pax">7 Gäste</span></div><p><i>Benannt nach dem jahrhundertealten Olivenbaum vor der Tür.</i> Geräumige Wohnung im ersten Stock mit zwei Bädern, für große Familien oder Freundesgruppen.</p></a>
+      <a class="card rv" href="https://liguira.it/de/hotelier-hunterkunfte/" target="_blank" rel="noopener"><div class="ph"><img src="../img/gardenia.jpg" alt="La Gardenia" loading="lazy"></div><div class="body"><h3>La Gardenia</h3><span class="pax">4 Gäste</span></div><p><i>Früher lagerte hier das Brennholz für den Winter.</i> Im Erdgeschoss, mit Holzbalken, ausgestatteter Küche und Tür zum Garten.</p></a>
+      <a class="card rv" href="https://liguira.it/de/hotelier-hunterkunfte/" target="_blank" rel="noopener"><div class="ph"><img src="../img/fienile.jpg" alt="Il Fienile" loading="lazy"></div><div class="body"><h3>Il Fienile</h3><span class="pax">2 Gäste</span></div><p><i>Hier war der Kuhstall: die Balken sind noch die alten.</i> Zimmer im Erdgeschoss mit barrierefreiem Bad.</p></a>
+      <a class="card rv" href="https://liguira.it/de/hotelier-hunterkunfte/" target="_blank" rel="noopener"><div class="ph"><img src="../img/quercia.jpg" alt="La Quercia" loading="lazy"></div><div class="body"><h3>La Quercia</h3><span class="pax">bis zu 9</span></div><p><i>Wie die jahrhundertealte Eiche am Rand des Grundstücks.</i> Il Nido und L'Ulivo zusammen: drei Bäder und eine große Küche für größere Gruppen.</p></a>
+    </div>
+    <p class="nota rv">Schnelles WLAN auf dem ganzen Gelände: gut auch zum Arbeiten, mit Pausen zwischen den Olivenbäumen. Und Hunde sind willkommen.</p>
+  </div>
+</section>
+
+<section class="servizi">
+  <div class="wrap">
+    <div class="eyebrow rv">Was wirklich zählt</div>
+    <h2 class="rv">Wenige Extras. <em>Die richtigen.</em></h2>
+    <div class="serv-grid">
+      <div class="rv"><h3>Regionales Frühstück</h3><p>Saisonale, hausgemachte Produkte vom Hof und aus der Region. In einigen Tarifen inklusive.</p></div>
+      <div class="rv"><h3>Natur und Stille</h3><p>Olivenbäume, Wald, natürliches Licht und Raum ringsum. Hier ist die Stille echt.</p></div>
+      <div class="rv"><h3>Eigenständige Unterkünfte</h3><p>Private Räume, schlicht und gepflegt. Nichts wird geteilt.</p></div>
+      <div class="rv"><h3>Schnelles WLAN</h3><p>Es ist da, und es ist hervorragend. Aber deswegen kommt man nicht hierher.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="esperienze" id="esperienze">
+  <div class="wrap">
+    <div class="eyebrow rv">Erlebnisse</div>
+    <h2 class="rv">Hier kommt man nicht <em>nur zum Schlafen.</em></h2>
+    <p class="lead rv">Die Tage vergehen langsam und werden Teil der Reise. Feuer, Natur, Geschmack, Stille: Wählen Sie Ihre Art, diesen Ort zu erleben.</p>
+    <div class="exp">
+      <article class="rv"><img src="../img/fiume.jpg" alt="Der Fluss im Wald unterhalb von Li Guira" loading="lazy"><div class="txt"><span class="tag">Alte Pfade</span><h3>Hinunter zum Fluss</h3><p>Durch Olivenhaine und Wald hinunter zum Fluss, in Ruhe und ohne Eile. Mit dem Müller-Rucksack, unserem Wanderset.</p></div></article>
+      <article class="rv"><img src="../img/pasta.jpg" alt="Kochkurs in Li Guira" loading="lazy"><div class="txt"><span class="tag">Handgemachte Pasta</span><h3>Hände in den Teig</h3><p>Mehl, Eier und alte Handgriffe. Sie machen frische Pasta, wie man sie hier schon immer macht, und genießen sie danach in aller Ruhe.</p></div></article>
+      <article class="rv"><img src="../img/griglia.jpg" alt="Feuerstelle und Tische zwischen den Bäumen mit Lichterketten" loading="lazy"><div class="txt"><span class="tag">Feuer unter den Sternen</span><h3>Cilento-Grill &amp; Asado</h3><p>Zwischen den Bäumen wird das Feuer entfacht, das Fleisch gart langsam, die Lichter gehen an. Wir kochen, Sie genießen den Moment.</p></div></article>
+      <article class="rv"><img src="../img/terrazza.jpg" alt="Gedeckter Tisch im Freien mit Aussicht" loading="lazy"><div class="txt"><span class="tag">Goldene Stunde auf dem Land</span><h3>Aperitivo bei Sonnenuntergang</h3><p>Ein Tisch auf der Wiese, ein Glas in der Hand und die Sonne, die hinter den Hügeln versinkt. Nichts zu tun. Und genau das ist perfekt.</p></div></article>
+      <article class="rv"><img src="../img/cane.jpg" alt="Der Hofhund auf der Wiese" loading="lazy"><div class="txt"><span class="tag">Hunde willkommen</span><h3>Wirklich hundefreundlich</h3><p>Ihr Hund läuft frei über die Wiese, zwischen Olivenbäumen und Wald. Genau wie Sie.</p></div></article>
+      <article class="rv"><img src="../img/panorama.jpg" alt="Hügel und Wälder im Nationalpark Cilento" loading="lazy"><div class="txt"><span class="tag">Mit dem E-Bike</span><h3>Wild Forest Ride</h3><p>Radeln Sie durch Wälder, Dörfer und Wege des Parks. Ohne Eile, ohne Mühe bergauf.</p></div></article>
+    </div>
+    <ul class="exp-more">
+      <li class="rv"><h3>Yoga zwischen Olivenbäumen</h3><p>Atmen, langsamer werden, den eigenen Rhythmus finden. Einheiten mitten in der Natur.</p></li>
+      <li class="rv"><h3>Sterne beobachten</h3><p>Ein Himmel ohne Lichtverschmutzung: die Sterne, die die Städte vergessen haben.</p></li>
+      <li class="rv"><h3>Verkostungen</h3><p>Wein aus der Region, Büffelmozzarella und -ricotta, Wurstwaren und Gemüse aus dem Garten.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="dintorni" id="dintorni">
+  <div class="wrap">
+    <div class="eyebrow rv">Wanderwege und Umgebung</div>
+    <h2 class="rv">Wandern <em>direkt ab der Haustür.</em></h2>
+    <div class="dint-grid">
+      <div class="rv">
+        <h3 class="col-h">Wanderwege</h3>
+        <ul class="trails">
+          <li><a href="https://es.wikiloc.com/rutas-senderismo/mulino-terrano-fiume-a-agriturismo-li-guira-verso-il-fiume-266379095" target="_blank" rel="noopener"><strong>Mulino Terrano – Fiume</strong><span>Leicht · führt an Li Guira vorbei · entlang des Bachs</span></a></li>
+          <li><a href="https://loc.wiki/t/255901539" target="_blank" rel="noopener"><strong>Via dei Mulini</strong><span>Leicht · alte Mühlen, Wälder und Bäche · familienfreundlich</span></a></li>
+          <li><a href="https://es.wikiloc.com/rutas-senderismo/campora-agriturismo-li-guira-verso-il-fiume-267384470" target="_blank" rel="noopener"><strong>Campora – Li Guira – Fiume</strong><span>Mittel · durch den Wald, zwischen zwei Dörfern</span></a></li>
+          <li><a href="https://loc.wiki/t/139913855" target="_blank" rel="noopener"><strong>Via del Silenzio</strong><span>Mittel · die wildeste Route</span></a></li>
+        </ul>
+        <p class="small">Für unterwegs gibt es den Müller-Rucksack: regionale Produkte für eine Rast im Wald. Fragen Sie beim Check-in danach.</p>
+      </div>
+      <div class="rv">
+        <h3 class="col-h">Mit dem Auto in der Umgebung</h3>
+        <ul class="places">
+          <li><span>22 min</span><div><strong>Gole del Calore, Felitto</strong><p>Kajak und Wandern in der Schlucht. Und handgemachte Fusilli.</p></div></li>
+          <li><span>30 min</span><div><strong>Roscigno Vecchia</strong><p>Das verlassene Dorf, ein Freilichtmuseum.</p></div></li>
+          <li><span>30 min</span><div><strong>Sacco und die Sammaro-Schlucht</strong><p>Die in den Fels gehauene Einsiedelei, wilde Pfade.</p></div></li>
+          <li><span>30 min</span><div><strong>Trentinara</strong><p>Die „Terrasse des Cilento“ und die Seilrutsche Volo dell'Angelo.</p></div></li>
+          <li><span>50 min</span><div><strong>Grotten von Castelcivita</strong><p>Tropfsteine und Legenden, für jedes Alter.</p></div></li>
+        </ul>
+        <p class="small">Unser Führer zu den Dörfern rund um Stio: <a href="../pdf/Guida_Borghi_Cilento_IT.pdf" target="_blank">italiano</a> · <a href="../pdf/Guide_Villages_Cilento_EN.pdf" target="_blank">English</a> · <a href="../pdf/Fuehrer_Doerfer_Cilento_DE.pdf" target="_blank">Deutsch</a> (PDF)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fauna">
+  <video src="../video/fauna.mp4" poster="../img/fauna-poster.jpg" autoplay muted loop playsinline aria-label="Wildschwein, Fuchs und weidende Kühe bei Li Guira"></video>
+  <div class="wrap">
+    <div class="eyebrow rv">Wilde Natur</div>
+    <h2 class="rv">Im Wald finden Sie Spuren, <em>keine Attraktionen.</em></h2>
+    <p class="lead rv">Weidende Kühe, Wildschweine im Wald, Füchse bei Sonnenuntergang, Bienenfresser und Eulen. Im Herzen des Parks hat die Natur das Sagen: keine Kulisse, sondern Wirklichkeit.</p>
+  </div>
+</section>
+
+<section class="olio" id="olio">
+  <div class="wrap split">
+    <div class="rv">
+      <div class="eyebrow">Ein echter Bauernhof</div>
+      <h2>Wir pflegen Olivenbäume. <em>Wir halten einen Ort lebendig.</em></h2>
+      <p class="lead">Li Guira ist vor allem ein Familienbetrieb. Unser natives Olivenöl extra heißt Ostium, nach dem alten Namen von Stio, und folgt einem einfachen Grundsatz: Qualität vor Menge. Die Olivenbäume, der Gemüsegarten und der Rhythmus der Jahreszeiten sind keine Dekoration: Sie prägen alles.</p>
+      <div class="pillars">
+        <div><h3>Das Land</h3><p>Olivenhaine auf luftigen Hügeln, bewirtschaftet im Einklang mit den natürlichen Kreisläufen und der Artenvielfalt.</p></div>
+        <div><h3>Die Methode</h3><p>Die tagsüber geernteten Oliven kommen noch am selben Abend in die Ölmühle.</p></div>
+        <div><h3>Die Philosophie</h3><p>Jeder Schritt in eigener Hand. Wir jagen keinen Mengen nach: Wir schaffen Qualität.</p></div>
+        <div><h3>Die Menschen</h3><p>Francesco und Paolo, mit unterschiedlichen, sich ergänzenden Fähigkeiten.</p></div>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="reels">
+        <video src="../video/caduta.mp4" muted loop playsinline autoplay preload="none" aria-label="Die Olivenernte"></video>
+        <video src="../video/molitura.mp4" muted loop playsinline autoplay preload="none" aria-label="Das Pressen in der Ölmühle"></video>
+        <video src="../video/olio.mp4" muted loop playsinline autoplay preload="none" aria-label="Das neue Öl"></video>
+      </div>
+      <div class="adotta-box">
+        <div class="eyebrow">Ernte 2026 · begrenzte Menge</div>
+        <h3>Adoptieren Sie einen Olivenbaum. <em>Oder nehmen Sie sein Öl mit nach Hause.</em></h3>
+        <p>Ein Holzschild mit Ihrem Namen an Ihrem Baum, eine Adoptionsurkunde, Fotos im Lauf des Jahres und 9 Liter Ostium. Dazu 10 % Rabatt auf einen Aufenthalt in Li Guira.</p>
+        <div class="offerte">
+          <a href="https://app.liguira.it/adotta/" target="_blank" rel="noopener"><strong>Olivenbaum adoptieren</strong><span>195 € · 3 Kanister à 3 Liter</span></a>
+          <a href="https://app.liguira.it/adotta/" target="_blank" rel="noopener"><strong>Nur Öl</strong><span>49 € · 1 Kanister à 3 Liter</span></a>
+        </div>
+        <p class="small">Jetzt reservieren, bezahlen erst nach unserer Bestätigung. Versand Ende Januar oder Abholung in Li Guira. <a href="https://app.liguira.it/adotta/" target="_blank" rel="noopener">Alle Details →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="colazione">
+  <div class="wrap split">
+    <img class="rv" src="../img/colazione.jpg" alt="Frühstückstablett mit Hörnchen, Toast, Joghurt, Obst und Marmeladen" loading="lazy">
+    <div class="rv">
+      <div class="eyebrow">Geschmack der Region</div>
+      <h2>Der Tag beginnt <em>langsam.</em></h2>
+      <p class="lead">Hörnchen, Toast, Joghurt mit Obst und Nüssen, frisch gepresster Saft, Feigen- und Brombeermarmelade. Produkte vom Hof und aus der Region, Gemüse aus dem eigenen Garten und das Tal vor Augen. Inklusive oder auf Anfrage, je nach Tarif.</p>
+      <blockquote><p>„Ein spektakuläres Frühstück, reich an regionalen und hausgemachten Produkten.“</p><cite>Federica I. · Google · aus dem Italienischen</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="galleria">
+  <div class="wrap">
+    <div class="eyebrow rv">Ohne Filter</div>
+    <h2 class="rv">Der Ort, <em>wie er wirklich ist.</em></h2>
+    <div class="gal">
+      <figure class="rv"><img src="../img/cartello.jpg" alt="Das Holzschild von Li Guira" loading="lazy"><figcaption>angekommen</figcaption></figure>
+      <figure class="rv"><img src="../img/mucche.jpg" alt="Weidende Kühe" loading="lazy"><figcaption>die Nachbarinnen</figcaption></figure>
+      <figure class="rv"><img src="../img/ulivi.jpg" alt="Ein Olivenbaum vor dem Himmel" loading="lazy"><figcaption>Olivenbäume vor dem Himmel</figcaption></figure>
+      <figure class="rv"><img src="../img/luci.jpg" alt="Der Garten am Abend mit Lichterketten" loading="lazy"><figcaption>wenn die Lichter angehen</figcaption></figure>
+      <figure class="rv"><img src="../img/fiume.jpg" alt="Der Fluss im Wald" loading="lazy"><figcaption>unten am Fluss</figcaption></figure>
+      <figure class="rv"><img src="../img/orto.jpg" alt="Ein Korb Zucchini im Gemüsegarten" loading="lazy"><figcaption>vom Garten auf den Tisch</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="voci" id="ospiti">
+  <div class="wrap">
+    <div class="big-rating rv"><strong>5,0</strong><div><div class="eyebrow">Das sagen unsere Gäste</div><p class="lead">31 Bewertungen bei Google: 30 mit fünf Sternen, eine mit vier.</p></div></div>
+    <div class="quotes">
+      <blockquote class="rv"><p>„Die Stille umhüllt dich… und nachts ein Sternenhimmel mit unzähligen Glühwürmchen, wie ich sie seit Jahren nicht gesehen hatte.“</p><cite>Bruno P. · Google · aus dem Italienischen</cite></blockquote>
+      <blockquote class="rv"><p>„Das ist genau der Ort, an dem man seinen Roman schreibt.“</p><cite>Tobias L. · Deutschland</cite></blockquote>
+      <blockquote class="rv"><p>„Ganz nahe Begegnungen mit Hirschen und Füchsen, und das Sahnehäubchen: das Kastanienfest ganz in der Nähe.“</p><cite>Paola B. · Google · aus dem Italienischen</cite></blockquote>
+      <blockquote class="rv"><p lang="nl">«We zagen of hoorden vossen, wilde zwijnen, herten, bijeneters, uilen en meer.»</p><small>„Wir haben Füchse, Wildschweine, Hirsche, Bienenfresser, Eulen und mehr gesehen oder gehört.“</small><cite>Colleen S. · Niederlande</cite></blockquote>
+      <blockquote class="rv"><p>„Die Herzlichkeit und Freundlichkeit der Gastgeber, wie aus längst vergangenen Zeiten.“</p><cite>Ivano F. · Google · aus dem Italienischen</cite></blockquote>
+      <blockquote class="rv"><p>„Die Kinder haben jede Menge Platz im Freien.“</p><cite>Julieta C. · Google · aus dem Italienischen</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="richiesta" id="richiesta">
+  <div class="wrap">
+    <div class="eyebrow rv">Verfügbarkeitsanfrage</div>
+    <h2 class="rv">Nennen Sie uns Ihre Daten, <em>um den Rest kümmern wir uns.</em></h2>
+    <p class="lead rv">Dies ist keine Buchung: Wir antworten Ihnen innerhalb von 24 Stunden von info@liguira.it mit Verfügbarkeit und Angebot.</p>
+    <form class="req rv" id="reqForm" name="richiesta" method="POST" data-netlify="true" netlify-honeypot="sito-web">
+      <input type="hidden" name="form-name" value="richiesta">
+      <input type="hidden" name="lingua" value="DE">
+      <p class="hp"><label>Nicht ausfüllen: <input name="sito-web" tabindex="-1" autocomplete="off"></label></p>
+      <fieldset>
+        <legend>Ihre Daten</legend>
+        <div class="row">
+          <label>Vorname<input name="nome" required autocomplete="given-name"></label>
+          <label>Nachname<input name="cognome" required autocomplete="family-name"></label>
+        </div>
+        <div class="row">
+          <label>Email<input type="email" name="email" required autocomplete="email"></label>
+          <label>Telefon oder WhatsApp<input type="tel" name="telefono" autocomplete="tel"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Ihr Aufenthalt</legend>
+        <div class="row">
+          <label>Anreise<input type="date" name="arrivo" id="reqIn" required></label>
+          <label>Abreise<input type="date" name="partenza" id="reqOut" required></label>
+        </div>
+        <div class="row">
+          <label>Erwachsene<select name="adulti" required><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option value="9 o più">9 oder mehr</option></select></label>
+          <label>Kinder<select name="bambini"><option>0</option><option>1</option><option>2</option><option>3</option><option value="4 o più">4 oder mehr</option></select></label>
+        </div>
+        <label>Gewünschte Unterkunft<select name="alloggio"><option value="Nessuna preferenza">Keine Präferenz</option><option value="Il Fienile (2 ospiti)">Il Fienile (2 Gäste)</option><option value="Il Nido (2 ospiti)">Il Nido (2 Gäste)</option><option value="La Gardenia (4 ospiti)">La Gardenia (4 Gäste)</option><option value="Il Casale (4 ospiti)">Il Casale (4 Gäste)</option><option value="L'Ulivo (7 ospiti)">L'Ulivo (7 Gäste)</option><option value="La Quercia (fino a 9 ospiti)">La Quercia (bis zu 9 Gäste)</option></select></label>
+        <label>Mit Haustier?<select name="animali"><option value="No">Nein</option><option value="Sì, cane">Ja, Hund</option><option value="Sì, altro">Ja, anderes</option></select></label>
+      </fieldset>
+      <fieldset>
+        <legend>Erlebnisse, die Sie interessieren</legend>
+        <div class="checks">
+          <label><input type="checkbox" name="esperienze" value="Aperitivo al tramonto"> Aperitivo bei Sonnenuntergang</label>
+          <label><input type="checkbox" name="esperienze" value="Mani in pasta"> Pasta selber machen</label>
+          <label><input type="checkbox" name="esperienze" value="Griglia e asado"> Grill und Asado</label>
+          <label><input type="checkbox" name="esperienze" value="E-bike"> E-Bike</label>
+          <label><input type="checkbox" name="esperienze" value="Trekking e sentieri"> Wandern</label>
+          <label><input type="checkbox" name="esperienze" value="Stargazing"> Sterne beobachten</label>
+          <label><input type="checkbox" name="esperienze" value="Yoga tra gli ulivi"> Yoga zwischen Olivenbäumen</label>
+          <label><input type="checkbox" name="esperienze" value="Degustazioni"> Verkostungen</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Wie haben Sie uns gefunden?</legend>
+        <div class="checks">
+          <label><input type="radio" name="provenienza" value="Google"> Google</label>
+          <label><input type="radio" name="provenienza" value="Booking.com"> Booking.com</label>
+          <label><input type="radio" name="provenienza" value="Airbnb"> Airbnb</label>
+          <label><input type="radio" name="provenienza" value="Naturhäuschen"> Naturhäuschen</label>
+          <label><input type="radio" name="provenienza" value="Instagram o Facebook"> Instagram oder Facebook</label>
+          <label><input type="radio" name="provenienza" value="Passaparola"> Empfehlung</label>
+          <label><input type="radio" name="provenienza" value="Già stato a Li Guira"> Ich war schon einmal da</label>
+          <label><input type="radio" name="provenienza" value="Altro"> Sonstiges</label>
+        </div>
+      </fieldset>
+      <label>Anmerkungen und Wünsche<textarea name="note" rows="4" maxlength="2000" placeholder="Ankunftszeit, besondere Wünsche, Fragen…"></textarea></label>
+      <label class="consenso"><input type="checkbox" name="consenso" value="sì" required> Ich bin einverstanden, dass meine Daten nur zur Beantwortung dieser Anfrage verwendet werden. Wir geben sie nicht weiter. Verantwortlich: Agriturismo Li Guira, info@liguira.it.</label>
+      <button class="btn btn-brace" type="submit" id="reqBtn">Anfrage senden</button>
+      <p class="req-msg" id="reqMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="finale" id="contatti">
+  <img src="../img/luci.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <div class="eyebrow rv">Saison 2027 · vom 3. April bis Anfang November</div>
+    <h2 class="rv">Erleben Sie das Cilento <em>in aller Ruhe.</em></h2>
+    <p class="lead rv">Wählen Sie Daten und Unterkunft und buchen Sie online, oder schreiben Sie uns: Wir antworten schnell und finden gemeinsam das Richtige. Anfang November ist das Kastanienfest, und dieses Wochenende ist immer als Erstes ausgebucht.</p>
+    <div class="cta rv">
+      <a class="btn btn-brace" href="https://liguira.it/de/hotelier-hunterkunfte/" target="_blank" rel="noopener">Online buchen</a>
+      <a class="btn btn-ghost" href="#richiesta">Angebot anfragen</a>
+      <a class="btn btn-ghost" href="https://wa.me/393201464485" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <dl class="contatti rv">
+      <div><dt>Adresse</dt><dd>Contrada Cannavali s.n.c., 84075 Stio (SA)</dd></div>
+      <div><dt>Telefon</dt><dd><a href="tel:+393201464485">+39 320 146 4485</a></dd></div>
+      <div><dt>Anreise</dt><dd>90 Min. ab Neapel · 40 Min. ab der Ausfahrt Petina (A3) · das letzte Stück ist eine Bergstraße, besser kein sehr tiefes Auto</dd></div>
+      <div><dt>Zeiten</dt><dd>Check-in ab 15:00 Uhr · Check-out bis 11:00 Uhr</dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:info@liguira.it">info@liguira.it</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><span class="logo">Li <span>Guira</span></span><br>Agriturismo · Contrada Cannavali, 84075 Stio (SA)</div>
+    <div><a href="https://www.google.com/maps/place/?q=place_id:ChIJ74JvErpNORMRMhG416fkG_o" target="_blank" rel="noopener">Anfahrt</a> · <a href="https://wa.me/393201464485" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:info@liguira.it">Email</a> · <a href="https://app.liguira.it/adotta/" target="_blank" rel="noopener">Ostium-Öl und Olivenbaum-Adoption</a></div>
+  </div>
+</footer>
+
+<a class="sticky btn btn-brace" href="https://liguira.it/de/hotelier-hunterkunfte/" target="_blank" rel="noopener">Aufenthalt buchen</a>
+
+
+<div class="fabs" id="fabs">
+  <a class="fab fab-wa" href="https://wa.me/393201464485?text=Hallo%2C%20ich%20h%C3%A4tte%20gerne%20Informationen%20zu%20Li%20Guira" target="_blank" rel="noopener" aria-label="Schreiben Sie uns auf WhatsApp">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+  <button class="fab fab-chat" id="chatFab" aria-label="Assistent von Li Guira öffnen" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+    <span>Fragen Sie uns</span>
+  </button>
+</div>
+<div class="chat" id="chat" role="dialog" aria-label="Assistent von Li Guira" hidden>
+  <div class="chat-head">
+    <div><strong>Assistent Li Guira</strong><small>Unterkünfte, Erlebnisse, Anreise</small></div>
+    <button id="chatClose" aria-label="Schließen">×</button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
+  <div class="chat-sugg" id="chatSugg">
+    <button>Welche Unterkunft für 4 Personen?</button>
+    <button>Wie komme ich hin?</button>
+    <button>Darf ich meinen Hund mitbringen?</button>
+  </div>
+  <form class="chat-form" id="chatForm">
+    <input id="chatIn" type="text" maxlength="500" placeholder="Ihre Frage…" autocomplete="off" aria-label="Ihre Frage">
+    <button type="submit" aria-label="Senden">→</button>
+  </form>
+</div>
+
+<script>
+{
+const nav=document.getElementById('nav'), st=document.querySelector('.sticky');
+const onScroll=()=>{nav.classList.toggle('solid',scrollY>40);st.classList.toggle('show',scrollY>innerHeight*.8&&scrollY<document.body.scrollHeight-innerHeight*1.6)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+
+{
+const fab=document.getElementById('chatFab'),box=document.getElementById('chat'),msgs=document.getElementById('chatMsgs'),
+ form=document.getElementById('chatForm'),inp=document.getElementById('chatIn'),sugg=document.getElementById('chatSugg');
+const lang=(document.documentElement.lang||'it').slice(0,2);
+const WA='https://wa.me/393201464485';
+const T={
+ it:{hi:"Ciao! Sono l'assistente di Li Guira. Chiedimi degli alloggi, delle esperienze o di come arrivare.",err:"In questo momento non riesco a rispondere. Scrivici su WhatsApp: ",wait:"…"},
+ en:{hi:"Hi! I'm the Li Guira assistant. Ask me about our rooms, experiences or how to get here.",err:"I can't answer right now. Message us on WhatsApp: ",wait:"…"},
+ de:{hi:"Hallo! Ich bin der Assistent von Li Guira. Fragen Sie mich zu Unterkünften, Erlebnissen oder der Anreise.",err:"Ich kann gerade nicht antworten. Schreiben Sie uns auf WhatsApp: ",wait:"…"}
+}[lang]||null;
+const history=[];
+function add(text,who,link){
+  const d=document.createElement('div');d.className='msg '+who;d.textContent=text;
+  if(link){const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent='+39 320 146 4485';d.appendChild(a)}
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;
+}
+const fabs=document.getElementById('fabs');
+function open(o){box.hidden=!o;fabs.hidden=o;fab.setAttribute('aria-expanded',o);if(o){if(!msgs.children.length)add(T.hi,'bot');inp.focus()}}
+fab.addEventListener('click',()=>open(true));
+document.getElementById('chatClose').addEventListener('click',()=>open(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)open(false)});
+let busy=false;
+async function send(text){
+  text=text.trim();if(!text||busy)return;busy=true;sugg.hidden=true;
+  add(text,'me');history.push({role:'user',content:text});
+  const w=add(T.wait,'bot wait');
+  try{
+    const r=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang,messages:history})});
+    const d=await r.json();w.remove();
+    if(r.ok&&d.reply){history.push({role:'assistant',content:d.reply});add(d.reply,'bot')}
+    else{history.pop();add(T.err,'bot',WA)}
+  }catch(e){w.remove();history.pop();add(T.err,'bot',WA)}
+  busy=false;
+}
+form.addEventListener('submit',e=>{e.preventDefault();const v=inp.value;inp.value='';send(v)});
+sugg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>send(b.textContent)));
+}
+
+{
+/* URL dell'app web di Google Apps Script (apps-script/richieste-sito.gs). Vuoto = solo Netlify Forms. */
+const SCRIPT_URL='';
+const f=document.getElementById('reqForm'),msg=document.getElementById('reqMsg'),btn=document.getElementById('reqBtn'),
+ inD=document.getElementById('reqIn'),outD=document.getElementById('reqOut');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+inD.min=iso(new Date());
+inD.addEventListener('change',()=>{if(inD.value){const d=new Date(inD.value+'T12:00');d.setDate(d.getDate()+1);outD.min=iso(d);if(outD.value&&outD.value<=inD.value)outD.value=''}});
+f.addEventListener('submit',async e=>{
+  e.preventDefault();msg.className='req-msg';
+  if(outD.value<=inD.value){msg.className='req-msg err';msg.textContent='Das Abreisedatum muss nach dem Anreisedatum liegen.';outD.focus();return}
+  btn.disabled=true;msg.textContent='Wird gesendet…';
+  const data=new URLSearchParams(new FormData(f)).toString();
+  try{
+    let sent=false;
+    // 1. Email a info@liguira.it + foglio Google (Apps Script, gratuito)
+    if(SCRIPT_URL){
+      try{await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data});sent=true}catch(x){}
+    }
+    // 2. Copia di riserva nei Forms di Netlify
+    try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data});if(r.ok)sent=true}catch(x){}
+    if(!sent)throw new Error('invio');
+    f.reset();msg.className='req-msg ok';msg.textContent='Vielen Dank! Wir haben Ihre Anfrage erhalten und antworten innerhalb von 24 Stunden von info@liguira.it.';
+  }catch(err){
+    msg.className='req-msg err';msg.textContent='Die Anfrage konnte nicht gesendet werden. Schreiben Sie uns auf WhatsApp: ';
+    const a=document.createElement('a');a.href='https://wa.me/393201464485';a.target='_blank';a.rel='noopener';a.textContent='+39 320 146 4485';msg.appendChild(a);
+  }
+  btn.disabled=false;
+});
+}
+</script>
+</body>
+</html>

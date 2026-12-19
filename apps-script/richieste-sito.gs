@@ -12,7 +12,7 @@
 const DESTINATARIO = 'info@liguira.it';
 const NOME_FOGLIO = 'Richieste sito';
 const CAMPI = ['nome', 'cognome', 'email', 'telefono', 'arrivo', 'partenza', 'adulti', 'bambini',
-               'alloggio', 'animali', 'esperienze', 'provenienza', 'note'];
+               'alloggio', 'animali', 'esperienze', 'provenienza', 'note', 'lingua'];
 
 function doPost(e) {
   const p = (e && e.parameters) || {};
@@ -35,7 +35,7 @@ function doPost(e) {
   const righe = [
     'Nuova richiesta dal sito Li Guira.',
     '',
-    'Nome: ' + v('nome') + ' ' + v('cognome'),
+    'Nome: ' + v('nome') + ' ' + v('cognome') + '   (lingua: ' + (v('lingua') || 'IT') + ')',
     'Email: ' + v('email'),
     'Telefono: ' + (v('telefono') || '—'),
     '',
