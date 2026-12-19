@@ -1,10 +1,63 @@
-// Worker del sito Li Guira: /api/chat va all'assistente, tutto il resto sono i file in public/.
+// Worker del sito Li Guira.
+// - /api/chat               → assistente (src/chat.js)
+// - pagine del nuovo sito   → file in public/
+// - vecchie pagine WordPress → reindirizzate alle sezioni nuove
+// - tutto il resto (prenotazione Hotelier, wp-admin, wp-content…) → passa al server WordPress
 import { handleChat } from './chat.js';
+
+const CANONICAL = 'liguira.it';
+
+// Percorsi serviti dal nuovo sito.
+const NEW_EXACT = new Set(['/', '/index.html', '/en', '/en/', '/en/index.html', '/de', '/de/', '/de/index.html']);
+const NEW_PREFIX = ['/img/', '/video/', '/pdf/'];
+
+// Vecchie pagine del sito WordPress → sezioni del nuovo sito.
+const REDIRECTS = {
+  '/esperienze/': '/#esperienze',
+  '/alloggi/': '/#alloggi',
+  '/azienda/': '/#storia',
+  '/cilento-parco-nazionale/': '/#dintorni',
+  '/recensioni/': '/#ospiti',
+  '/info/': '/#contatti',
+  '/contact/': '/en/#contatti',
+  '/en/experiences/': '/en/#esperienze',
+  '/en/apartments/': '/en/#alloggi',
+  '/en/apartments-in-cilento/': '/en/#alloggi',
+  '/en/farm/': '/en/#storia',
+  '/en/cilento-national-park/': '/en/#dintorni',
+  '/en/guest-reviews/': '/en/#ospiti',
+  '/en/contact/': '/en/#contatti',
+};
+
+// Parametri che non riguardano WordPress (campagne, social): la home resta quella nuova.
+const TRACKING = /^(utm_\w+|fbclid|gclid|msclkid|ref|lang)$/;
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === '/api/chat') return handleChat(request, env);
-    return env.ASSETS.fetch(request);
+    const path = url.pathname;
+
+    if (path === '/api/chat') return handleChat(request, env);
+
+    // Anteprima su *.workers.dev: solo il nuovo sito, niente WordPress dietro.
+    if (url.hostname.endsWith('.workers.dev')) return env.ASSETS.fetch(request);
+
+    // liguira.com e www → liguira.it (stesso percorso).
+    if (url.hostname !== CANONICAL) {
+      url.hostname = CANONICAL;
+      url.protocol = 'https:';
+      url.port = '';
+      return Response.redirect(url.toString(), 301);
+    }
+
+    const key = path.endsWith('/') ? path : path + '/';
+    if (REDIRECTS[key]) return Response.redirect('https://' + CANONICAL + REDIRECTS[key], 301);
+
+    const wpQuery = [...url.searchParams.keys()].some(k => !TRACKING.test(k));
+    const isNew = (NEW_EXACT.has(path) && !(path === '/' && wpQuery)) || NEW_PREFIX.some(p => path.startsWith(p));
+    if (isNew) return env.ASSETS.fetch(request);
+
+    // Tutto il resto resta a WordPress (prenotazioni, pannello, immagini del vecchio sito).
+    return fetch(request);
   },
 };
