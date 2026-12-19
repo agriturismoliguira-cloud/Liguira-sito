@@ -8,6 +8,12 @@
     "binding": "ASSETS",
     "run_worker_first": true
   },
+  // liguira.com e www.liguira.com reindirizzano a liguira.it (vedi src/worker.js).
+  "routes": [
+    { "pattern": "liguira.com/*", "zone_name": "liguira.com" },
+    { "pattern": "www.liguira.com/*", "zone_name": "liguira.com" }
+  ],
+  "workers_dev": true,
   "observability": { "enabled": true },
   // Non cancellare le variabili impostate dal pannello di Cloudflare a ogni pubblicazione.
   "keep_vars": true
