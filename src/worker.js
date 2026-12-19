@@ -27,6 +27,13 @@ const REDIRECTS = {
   '/en/cilento-national-park/': '/en/#dintorni',
   '/en/guest-reviews/': '/en/#ospiti',
   '/en/contact/': '/en/#contatti',
+  '/home-2/esperienze/': '/#esperienze',
+  '/de/erlebnisse/': '/de/#esperienze',
+  '/de/unterkunfte/': '/de/#alloggi',
+  '/de/olivenhof-cilento/': '/de/#storia',
+  '/de/cilento-nationalpark/': '/de/#dintorni',
+  '/de/gaestebewertungen/': '/de/#ospiti',
+  '/de/kontact-anreise/': '/de/#contatti',
 };
 
 // Parametri che non riguardano WordPress (campagne, social): la home resta quella nuova.
