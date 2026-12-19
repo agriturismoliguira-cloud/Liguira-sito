@@ -8,8 +8,7 @@ ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 SRC = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 
 BOOK = {'en': 'https://liguira.it/en/hotelier-apartments/', 'de': 'https://liguira.it/de/hotelier-hunterkunfte/'}
-# Da passare a /adotta/en/ e /adotta/de/ quando Netlify pubblica le nuove pagine dell'app.
-ADOTTA = {'en': 'https://app.liguira.it/adotta/', 'de': 'https://app.liguira.it/adotta/'}
+ADOTTA = {'en': '/adotta/en/', 'de': '/adotta/de/'}
 
 # (italiano, inglese, tedesco)
 T = [
@@ -386,7 +385,7 @@ def build(lang):
     s = re.sub(r'(src|poster|href|content)="(img|video|pdf)/', r'\1="../\2/', s)
     # prenotazione e Adotta nella lingua giusta
     s = s.replace('https://liguira.it/hotelier-appartamenti/', BOOK[lang])
-    s = s.replace('https://app.liguira.it/adotta/it/#prenota', ADOTTA[lang] + '#prenota').replace('https://app.liguira.it/adotta/it/', ADOTTA[lang])
+    s = s.replace('/adotta/it/#prenota', ADOTTA[lang] + '#prenota').replace('/adotta/it/', ADOTTA[lang])
     # selettore lingua
     s = s.replace('<a class="lg" href="./" hreflang="it" aria-current="true">IT</a><a class="lg" href="en/" hreflang="en">EN</a><a class="lg" href="de/" hreflang="de">DE</a>',
                   '<a class="lg" href="../" hreflang="it">IT</a>'

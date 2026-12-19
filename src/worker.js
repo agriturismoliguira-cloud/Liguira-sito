@@ -8,8 +8,8 @@ import { handleChat } from './chat.js';
 const CANONICAL = 'liguira.it';
 
 // Percorsi serviti dal nuovo sito.
-const NEW_EXACT = new Set(['/', '/index.html', '/en', '/en/', '/en/index.html', '/de', '/de/', '/de/index.html']);
-const NEW_PREFIX = ['/img/', '/video/', '/pdf/'];
+const NEW_EXACT = new Set(['/', '/index.html', '/adotta', '/en', '/en/', '/en/index.html', '/de', '/de/', '/de/index.html']);
+const NEW_PREFIX = ['/img/', '/video/', '/pdf/', '/adotta/'];
 
 // Vecchie pagine del sito WordPress → sezioni del nuovo sito.
 const REDIRECTS = {
@@ -55,6 +55,13 @@ export default {
       url.protocol = 'https:';
       url.port = '';
       return Response.redirect(url.toString(), 301);
+    }
+
+    // /adotta/ → pagina nella lingua del browser (italiano, tedesco, altrimenti inglese)
+    if (path === '/adotta' || path === '/adotta/' || path === '/adotta/index.html') {
+      const al = (request.headers.get('Accept-Language') || '').toLowerCase().slice(0, 2);
+      const l = al === 'it' ? 'it' : al === 'de' ? 'de' : 'en';
+      return Response.redirect('https://' + CANONICAL + '/adotta/' + l + '/' + url.search, 302);
     }
 
     const key = path.endsWith('/') ? path : path + '/';
