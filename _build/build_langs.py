@@ -20,6 +20,9 @@ T = [
  'content="Ein Landhaus aus Stein zwischen den Olivenbäumen von Stio im Nationalpark Cilento, Süditalien. Wenige Unterkünfte, viel Raum, der Luxus der Stille."'),
 ('content="Agriturismo Li Guira — Natura vera. Ospitalità autentica."', 'content="Agriturismo Li Guira — Real nature. Genuine hospitality."', 'content="Agriturismo Li Guira – Echte Natur. Ehrliche Gastfreundschaft."'),
 ('content="Un casale in pietra tra gli ulivi di Stio, nel cuore del Cilento."', 'content="A stone farmhouse among the olive trees of Stio, in the heart of Cilento."', 'content="Ein Landhaus aus Stein zwischen den Olivenbäumen von Stio, im Herzen des Cilento."'),
+('<link rel="canonical" href="https://liguira.it/">', '<link rel="canonical" href="https://liguira.it/en/">', '<link rel="canonical" href="https://liguira.it/de/">'),
+('<meta property="og:url" content="https://liguira.it/">', '<meta property="og:url" content="https://liguira.it/en/">', '<meta property="og:url" content="https://liguira.it/de/">'),
+('<meta property="og:locale" content="it_IT">', '<meta property="og:locale" content="en_GB">', '<meta property="og:locale" content="de_DE">'),
 # --- nav
 ('<a href="#luogo">Il luogo</a>', '<a href="#luogo">The place</a>', '<a href="#luogo">Der Ort</a>'),
 ('<a href="#storia">Storia</a>', '<a href="#storia">Story</a>', '<a href="#storia">Geschichte</a>'),

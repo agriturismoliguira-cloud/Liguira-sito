@@ -8,7 +8,7 @@ import { handleChat } from './chat.js';
 const CANONICAL = 'liguira.it';
 
 // Percorsi serviti dal nuovo sito.
-const NEW_EXACT = new Set(['/', '/index.html', '/adotta', '/en', '/en/', '/en/index.html', '/de', '/de/', '/de/index.html']);
+const NEW_EXACT = new Set(['/', '/robots.txt', '/sitemap.xml', '/index.html', '/adotta', '/en', '/en/', '/en/index.html', '/de', '/de/', '/de/index.html']);
 const NEW_PREFIX = ['/img/', '/video/', '/pdf/', '/adotta/'];
 
 // Vecchie pagine del sito WordPress → sezioni del nuovo sito.

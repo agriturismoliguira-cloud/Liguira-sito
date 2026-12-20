@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://liguira.it/</loc><lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/"/></url>
+  <url><loc>https://liguira.it/en/</loc><lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/"/></url>
+  <url><loc>https://liguira.it/de/</loc><lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/"/></url>
+  <url><loc>https://liguira.it/adotta/it/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://liguira.it/adotta/en/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://liguira.it/adotta/de/</loc><lastmod>2026-12-20</lastmod></url>
+</urlset>
