@@ -203,7 +203,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
       t.appendChild(lab);
       var q=document.createElement('div'); q.className='q'; q.hidden=true;
       if(e.id==='ebike'){
-        var s1=document.createElement('select'); s1.dataset.k='bici'; s1.setAttribute('aria-label','Numero di bici'); opzioni(s1,1,stato.ospiti,'bici','bici',Math.min(2,stato.ospiti)); q.appendChild(s1);
+        var s1=document.createElement('select'); s1.dataset.k='bici'; s1.setAttribute('aria-label','Numero di bici'); var mb=Math.min(stato.ospiti,e.max||stato.ospiti); opzioni(s1,1,mb,'bici','bici',mb); q.appendChild(s1);
         var s2=document.createElement('select'); s2.dataset.k='giorni'; s2.setAttribute('aria-label','Numero di giorni'); opzioni(s2,1,stato.notti,'giorno','giorni',1); q.appendChild(s2);
       } else {
         var s3=document.createElement('select'); s3.dataset.k='persone'; s3.setAttribute('aria-label','Numero di persone'); opzioni(s3,e.min||1,stato.ospiti,'persona','persone',stato.ospiti); q.appendChild(s3);

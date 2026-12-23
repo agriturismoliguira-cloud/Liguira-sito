@@ -152,7 +152,7 @@ function calcolaEsperienze(sel, ospiti, notti) {
     if (e.tipo === 'incluso') { righe.push(e.nome + ' (incluso)'); continue; }
     const s = sel[e.id]; if (!s) continue;
     let q, txt;
-    if (e.id === 'ebike') { const b = n(s.bici, ospiti), g = n(s.giorni, notti); q = b * g; txt = `${b} bici × ${g} ${g === 1 ? 'giorno' : 'giorni'}`; }
+    if (e.id === 'ebike') { const b = n(s.bici, Math.min(ospiti, e.max || ospiti)), g = n(s.giorni, notti); q = b * g; txt = `${b} bici × ${g} ${g === 1 ? 'giorno' : 'giorni'}`; }
     else { q = n(s.persone, ospiti); txt = `${q} ${q === 1 ? 'persona' : 'persone'}`; if (e.min && q < e.min) q = 0; }
     if (!q) continue;
     const imp = q * e.prezzo;
