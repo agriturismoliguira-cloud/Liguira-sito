@@ -39,3 +39,20 @@ export const COLLEGATI = { quercia: ['nido', 'ulivo'], nido: ['quercia'], ulivo:
 
 export const ACCONTO = 0.3;       // quota da pagare con il link Revolut per confermare
 export const ORE_BLOCCO = 24;     // per quante ore una richiesta tiene ferme le date
+
+// Esperienze proposte nella pagina di prenotazione.
+//   tipo 'incluso'  → compare come regalo per chi prenota sul sito
+//   tipo 'fisso'    → si somma al totale e all'acconto
+//   tipo 'richiesta'→ da confermare: non entra nel totale, si paga in struttura o con il link
+export const ESPERIENZE = [
+  { id: 'aperitivo', nome: 'Aperitivo al tramonto', tipo: 'incluso',
+    desc: 'Tagliere di prodotti del territorio e vino cilentano sotto la vela, una sera del soggiorno. Incluso per chi prenota sul sito.' },
+  { id: 'zainetto', nome: 'Zainetto del Mugnaio', tipo: 'fisso', prezzo: 15, unita: 'persona',
+    desc: 'Mappa dei sentieri dei mulini di Stio e pranzo al sacco contadino.' },
+  { id: 'ebike', nome: 'E-bike', tipo: 'fisso', prezzo: 30, unita: 'bici al giorno',
+    desc: 'Per i sentieri e i borghi del Parco. Mezza giornata a 20 €, da chiedere in struttura.' },
+  { id: 'pasta', nome: 'Corso di pasta fresca', tipo: 'richiesta', prezzo: 45, unita: 'persona', min: 2,
+    desc: "Pasta fatta a mano con prodotti locali e degustazione dell'olio Ostium dei nostri ulivi." },
+  { id: 'asado', nome: 'Asado cilentano', tipo: 'richiesta', prezzo: 50, unita: 'persona', min: 2,
+    desc: 'Accendiamo la brace in tenuta per una cena all\u2019aria aperta.' },
+];

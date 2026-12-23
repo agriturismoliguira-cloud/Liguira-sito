@@ -9,7 +9,7 @@
 //   PRENOTA_SCRIPT_URL  (testo)   URL /exec dell'app web Apps Script
 //   PRENOTA_TOKEN       (Secret)  parola segreta uguale a TOKEN nello script
 //   BOOKING_ICAL        (testo)   JSON {"nido":"https://...ics", ...} con i calendari esportati da Booking.com
-import { APERTURA, STAGIONI, ALLOGGI, COLLEGATI, ACCONTO, SCONTO_DIRETTO, COLAZIONE, CANCELLAZIONE } from './prenota-config.js';
+import { APERTURA, STAGIONI, ALLOGGI, COLLEGATI, ACCONTO, SCONTO_DIRETTO, COLAZIONE, CANCELLAZIONE, ESPERIENZE } from './prenota-config.js';
 
 const DAY = 864e5;
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
@@ -96,7 +96,7 @@ async function disponibilita(url, env, ctx) {
     return { id: a.id, nome: a.nome, ospiti: a.ospiti, totale, acconto: Math.round(totale * ACCONTO), minNotti, disponibile: !motivo, motivo };
   });
   return json({ arrivo, partenza, notti, ospiti, alloggi, colazione: COLAZIONE * ospiti * notti,
-                cancellazioneGiorni: arrivo.slice(5, 7) === '08' ? CANCELLAZIONE.giorniAgosto : CANCELLAZIONE.giorni });
+                cancellazioneGiorni: arrivo.slice(5, 7) === '08' ? CANCELLAZIONE.giorniAgosto : CANCELLAZIONE.giorni, esperienze: ESPERIENZE });
 }
 
 async function richiesta(request, env, ctx) {
@@ -116,7 +116,8 @@ async function richiesta(request, env, ctx) {
   const notti = (t(s('partenza')) - t(s('arrivo'))) / DAY;
   if (notti < minNotti) return json({ errore: 'minimo', minNotti }, 400);
   const colazione = d.colazione === true || d.colazione === 'si' ? COLAZIONE * ospiti * notti : 0;
-  const totale = soloAlloggio + colazione;
+  const ex = calcolaEsperienze(d.esperienze, ospiti, notti);
+  const totale = soloAlloggio + colazione + ex.fissi;
   const cancGiorni = s('arrivo').slice(5, 7) === '08' ? CANCELLAZIONE.giorniAgosto : CANCELLAZIONE.giorni;
 
   let occ;
@@ -128,6 +129,7 @@ async function richiesta(request, env, ctx) {
     token: env.PRENOTA_TOKEN, azione: 'richiesta', alloggio: a.id, nomeAlloggio: a.nome,
     arrivo: s('arrivo'), partenza: s('partenza'), notti: String(notti), ospiti: String(ospiti),
     totale: String(totale), acconto: String(Math.round(totale * ACCONTO)), colazione: String(colazione), cancGiorni: String(cancGiorni),
+    esperienze: ex.testo, extraFissi: String(ex.fissi), extraRichiesta: String(ex.richiesta),
     nome: s('nome'), cognome: s('cognome'), email: s('email'), telefono: s('telefono'), note: s('note'), lingua,
   });
   try {
@@ -139,6 +141,26 @@ async function richiesta(request, env, ctx) {
     console.error('invio richiesta', e);
     return json({ errore: 'servizio' }, 502);
   }
+}
+
+// Esperienze scelte → importo che entra nel totale (fisse) e stima di quelle da confermare.
+function calcolaEsperienze(sel, ospiti, notti) {
+  const righe = [], out = { fissi: 0, richiesta: 0, testo: '' };
+  const n = (v, max) => Math.max(0, Math.min(max, parseInt(v, 10) || 0));
+  sel = sel && typeof sel === 'object' ? sel : {};
+  for (const e of ESPERIENZE) {
+    if (e.tipo === 'incluso') { righe.push(e.nome + ' (incluso)'); continue; }
+    const s = sel[e.id]; if (!s) continue;
+    let q, txt;
+    if (e.id === 'ebike') { const b = n(s.bici, ospiti), g = n(s.giorni, notti); q = b * g; txt = `${b} bici × ${g} ${g === 1 ? 'giorno' : 'giorni'}`; }
+    else { q = n(s.persone, ospiti); txt = `${q} ${q === 1 ? 'persona' : 'persone'}`; if (e.min && q < e.min) q = 0; }
+    if (!q) continue;
+    const imp = q * e.prezzo;
+    if (e.tipo === 'fisso') { out.fissi += imp; righe.push(`${e.nome}: ${txt}, ${imp} €`); }
+    else { out.richiesta += imp; righe.push(`${e.nome}: ${txt}, ${imp} € (da confermare, non incluso)`); }
+  }
+  out.testo = righe.join(' · ');
+  return out;
 }
 
 // Calendario .ics per Booking.com: solo le prenotazioni del sito (in attesa e confermate).

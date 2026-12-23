@@ -55,6 +55,16 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .chk span{display:flex;gap:10px;align-items:center}
 .chk input{width:22px;height:22px;min-height:0;padding:0;accent-color:var(--brace)}
 .chk small{color:var(--cenere);font-size:13px;padding-left:32px}
+.esp h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:6px 0 10px}
+.ex{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid rgba(236,227,212,.12)}
+.ex img{width:84px;height:84px;object-fit:cover;flex:none}
+.ex .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--lino-2)}
+.ex .t b{color:var(--lino);font-size:16px;font-weight:600}
+.ex .t label.c{flex-direction:row;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:15px;color:var(--lino)}
+.ex .t label.c input{width:22px;height:22px;min-height:0;padding:0;accent-color:var(--brace)}
+.ex .q{display:flex;gap:8px;flex-wrap:wrap}
+.ex .q select{min-height:44px;padding:8px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.06em;padding:2px 8px;border:1px solid var(--brace-2);color:var(--brace-2);width:max-content}
 .sconto{display:inline-block;font-size:12px;letter-spacing:.06em;color:#1a110b;background:var(--brace-2);padding:2px 8px;margin-left:6px}
 .ok{background:var(--pietra);border:1px solid var(--brace);padding:26px;margin:8px 0 56px}
 .ok h2{color:var(--brace-2)}
@@ -94,6 +104,10 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     <label>Email<input name="email" type="email" required autocomplete="email"></label>
     <label>Telefono / WhatsApp<input name="telefono" type="tel" autocomplete="tel"></label>
     <label class="full chk"><span><input type="checkbox" name="colazione" id="colazione"> Aggiungi la colazione con prodotti dell'azienda e del territorio</span><small id="colPrezzo"></small></label>
+    <div class="full esp">
+      <h3>Arricchisci il soggiorno</h3>
+      <div id="espLista"></div>
+    </div>
     <label class="full">Note (orario di arrivo, cani, richieste)<textarea name="note" rows="3"></textarea></label>
     <label class="trap" aria-hidden="true">Sito<input name="sito" tabindex="-1" autocomplete="off"></label>
     <div class="full" style="display:flex;gap:12px;flex-wrap:wrap">
@@ -171,12 +185,57 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     if(!d.alloggi.some(function(a){return a.disponibile})) msg('Nessun alloggio libero per queste date. Prova altre date o scrivici su WhatsApp.');
   }
 
+  var FOTOESP={aperitivo:'terrazza',zainetto:'fiume',ebike:'panorama',pasta:'pasta',asado:'griglia'};
+  function opzioni(sel,da,a,suff1,suffN,def){sel.innerHTML='';for(var i=da;i<=a;i++){var o=document.createElement('option');o.value=i;o.textContent=i+' '+(i===1?suff1:suffN);if(i===def)o.selected=true;sel.appendChild(o)}}
+  function esperienze(){
+    var L=$('espLista'); L.innerHTML='';
+    (stato.esperienze||[]).forEach(function(e){
+      if(e.min && stato.ospiti<e.min) return;
+      var r=document.createElement('div'); r.className='ex';
+      var im=document.createElement('img'); im.src='/img/'+FOTOESP[e.id]+'.jpg'; im.alt=''; r.appendChild(im);
+      var t=document.createElement('div'); t.className='t';
+      var b=document.createElement('b'); b.textContent=e.nome; t.appendChild(b);
+      var p=document.createElement('span'); p.textContent=e.desc; t.appendChild(p);
+      if(e.tipo==='incluso'){ var g=document.createElement('span'); g.className='tag'; g.textContent='Incluso'; t.appendChild(g); r.appendChild(t); L.appendChild(r); return }
+      var lab=document.createElement('label'); lab.className='c';
+      var cb=document.createElement('input'); cb.type='checkbox'; cb.dataset.esp=e.id; lab.appendChild(cb);
+      lab.appendChild(document.createTextNode(e.prezzo+' \u20ac a '+e.unita+(e.min?' (min. '+e.min+')':'')+(e.tipo==='richiesta'?' \u00b7 da confermare':'')));
+      t.appendChild(lab);
+      var q=document.createElement('div'); q.className='q'; q.hidden=true;
+      if(e.id==='ebike'){
+        var s1=document.createElement('select'); s1.dataset.k='bici'; s1.setAttribute('aria-label','Numero di bici'); opzioni(s1,1,stato.ospiti,'bici','bici',Math.min(2,stato.ospiti)); q.appendChild(s1);
+        var s2=document.createElement('select'); s2.dataset.k='giorni'; s2.setAttribute('aria-label','Numero di giorni'); opzioni(s2,1,stato.notti,'giorno','giorni',1); q.appendChild(s2);
+      } else {
+        var s3=document.createElement('select'); s3.dataset.k='persone'; s3.setAttribute('aria-label','Numero di persone'); opzioni(s3,e.min||1,stato.ospiti,'persona','persone',stato.ospiti); q.appendChild(s3);
+      }
+      t.appendChild(q);
+      cb.addEventListener('change',function(){q.hidden=!cb.checked; riepilogo()});
+      q.addEventListener('change',riepilogo);
+      r.appendChild(t); L.appendChild(r);
+    });
+  }
+  function sceltaEsp(){
+    var out={};
+    [].forEach.call(document.querySelectorAll('#espLista input[data-esp]'),function(cb){
+      if(!cb.checked) return; var o={};
+      [].forEach.call(cb.closest('.t').querySelectorAll('select'),function(s){o[s.dataset.k]=+s.value});
+      out[cb.dataset.esp]=o;
+    });
+    return out;
+  }
+  function importiEsp(){
+    var sel=sceltaEsp(), f=0, r=0;
+    (stato.esperienze||[]).forEach(function(e){ var s=sel[e.id]; if(!s) return;
+      var q=e.id==='ebike'?s.bici*s.giorni:s.persone; if(e.tipo==='fisso') f+=q*e.prezzo; else r+=q*e.prezzo; });
+    return {f:f,r:r};
+  }
   function riepilogo(){
-    var a=scelto, col=$('colazione').checked?stato.colazione:0, tot=a.totale+col, acc=Math.round(tot*0.3);
+    var a=scelto, col=$('colazione').checked?stato.colazione:0, ie=importiEsp(), tot=a.totale+col+ie.f, acc=Math.round(tot*0.3);
     $('riepilogo').innerHTML='';
     var t=document.createElement('span'); t.innerHTML='<b></b><br>';
     t.firstChild.textContent=a.nome+' \u00b7 '+fmt(stato.arrivo)+' \u2192 '+fmt(stato.partenza)+' \u00b7 '+stato.ospiti+(stato.ospiti==1?' ospite':' ospiti');
-    t.appendChild(document.createTextNode('Totale '+eur(tot)+(col?' (colazione inclusa)':'')+' \u00b7 acconto da pagare per confermare: '+eur(acc)));
+    t.appendChild(document.createTextNode('Totale '+eur(tot)+(col||ie.f?' (con gli extra scelti)':'')+' \u00b7 acconto da pagare per confermare: '+eur(acc)));
+    if(ie.r){ t.appendChild(document.createElement('br')); t.appendChild(document.createTextNode('Esperienze da confermare: '+eur(ie.r)+', da pagare a parte.')) }
     $('riepilogo').appendChild(t);
   }
   function scegli(a){
@@ -184,7 +243,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     $('colPrezzo').textContent='9 \u20ac a persona a notte: '+eur(stato.colazione)+' per '+stato.ospiti+(stato.ospiti==1?' persona':' persone')+' e '+stato.notti+(stato.notti==1?' notte':' notti');
     var g=stato.cancellazioneGiorni;
     $('condizioni').textContent='Inviando la richiesta le date restano bloccate per 24 ore. Riceverai via email il link Revolut per l\u2019acconto del 30%; il saldo e la tassa di soggiorno si pagano in struttura. Cancellazione gratuita fino a '+(g==1?'1 giorno':g+' giorni')+' prima dell\u2019arrivo, con rimborso dell\u2019acconto'+(g>1?' (regola per i soggiorni in agosto)':'')+'; dopo, l\u2019acconto non è rimborsabile.';
-    riepilogo();
+    esperienze(); riepilogo();
     $('passo2').scrollIntoView({behavior:'smooth',block:'start'});
   }
   $('colazione').addEventListener('change',riepilogo);
@@ -193,7 +252,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
   $('dati').addEventListener('submit',function(e){
     e.preventDefault(); msg('');
     var f=new FormData($('dati')), body={alloggio:scelto.id, arrivo:stato.arrivo, partenza:stato.partenza, ospiti:stato.ospiti, lingua:'it'};
-    f.forEach(function(v,k){body[k]=v}); body.colazione=$('colazione').checked;
+    f.forEach(function(v,k){body[k]=v}); body.colazione=$('colazione').checked; body.esperienze=sceltaEsp();
     $('invia').disabled=true; $('invia').textContent='Invio\u2026';
     fetch('/api/prenota/richiesta',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})
       .then(function(r){return r.json()}).then(function(d){

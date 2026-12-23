@@ -23,7 +23,7 @@ const DESTINATARIO = 'info@liguira.it';
 const MITTENTE = 'info@liguira.it'; // usato se in Gmail è attivo "Invia messaggio come" per questo indirizzo
 const FOGLIO = 'Prenotazioni';
 const COL = ['ID', 'Ricevuta il', 'Stato', 'Blocco fino al', 'Alloggio', 'Arrivo', 'Partenza', 'Notti', 'Ospiti',
-             'Colazione €', 'Canc. gratuita (gg prima)', 'Totale €', 'Acconto €', 'Nome', 'Cognome', 'Email', 'Telefono', 'Lingua', 'Note', 'Link pagamento', 'id alloggio'];
+             'Colazione €', 'Canc. gratuita (gg prima)', 'Esperienze', 'Totale €', 'Acconto €', 'Nome', 'Cognome', 'Email', 'Telefono', 'Lingua', 'Note', 'Link pagamento', 'id alloggio'];
 const C = Object.fromEntries(COL.map((c, i) => [c, i + 1]));
 const COLLEGATI = { quercia: ['nido', 'ulivo'], nido: ['quercia'], ulivo: ['quercia'] };
 
@@ -52,7 +52,7 @@ function doPost(e) {
     const set = (k, v) => riga[C[k] - 1] = v;
     set('ID', id); set('Ricevuta il', new Date()); set('Stato', 'in attesa'); set('Blocco fino al', blocco);
     set('Alloggio', p.nomeAlloggio); set('Arrivo', p.arrivo); set('Partenza', p.partenza); set('Notti', +p.notti);
-    set('Ospiti', +p.ospiti); set('Colazione €', +p.colazione || 0); set('Canc. gratuita (gg prima)', +p.cancGiorni || 1); set('Totale €', +p.totale); set('Acconto €', +p.acconto);
+    set('Ospiti', +p.ospiti); set('Colazione €', +p.colazione || 0); set('Canc. gratuita (gg prima)', +p.cancGiorni || 1); set('Esperienze', p.esperienze || ''); set('Totale €', +p.totale); set('Acconto €', +p.acconto);
     set('Nome', p.nome); set('Cognome', p.cognome); set('Email', p.email); set('Telefono', p.telefono);
     set('Lingua', p.lingua); set('Note', p.note); set('id alloggio', p.alloggio);
     sh.appendRow(riga);
@@ -67,6 +67,8 @@ function doPost(e) {
         'Alloggio: ' + p.nomeAlloggio,
         'Date: ' + it(p.arrivo) + ' → ' + it(p.partenza) + ' (' + p.notti + ' notti), ' + p.ospiti + ' ospiti',
         'Colazione: ' + (+p.colazione ? 'sì (' + p.colazione + ' € inclusi nel totale)' : 'no'),
+        'Esperienze: ' + (p.esperienze || '—'),
+        (+p.extraRichiesta ? 'Esperienze da confermare (non nel totale): ' + p.extraRichiesta + ' €' : ''),
         'Totale: ' + p.totale + ' € (prezzo diretto, -10%)  ·  Acconto da chiedere: ' + p.acconto + ' €',
         'Cancellazione gratuita fino a ' + p.cancGiorni + (p.cancGiorni == 1 ? ' giorno' : ' giorni') + ' prima dell\'arrivo.',
         '',
@@ -82,7 +84,7 @@ function doPost(e) {
         'Se non puoi accettarla: menu Li Guira → Annulla (libera le date).'
       ].join('\n')
     });
-    mailOspite(p.email, p.lingua, 'ricevuta', { id: id, alloggio: p.nomeAlloggio, arrivo: p.arrivo, partenza: p.partenza, totale: p.totale, acconto: p.acconto, nome: p.nome, colazione: +p.colazione, canc: +p.cancGiorni });
+    mailOspite(p.email, p.lingua, 'ricevuta', { id: id, alloggio: p.nomeAlloggio, arrivo: p.arrivo, partenza: p.partenza, totale: p.totale, acconto: p.acconto, nome: p.nome, colazione: +p.colazione, canc: +p.cancGiorni, esperienze: p.esperienze || '' });
     return out({ ok: true, id: id });
   } finally {
     lock.releaseLock();
@@ -146,7 +148,7 @@ function leggi(row, n) {
   const d = v => v instanceof Date ? Utilities.formatDate(v, 'Europe/Rome', 'yyyy-MM-dd') : String(v);
   return { n: n, id: g('ID'), stato: String(g('Stato')), blocco: g('Blocco fino al'), alloggio: g('id alloggio'),
            nomeAlloggio: g('Alloggio'), arrivo: d(g('Arrivo')), partenza: d(g('Partenza')), totale: g('Totale €'),
-           acconto: g('Acconto €'), colazione: +g('Colazione €') || 0, canc: +g('Canc. gratuita (gg prima)') || 1, nome: g('Nome'), email: g('Email'), lingua: g('Lingua') || 'it', link: g('Link pagamento') };
+           acconto: g('Acconto €'), colazione: +g('Colazione €') || 0, canc: +g('Canc. gratuita (gg prima)') || 1, esperienze: g('Esperienze') || '', nome: g('Nome'), email: g('Email'), lingua: g('Lingua') || 'it', link: g('Link pagamento') };
 }
 
 // Prenotazioni che occupano le date: confermate, oppure in attesa/link inviato e non ancora scadute.
@@ -180,40 +182,40 @@ function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setM
 const TESTI = {
   it: {
     ricevuta: ['Abbiamo ricevuto la tua richiesta {id}',
-      'Ciao {nome},\n\ngrazie! Abbiamo ricevuto la tua richiesta per {alloggio}, dal {arrivo} al {partenza}.\nTotale: {totale} €{colTxt}.\n{cancTxt}\n\nEntro 24 ore ti mandiamo un link di pagamento sicuro (Revolut) per l\'acconto di {acconto} €: con il pagamento la prenotazione è confermata.\n\nA presto,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
+      'Ciao {nome},\n\ngrazie! Abbiamo ricevuto la tua richiesta per {alloggio}, dal {arrivo} al {partenza}.\nTotale: {totale} €{colTxt}.\n{cancTxt}{espTxt}\n\nEntro 24 ore ti mandiamo un link di pagamento sicuro (Revolut) per l\'acconto di {acconto} €: con il pagamento la prenotazione è confermata.\n\nA presto,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
     link: ['Link di pagamento per la tua prenotazione {id}',
       'Ciao {nome},\n\necco il link per pagare l\'acconto di {acconto} € per {alloggio}, dal {arrivo} al {partenza}:\n\n{link}\n\nPuoi pagare con carta o Revolut Pay. Teniamo le date per te per 48 ore.\n\nA presto,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
     confermata: ['Prenotazione confermata {id}',
-      'Ciao {nome},\n\nabbiamo ricevuto il pagamento: la tua prenotazione per {alloggio}, dal {arrivo} al {partenza}, è confermata.\nCheck-in dalle 15:00, check-out entro le 10:00. Il saldo e la tassa di soggiorno si pagano in struttura.\n{cancTxt}\n\nTi aspettiamo!\nLi Guira · Contrada Cannavali, 84075 Stio (SA)\nWhatsApp +39 320 146 4485'],
+      'Ciao {nome},\n\nabbiamo ricevuto il pagamento: la tua prenotazione per {alloggio}, dal {arrivo} al {partenza}, è confermata.\nCheck-in dalle 15:00, check-out entro le 10:00. Il saldo e la tassa di soggiorno si pagano in struttura.\n{cancTxt}{espTxt}\n\nTi aspettiamo!\nLi Guira · Contrada Cannavali, 84075 Stio (SA)\nWhatsApp +39 320 146 4485'],
   },
   en: {
     ricevuta: ['We received your request {id}',
-      'Hi {nome},\n\nthank you! We received your request for {alloggio}, from {arrivo} to {partenza}.\nTotal: €{totale}{colTxt}.\n{cancTxt}\n\nWithin 24 hours we will send you a secure payment link (Revolut) for the €{acconto} deposit: once paid, your booking is confirmed.\n\nSee you soon,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
+      'Hi {nome},\n\nthank you! We received your request for {alloggio}, from {arrivo} to {partenza}.\nTotal: €{totale}{colTxt}.\n{cancTxt}{espTxt}\n\nWithin 24 hours we will send you a secure payment link (Revolut) for the €{acconto} deposit: once paid, your booking is confirmed.\n\nSee you soon,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
     link: ['Payment link for your booking {id}',
       'Hi {nome},\n\nhere is the link to pay the €{acconto} deposit for {alloggio}, from {arrivo} to {partenza}:\n\n{link}\n\nYou can pay by card or Revolut Pay. We hold the dates for you for 48 hours.\n\nSee you soon,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
     confermata: ['Booking confirmed {id}',
-      'Hi {nome},\n\nwe received your payment: your booking for {alloggio}, from {arrivo} to {partenza}, is confirmed.\nCheck-in from 3 pm, check-out by 10 am. The balance and the tourist tax are paid on site.\n{cancTxt}\n\nWe look forward to welcoming you!\nLi Guira · Contrada Cannavali, 84075 Stio (SA), Italy\nWhatsApp +39 320 146 4485'],
+      'Hi {nome},\n\nwe received your payment: your booking for {alloggio}, from {arrivo} to {partenza}, is confirmed.\nCheck-in from 3 pm, check-out by 10 am. The balance and the tourist tax are paid on site.\n{cancTxt}{espTxt}\n\nWe look forward to welcoming you!\nLi Guira · Contrada Cannavali, 84075 Stio (SA), Italy\nWhatsApp +39 320 146 4485'],
   },
   de: {
     ricevuta: ['Wir haben Ihre Anfrage {id} erhalten',
-      'Hallo {nome},\n\nvielen Dank! Wir haben Ihre Anfrage für {alloggio} vom {arrivo} bis {partenza} erhalten.\nGesamtpreis: {totale} €{colTxt}.\n{cancTxt}\n\nInnerhalb von 24 Stunden senden wir Ihnen einen sicheren Zahlungslink (Revolut) für die Anzahlung von {acconto} €. Mit der Zahlung ist Ihre Buchung bestätigt.\n\nBis bald,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
+      'Hallo {nome},\n\nvielen Dank! Wir haben Ihre Anfrage für {alloggio} vom {arrivo} bis {partenza} erhalten.\nGesamtpreis: {totale} €{colTxt}.\n{cancTxt}{espTxt}\n\nInnerhalb von 24 Stunden senden wir Ihnen einen sicheren Zahlungslink (Revolut) für die Anzahlung von {acconto} €. Mit der Zahlung ist Ihre Buchung bestätigt.\n\nBis bald,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
     link: ['Zahlungslink für Ihre Buchung {id}',
       'Hallo {nome},\n\nhier ist der Link für die Anzahlung von {acconto} € für {alloggio} vom {arrivo} bis {partenza}:\n\n{link}\n\nSie können per Karte oder Revolut Pay zahlen. Wir halten die Daten 48 Stunden für Sie frei.\n\nBis bald,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
     confermata: ['Buchung bestätigt {id}',
-      'Hallo {nome},\n\nwir haben Ihre Zahlung erhalten: Ihre Buchung für {alloggio} vom {arrivo} bis {partenza} ist bestätigt.\nCheck-in ab 15 Uhr, Check-out bis 10 Uhr. Restbetrag und Kurtaxe zahlen Sie vor Ort.\n{cancTxt}\n\nWir freuen uns auf Sie!\nLi Guira · Contrada Cannavali, 84075 Stio (SA), Italien\nWhatsApp +39 320 146 4485'],
+      'Hallo {nome},\n\nwir haben Ihre Zahlung erhalten: Ihre Buchung für {alloggio} vom {arrivo} bis {partenza} ist bestätigt.\nCheck-in ab 15 Uhr, Check-out bis 10 Uhr. Restbetrag und Kurtaxe zahlen Sie vor Ort.\n{cancTxt}{espTxt}\n\nWir freuen uns auf Sie!\nLi Guira · Contrada Cannavali, 84075 Stio (SA), Italien\nWhatsApp +39 320 146 4485'],
   },
 };
 
 const EXTRA = {
-  it: { col: ' (colazione inclusa, {colazione} €)', canc: n => 'Cancellazione gratuita fino a ' + (n == 1 ? '1 giorno' : n + ' giorni') + ' prima dell\'arrivo: in quel caso ti restituiamo l\'acconto. Dopo, l\'acconto non è rimborsabile.' },
-  en: { col: ' (breakfast included, €{colazione})', canc: n => 'Free cancellation up to ' + (n == 1 ? '1 day' : n + ' days') + ' before arrival, with the deposit refunded. After that, the deposit is non-refundable.' },
-  de: { col: ' (inkl. Frühstück, {colazione} €)', canc: n => 'Kostenlose Stornierung bis ' + (n == 1 ? '1 Tag' : n + ' Tage') + ' vor Anreise, mit Rückerstattung der Anzahlung. Danach ist die Anzahlung nicht erstattbar.' },
+  it: { esp: 'Esperienze', col: ' (colazione inclusa, {colazione} €)', canc: n => 'Cancellazione gratuita fino a ' + (n == 1 ? '1 giorno' : n + ' giorni') + ' prima dell\'arrivo: in quel caso ti restituiamo l\'acconto. Dopo, l\'acconto non è rimborsabile.' },
+  en: { esp: 'Experiences', col: ' (breakfast included, €{colazione})', canc: n => 'Free cancellation up to ' + (n == 1 ? '1 day' : n + ' days') + ' before arrival, with the deposit refunded. After that, the deposit is non-refundable.' },
+  de: { esp: 'Erlebnisse', col: ' (inkl. Frühstück, {colazione} €)', canc: n => 'Kostenlose Stornierung bis ' + (n == 1 ? '1 Tag' : n + ' Tage') + ' vor Anreise, mit Rückerstattung der Anzahlung. Danach ist die Anzahlung nicht erstattbar.' },
 };
 
 function mailOspite(email, lingua, tipo, d) {
   const T = (TESTI[lingua] || TESTI.it)[tipo], X = EXTRA[lingua] || EXTRA.it;
   const dati = Object.assign({}, d, { alloggio: d.alloggio && d.nomeAlloggio ? d.nomeAlloggio : d.alloggio, arrivo: it(d.arrivo), partenza: it(d.partenza),
-    colTxt: d.colazione ? X.col.replace('{colazione}', d.colazione) : '', cancTxt: X.canc(d.canc || 1) });
+    colTxt: d.colazione ? X.col.replace('{colazione}', d.colazione) : '', cancTxt: X.canc(d.canc || 1), espTxt: d.esperienze ? '\n\n' + X.esp + ': ' + d.esperienze : '' });
   const f = s => s.replace(/\{(\w+)\}/g, (_, k) => dati[k] != null ? dati[k] : '');
   invia({ to: email, replyTo: DESTINATARIO, name: 'Li Guira', subject: f(T[0]), body: f(T[1]) });
 }
