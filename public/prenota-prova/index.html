@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prenota — Li Guira (prova)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--notte:#16120f;--pietra:#221c17;--pietra-2:#2d251e;--cenere:#a89a8a;--lino:#ece3d4;--lino-2:#cfc4b3;--brace:#d2733a;--brace-2:#e89a5c;--serif:'Fraunces',Georgia,serif;--sans:'Archivo',system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--notte);color:var(--lino);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--brace-2)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.prova{background:#5a3b1f;color:#fde9d6;text-align:center;font-size:13px;padding:8px 12px}
+header{border-bottom:1px solid rgba(236,227,212,.12)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px;gap:12px;flex-wrap:wrap}
+.logo{font-family:var(--serif);font-size:24px;color:var(--lino);text-decoration:none}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--brace-2)}
+h1{font-family:var(--serif);font-weight:350;font-size:clamp(34px,5vw,54px);line-height:1.1;margin:12px 0 10px}
+h1 em{color:var(--brace-2);font-weight:300}
+h2{font-family:var(--serif);font-weight:350;font-size:28px;margin-bottom:14px}
+.lead{color:var(--lino-2);max-width:56ch}
+.hero{padding:48px 0 32px}
+form.cerca{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;background:var(--pietra);border:1px solid rgba(236,227,212,.15);padding:16px;margin-top:26px}
+label{display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--lino-2)}
+form.cerca label{flex:1 1 160px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--lino);background:var(--notte);border:1px solid rgba(236,227,212,.28);padding:12px;min-height:48px;letter-spacing:0;text-transform:none;border-radius:0;color-scheme:dark}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--brace-2);outline-offset:1px}
+.btn{min-height:48px;padding:0 22px;border:0;background:var(--brace);color:#1a110b;font:600 14px var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:var(--brace-2)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn-ghost{background:transparent;color:var(--brace-2);border:1px solid var(--brace)}
+.btn-ghost:hover{background:rgba(210,115,58,.15)}
+.msg{margin-top:16px;padding:12px 14px;border-left:3px solid var(--brace);background:var(--pietra);color:var(--lino-2)}
+.lista{display:flex;flex-direction:column;gap:14px;margin:8px 0 56px}
+.card{display:flex;flex-wrap:wrap;background:var(--pietra);border:1px solid rgba(236,227,212,.12)}
+.card img{flex:1 1 220px;width:220px;max-width:100%;height:170px;object-fit:cover}
+.card .b{flex:999 1 280px;padding:16px 20px;display:flex;flex-direction:column;gap:6px}
+.card h3{font-family:var(--serif);font-weight:400;font-size:23px}
+.card .pax{font-size:13px;color:var(--cenere)}
+.card .riga{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.card.no{opacity:.62}
+.card .stato{font-size:14px;color:#e0a080}
+.prezzo strong{font-size:20px}
+.prezzo span{font-size:13px;color:var(--cenere)}
+.dati{background:var(--pietra-2);border:1px solid rgba(236,227,212,.15);padding:22px;margin:8px 0 56px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dati .full{grid-column:1/-1}
+.riepilogo{grid-column:1/-1;font-size:15px;color:var(--lino-2);border-bottom:1px solid rgba(236,227,212,.15);padding-bottom:12px}
+.riepilogo b{color:var(--lino)}
+.trap{position:absolute;left:-9999px}
+.ok{background:var(--pietra);border:1px solid var(--brace);padding:26px;margin:8px 0 56px}
+.ok h2{color:var(--brace-2)}
+@media (max-width:600px){.dati{grid-template-columns:minmax(0,1fr)}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="prova">Pagina di prova: prezzi provvisori, nessuna prenotazione reale.</div>
+<header><div class="wrap"><a class="logo" href="/">Li Guira</a><a href="https://wa.me/393201464485">WhatsApp 320 146 4485</a></div></header>
+
+<main class="wrap">
+<section class="hero">
+  <div class="eyebrow">Prenotazione diretta</div>
+  <h1>Prenota il tuo soggiorno <em>a Li Guira.</em></h1>
+  <p class="lead">Scegli le date e vedi subito cosa è libero. Ti mandiamo un link di pagamento sicuro per l'acconto: con il pagamento la prenotazione è confermata. Aperti dal 3 aprile a inizio novembre.</p>
+  <form class="cerca" id="cerca">
+    <label>Arrivo<input type="date" id="arrivo" required></label>
+    <label>Partenza<input type="date" id="partenza" required></label>
+    <label>Ospiti<select id="ospiti"></select></label>
+    <button class="btn" type="submit">Verifica disponibilità</button>
+  </form>
+  <div class="msg" id="msg" role="status" hidden></div>
+</section>
+
+<section id="risultati" hidden>
+  <h2 id="titoloRis">Alloggi per le tue date</h2>
+  <div class="lista" id="lista"></div>
+</section>
+
+<section id="passo2" hidden>
+  <h2>I tuoi dati</h2>
+  <form class="dati" id="dati">
+    <div class="riepilogo" id="riepilogo"></div>
+    <label>Nome<input name="nome" required autocomplete="given-name"></label>
+    <label>Cognome<input name="cognome" required autocomplete="family-name"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Telefono / WhatsApp<input name="telefono" type="tel" autocomplete="tel"></label>
+    <label class="full">Note (orario di arrivo, cani, richieste)<textarea name="note" rows="3"></textarea></label>
+    <label class="trap" aria-hidden="true">Sito<input name="sito" tabindex="-1" autocomplete="off"></label>
+    <div class="full" style="display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn" type="submit" id="invia">Invia la richiesta</button>
+      <button class="btn btn-ghost" type="button" id="indietro">Cambia alloggio</button>
+    </div>
+    <p class="full" style="font-size:13px;color:var(--cenere)">Inviando la richiesta le date restano bloccate per 24 ore. Riceverai via email il link Revolut per l'acconto; il saldo e la tassa di soggiorno si pagano in struttura.</p>
+  </form>
+</section>
+
+<section id="fatto" hidden>
+  <div class="ok">
+    <h2>Richiesta inviata</h2>
+    <p id="fattoTesto"></p>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  var FOTO = {casale:'casale',nido:'nido',ulivo:'ulivo',gardenia:'gardenia',fienile:'fienile',quercia:'quercia'};
+  var DESC = {
+    casale:'Su due livelli: due camere, due bagni, salotto e terrazza panoramica con barbecue.',
+    nido:'Primo piano, cucina-soggiorno con il camino di sempre. Pensato per le coppie.',
+    ulivo:'Ampio appartamento con due bagni, per famiglie numerose o gruppi di amici.',
+    gardenia:'Piano terra, travi in legno e cucina attrezzata, con la porta sul giardino.',
+    fienile:'Camera al piano terra con bagno accessibile alle persone con disabilità.',
+    quercia:"Il Nido e L'Ulivo insieme: tre bagni e cucina grande per i gruppi."
+  };
+  var MOTIVO = {ospiti:'Troppi ospiti per questo alloggio', occupato:'Già prenotato in queste date', minimo:'Soggiorno minimo: {n} notti'};
+  var ERR = {date:'Scegli le date di arrivo e partenza.', ordine:'La partenza deve essere dopo l\u2019arrivo.', passato:'Le date sono nel passato.',
+    chiuso:'Siamo aperti dal 3 aprile al 2 novembre 2027.', lungo:'Per soggiorni oltre 30 notti scrivici su WhatsApp.',
+    servizio:'Il calendario non risponde in questo momento. Riprova tra poco o scrivici su WhatsApp.',
+    occupato:'Nel frattempo queste date sono state prenotate. Scegline altre.', contatti:'Controlla nome, cognome ed email.',
+    'non configurato':'Pagina di prova: l\u2019invio delle richieste non è ancora attivo.'};
+  var $ = function(id){return document.getElementById(id)};
+  var stato = {}, scelto = null;
+  var fmt = function(s){var p=s.split('-');return p[2]+'/'+p[1]+'/'+p[0]};
+  var eur = function(n){return n.toLocaleString('it-IT')+' \u20ac'};
+  function msg(t){var m=$('msg'); m.textContent=t||''; m.hidden=!t}
+
+  for (var i=1;i<=9;i++){var o=document.createElement('option');o.value=i;o.textContent=i+(i===1?' ospite':' ospiti');if(i===2)o.selected=true;$('ospiti').appendChild(o)}
+  $('arrivo').min='2027-04-03'; $('arrivo').max='2027-11-01'; $('partenza').min='2027-04-04'; $('partenza').max='2027-11-02';
+  $('arrivo').addEventListener('change',function(){ if($('arrivo').value && (!$('partenza').value || $('partenza').value<=$('arrivo').value)){var d=new Date($('arrivo').value+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+3);$('partenza').value=d.toISOString().slice(0,10)} });
+
+  $('cerca').addEventListener('submit',function(e){
+    e.preventDefault(); msg(''); $('passo2').hidden=true; $('fatto').hidden=true;
+    var q='arrivo='+$('arrivo').value+'&partenza='+$('partenza').value+'&ospiti='+$('ospiti').value;
+    $('lista').innerHTML='<p style="color:var(--cenere)">Controllo il calendario\u2026</p>'; $('risultati').hidden=false;
+    fetch('/api/prenota/disponibilita?'+q).then(function(r){return r.json()}).then(function(d){
+      if(d.errore){ $('risultati').hidden=true; msg(ERR[d.errore]||'Qualcosa non va. Riprova.'); return }
+      stato=d; mostra(d);
+    }).catch(function(){ $('risultati').hidden=true; msg(ERR.servizio) });
+  });
+
+  function mostra(d){
+    $('titoloRis').textContent='Dal '+fmt(d.arrivo)+' al '+fmt(d.partenza)+' \u00b7 '+d.notti+(d.notti===1?' notte':' notti');
+    var L=$('lista'); L.innerHTML='';
+    d.alloggi.sort(function(a,b){return (b.disponibile-a.disponibile)}).forEach(function(a){
+      var c=document.createElement('article'); c.className='card'+(a.disponibile?'':' no');
+      var img=document.createElement('img'); img.src='/img/'+FOTO[a.id]+'.jpg'; img.alt=a.nome; img.loading='lazy'; c.appendChild(img);
+      var b=document.createElement('div'); b.className='b';
+      var h=document.createElement('h3'); h.textContent=a.nome; var sp=document.createElement('span'); sp.className='pax'; sp.textContent='  fino a '+a.ospiti+' ospiti'; h.appendChild(sp); b.appendChild(h);
+      var p=document.createElement('p'); p.style.cssText='font-size:15px;color:var(--lino-2)'; p.textContent=DESC[a.id]; b.appendChild(p);
+      var riga=document.createElement('div'); riga.className='riga';
+      if(a.disponibile){
+        var pr=document.createElement('div'); pr.className='prezzo'; pr.innerHTML='<strong></strong> <span></span>';
+        pr.firstChild.textContent=eur(a.totale); pr.lastChild.textContent='totale \u00b7 acconto '+eur(a.acconto); riga.appendChild(pr);
+        var bt=document.createElement('button'); bt.className='btn'; bt.type='button'; bt.textContent='Scegli'; bt.onclick=function(){scegli(a)}; riga.appendChild(bt);
+      } else {
+        var s=document.createElement('span'); s.className='stato'; s.textContent=(MOTIVO[a.motivo]||'Non disponibile').replace('{n}',a.minNotti); riga.appendChild(s);
+      }
+      b.appendChild(riga); c.appendChild(b); L.appendChild(c);
+    });
+    if(!d.alloggi.some(function(a){return a.disponibile})) msg('Nessun alloggio libero per queste date. Prova altre date o scrivici su WhatsApp.');
+  }
+
+  function scegli(a){
+    scelto=a; $('risultati').hidden=true; $('passo2').hidden=false;
+    $('riepilogo').innerHTML='';
+    var t=document.createElement('span'); t.innerHTML='<b></b><br>';
+    t.firstChild.textContent=a.nome+' \u00b7 '+fmt(stato.arrivo)+' \u2192 '+fmt(stato.partenza)+' \u00b7 '+stato.ospiti+(stato.ospiti==1?' ospite':' ospiti');
+    t.appendChild(document.createTextNode('Totale '+eur(a.totale)+' \u00b7 acconto da pagare per confermare: '+eur(a.acconto)));
+    $('riepilogo').appendChild(t);
+    $('passo2').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  $('indietro').onclick=function(){ $('passo2').hidden=true; $('risultati').hidden=false };
+
+  $('dati').addEventListener('submit',function(e){
+    e.preventDefault(); msg('');
+    var f=new FormData($('dati')), body={alloggio:scelto.id, arrivo:stato.arrivo, partenza:stato.partenza, ospiti:stato.ospiti, lingua:'it'};
+    f.forEach(function(v,k){body[k]=v});
+    $('invia').disabled=true; $('invia').textContent='Invio\u2026';
+    fetch('/api/prenota/richiesta',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json()}).then(function(d){
+        $('invia').disabled=false; $('invia').textContent='Invia la richiesta';
+        if(!d.ok){ msg(ERR[d.errore]||'Invio non riuscito. Riprova o scrivici su WhatsApp.'); $('msg').scrollIntoView({block:'center'}); return }
+        $('passo2').hidden=true; $('fatto').hidden=false;
+        $('fattoTesto').textContent='Grazie! Il codice della tua richiesta è '+d.id+'. Abbiamo bloccato le date per 24 ore: a breve ricevi via email il link di pagamento Revolut per l\u2019acconto di '+eur(d.acconto)+'. Con il pagamento la prenotazione è confermata.';
+        $('fatto').scrollIntoView({behavior:'smooth'});
+      }).catch(function(){ $('invia').disabled=false; $('invia').textContent='Invia la richiesta'; msg(ERR.servizio) });
+  });
+})();
+</script>
+</body>
+</html>

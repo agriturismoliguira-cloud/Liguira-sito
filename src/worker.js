@@ -1,15 +1,17 @@
 // Worker del sito Li Guira.
 // - /api/chat               → assistente (src/chat.js)
+// - /api/prenota/…, /ical/… → prenotazioni dirette (src/prenota.js)
 // - pagine del nuovo sito   → file in public/
 // - vecchie pagine WordPress → reindirizzate alle sezioni nuove
 // - tutto il resto (prenotazione Hotelier, wp-admin, wp-content…) → passa al server WordPress
 import { handleChat } from './chat.js';
+import { handlePrenota } from './prenota.js';
 
 const CANONICAL = 'liguira.it';
 
 // Percorsi serviti dal nuovo sito.
 const NEW_EXACT = new Set(['/', '/robots.txt', '/sitemap.xml', '/index.html', '/adotta', '/en', '/en/', '/en/index.html', '/de', '/de/', '/de/index.html']);
-const NEW_PREFIX = ['/img/', '/video/', '/pdf/', '/adotta/'];
+const NEW_PREFIX = ['/img/', '/video/', '/pdf/', '/adotta/', '/prenota-prova/'];
 
 // Vecchie pagine del sito WordPress → sezioni del nuovo sito.
 const REDIRECTS = {
@@ -40,11 +42,12 @@ const REDIRECTS = {
 const TRACKING = /^(utm_\w+|fbclid|gclid|msclkid|ref|lang)$/;
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
 
     if (path === '/api/chat') return handleChat(request, env);
+    if (path.startsWith('/api/prenota/') || path.startsWith('/ical/')) return handlePrenota(request, env, ctx);
 
     // Anteprima su *.workers.dev: solo il nuovo sito, niente WordPress dietro.
     if (url.hostname.endsWith('.workers.dev')) return env.ASSETS.fetch(request);

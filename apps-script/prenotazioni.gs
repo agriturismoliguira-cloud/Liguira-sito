@@ -1,0 +1,198 @@
+/**
+ * Li Guira — Prenotazioni dirette dal sito (versione Revolut Pro).
+ *
+ * Come funziona:
+ *   1. L'ospite sceglie date e alloggio su liguira.it e invia la richiesta.
+ *      Qui arriva una riga "in attesa" e le date restano bloccate per 24 ore.
+ *   2. Ti arriva un'email. Dall'app Revolut (conto Pro) crei un link di pagamento per l'acconto.
+ *   3. Nel foglio selezioni la riga → menu "Li Guira" → "Invia link di pagamento" e incolli il link:
+ *      l'ospite lo riceve per email, nella sua lingua, e la richiesta resta bloccata altre 48 ore.
+ *   4. Quando Revolut ti avvisa del pagamento: riga selezionata → "Conferma (pagato)".
+ *      L'ospite riceve la conferma e le date restano bloccate anche per Booking.com.
+ *   "Annulla" libera le date.
+ *
+ * Installazione (una volta sola):
+ *   - Crea un Foglio Google "Prenotazioni Li Guira", poi Estensioni → Apps Script, incolla tutto questo file.
+ *   - Cambia TOKEN qui sotto con una parola segreta lunga (la stessa va su Cloudflare come PRENOTA_TOKEN).
+ *   - Esegui il deployment → Nuovo deployment → App web (Esegui come: Me · Chi può accedere: Chiunque).
+ *   - Copia l'URL /exec: va su Cloudflare come PRENOTA_SCRIPT_URL.
+ */
+
+const TOKEN = 'CAMBIAMI-con-una-parola-segreta-lunga';
+const DESTINATARIO = 'info@liguira.it';
+const FOGLIO = 'Prenotazioni';
+const COL = ['ID', 'Ricevuta il', 'Stato', 'Blocco fino al', 'Alloggio', 'Arrivo', 'Partenza', 'Notti', 'Ospiti',
+             'Totale €', 'Acconto €', 'Nome', 'Cognome', 'Email', 'Telefono', 'Lingua', 'Note', 'Link pagamento', 'id alloggio'];
+const C = Object.fromEntries(COL.map((c, i) => [c, i + 1]));
+const COLLEGATI = { quercia: ['nido', 'ulivo'], nido: ['quercia'], ulivo: ['quercia'] };
+
+// ---------- Web app: chiamata solo dal sito (Cloudflare) ----------
+
+function doGet(e) {
+  if (!e || e.parameter.token !== TOKEN) return out({ errore: 'non autorizzato' });
+  return out({ occupati: attive().map(r => ({ id: r.id, alloggio: r.alloggio, arrivo: r.arrivo, partenza: r.partenza })) });
+}
+
+function doPost(e) {
+  const p = (e && e.parameter) || {};
+  if (p.token !== TOKEN || p.azione !== 'richiesta') return out({ ok: false, errore: 'non autorizzato' });
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    // Ricontrollo sotto blocco: due ospiti non possono prendere le stesse date nello stesso momento.
+    const coinvolti = [p.alloggio].concat(COLLEGATI[p.alloggio] || []);
+    const conflitto = attive().some(r => coinvolti.includes(r.alloggio) && p.arrivo < r.partenza && r.arrivo < p.partenza);
+    if (conflitto) return out({ ok: false, errore: 'occupato' });
+
+    const sh = foglio();
+    const id = 'LG' + Utilities.formatDate(new Date(), 'Europe/Rome', 'yyMMdd') + '-' + Math.floor(1000 + Math.random() * 9000);
+    const blocco = new Date(Date.now() + 24 * 3600e3);
+    const riga = new Array(COL.length).fill('');
+    const set = (k, v) => riga[C[k] - 1] = v;
+    set('ID', id); set('Ricevuta il', new Date()); set('Stato', 'in attesa'); set('Blocco fino al', blocco);
+    set('Alloggio', p.nomeAlloggio); set('Arrivo', p.arrivo); set('Partenza', p.partenza); set('Notti', +p.notti);
+    set('Ospiti', +p.ospiti); set('Totale €', +p.totale); set('Acconto €', +p.acconto);
+    set('Nome', p.nome); set('Cognome', p.cognome); set('Email', p.email); set('Telefono', p.telefono);
+    set('Lingua', p.lingua); set('Note', p.note); set('id alloggio', p.alloggio);
+    sh.appendRow(riga);
+    sh.getRange(sh.getLastRow(), C['Arrivo'], 1, 2).setNumberFormat('@').setValues([[p.arrivo, p.partenza]]);
+
+    MailApp.sendEmail({
+      to: DESTINATARIO, replyTo: p.email,
+      subject: 'Nuova richiesta di prenotazione ' + id + ': ' + p.nomeAlloggio + ', ' + it(p.arrivo) + ' → ' + it(p.partenza),
+      body: [
+        'Nuova richiesta dal sito (le date restano bloccate fino a ' + Utilities.formatDate(blocco, 'Europe/Rome', 'dd/MM HH:mm') + ').',
+        '',
+        'Alloggio: ' + p.nomeAlloggio,
+        'Date: ' + it(p.arrivo) + ' → ' + it(p.partenza) + ' (' + p.notti + ' notti), ' + p.ospiti + ' ospiti',
+        'Totale: ' + p.totale + ' €  ·  Acconto da chiedere: ' + p.acconto + ' €',
+        '',
+        'Ospite: ' + p.nome + ' ' + p.cognome + ' (lingua: ' + p.lingua.toUpperCase() + ')',
+        'Email: ' + p.email + '  ·  Telefono: ' + (p.telefono || '—'),
+        'Note: ' + (p.note || '—'),
+        '',
+        'Cosa fare:',
+        '1. App Revolut → conto Pro → Richiedi pagamento / Link di pagamento → ' + p.acconto + ' € (descrizione: ' + id + ').',
+        '2. Nel foglio "Prenotazioni Li Guira" seleziona la riga ' + id + ' → menu Li Guira → Invia link di pagamento.',
+        '3. Quando Revolut ti avvisa del pagamento → menu Li Guira → Conferma (pagato).',
+        '',
+        'Se non puoi accettarla: menu Li Guira → Annulla (libera le date).'
+      ].join('\n')
+    });
+    mailOspite(p.email, p.lingua, 'ricevuta', { id: id, alloggio: p.nomeAlloggio, arrivo: p.arrivo, partenza: p.partenza, totale: p.totale, acconto: p.acconto, nome: p.nome });
+    return out({ ok: true, id: id });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// ---------- Menu nel foglio ----------
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Li Guira')
+    .addItem('Invia link di pagamento', 'menuLink')
+    .addItem('Conferma (pagato)', 'menuConferma')
+    .addItem('Annulla', 'menuAnnulla')
+    .addToUi();
+}
+
+function menuLink() {
+  const r = rigaSelezionata(); if (!r) return;
+  const ui = SpreadsheetApp.getUi();
+  const risp = ui.prompt('Link di pagamento per ' + r.id, 'Incolla il link Revolut (acconto ' + r.acconto + ' €):', ui.ButtonSet.OK_CANCEL);
+  if (risp.getSelectedButton() !== ui.Button.OK) return;
+  const link = risp.getResponseText().trim();
+  if (!/^https:\/\/\S+$/.test(link)) { ui.alert('Il link deve iniziare con https://'); return; }
+  const sh = foglio();
+  sh.getRange(r.n, C['Link pagamento']).setValue(link);
+  sh.getRange(r.n, C['Stato']).setValue('link inviato');
+  sh.getRange(r.n, C['Blocco fino al']).setValue(new Date(Date.now() + 48 * 3600e3));
+  mailOspite(r.email, r.lingua, 'link', Object.assign({}, r, { link: link }));
+  ui.alert('Link inviato a ' + r.email + '. Le date restano bloccate per 48 ore.');
+}
+
+function menuConferma() {
+  const r = rigaSelezionata(); if (!r) return;
+  const ui = SpreadsheetApp.getUi();
+  if (ui.alert('Confermi ' + r.id + ' (' + r.nome + ', ' + it(r.arrivo) + ')? L\'ospite riceverà la conferma.', ui.ButtonSet.OK_CANCEL) !== ui.Button.OK) return;
+  const sh = foglio();
+  sh.getRange(r.n, C['Stato']).setValue('confermata');
+  sh.getRange(r.n, C['Blocco fino al']).setValue('');
+  mailOspite(r.email, r.lingua, 'confermata', r);
+  ui.alert('Prenotazione confermata e conferma inviata a ' + r.email + '.');
+}
+
+function menuAnnulla() {
+  const r = rigaSelezionata(); if (!r) return;
+  const ui = SpreadsheetApp.getUi();
+  if (ui.alert('Annulli ' + r.id + '? Le date tornano libere. (Nessuna email all\'ospite: scrivigli tu.)', ui.ButtonSet.OK_CANCEL) !== ui.Button.OK) return;
+  foglio().getRange(r.n, C['Stato']).setValue('annullata');
+}
+
+// ---------- Utilità ----------
+
+function foglio() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(FOGLIO);
+  if (!sh) { sh = ss.insertSheet(FOGLIO); sh.appendRow(COL); sh.setFrozenRows(1); }
+  return sh;
+}
+
+function leggi(row, n) {
+  const g = k => row[C[k] - 1];
+  const d = v => v instanceof Date ? Utilities.formatDate(v, 'Europe/Rome', 'yyyy-MM-dd') : String(v);
+  return { n: n, id: g('ID'), stato: String(g('Stato')), blocco: g('Blocco fino al'), alloggio: g('id alloggio'),
+           nomeAlloggio: g('Alloggio'), arrivo: d(g('Arrivo')), partenza: d(g('Partenza')), totale: g('Totale €'),
+           acconto: g('Acconto €'), nome: g('Nome'), email: g('Email'), lingua: g('Lingua') || 'it', link: g('Link pagamento') };
+}
+
+// Prenotazioni che occupano le date: confermate, oppure in attesa/link inviato e non ancora scadute.
+function attive() {
+  const sh = foglio(), v = sh.getDataRange().getValues(), now = Date.now();
+  return v.slice(1).map((row, i) => leggi(row, i + 2)).filter(r =>
+    r.stato === 'confermata' ||
+    ((r.stato === 'in attesa' || r.stato === 'link inviato') && r.blocco instanceof Date && r.blocco.getTime() > now));
+}
+
+function rigaSelezionata() {
+  const sh = SpreadsheetApp.getActiveSheet(), n = sh.getActiveRange().getRow();
+  if (sh.getName() !== FOGLIO || n < 2) { SpreadsheetApp.getUi().alert('Seleziona una riga del foglio "' + FOGLIO + '".'); return null; }
+  return leggi(sh.getRange(n, 1, 1, COL.length).getValues()[0], n);
+}
+
+function it(s) { const p = String(s).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+
+const TESTI = {
+  it: {
+    ricevuta: ['Abbiamo ricevuto la tua richiesta {id}',
+      'Ciao {nome},\n\ngrazie! Abbiamo ricevuto la tua richiesta per {alloggio}, dal {arrivo} al {partenza}.\nTotale: {totale} €.\n\nEntro 24 ore ti mandiamo un link di pagamento sicuro (Revolut) per l\'acconto di {acconto} €: con il pagamento la prenotazione è confermata.\n\nA presto,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
+    link: ['Link di pagamento per la tua prenotazione {id}',
+      'Ciao {nome},\n\necco il link per pagare l\'acconto di {acconto} € per {alloggio}, dal {arrivo} al {partenza}:\n\n{link}\n\nPuoi pagare con carta o Revolut Pay. Teniamo le date per te per 48 ore.\n\nA presto,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
+    confermata: ['Prenotazione confermata {id}',
+      'Ciao {nome},\n\nabbiamo ricevuto il pagamento: la tua prenotazione per {alloggio}, dal {arrivo} al {partenza}, è confermata.\nCheck-in dalle 15:00, check-out entro le 10:00. Il saldo e la tassa di soggiorno si pagano in struttura.\n\nTi aspettiamo!\nLi Guira · Contrada Cannavali, 84075 Stio (SA)\nWhatsApp +39 320 146 4485'],
+  },
+  en: {
+    ricevuta: ['We received your request {id}',
+      'Hi {nome},\n\nthank you! We received your request for {alloggio}, from {arrivo} to {partenza}.\nTotal: €{totale}.\n\nWithin 24 hours we will send you a secure payment link (Revolut) for the €{acconto} deposit: once paid, your booking is confirmed.\n\nSee you soon,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
+    link: ['Payment link for your booking {id}',
+      'Hi {nome},\n\nhere is the link to pay the €{acconto} deposit for {alloggio}, from {arrivo} to {partenza}:\n\n{link}\n\nYou can pay by card or Revolut Pay. We hold the dates for you for 48 hours.\n\nSee you soon,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
+    confermata: ['Booking confirmed {id}',
+      'Hi {nome},\n\nwe received your payment: your booking for {alloggio}, from {arrivo} to {partenza}, is confirmed.\nCheck-in from 3 pm, check-out by 10 am. The balance and the tourist tax are paid on site.\n\nWe look forward to welcoming you!\nLi Guira · Contrada Cannavali, 84075 Stio (SA), Italy\nWhatsApp +39 320 146 4485'],
+  },
+  de: {
+    ricevuta: ['Wir haben Ihre Anfrage {id} erhalten',
+      'Hallo {nome},\n\nvielen Dank! Wir haben Ihre Anfrage für {alloggio} vom {arrivo} bis {partenza} erhalten.\nGesamtpreis: {totale} €.\n\nInnerhalb von 24 Stunden senden wir Ihnen einen sicheren Zahlungslink (Revolut) für die Anzahlung von {acconto} €. Mit der Zahlung ist Ihre Buchung bestätigt.\n\nBis bald,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
+    link: ['Zahlungslink für Ihre Buchung {id}',
+      'Hallo {nome},\n\nhier ist der Link für die Anzahlung von {acconto} € für {alloggio} vom {arrivo} bis {partenza}:\n\n{link}\n\nSie können per Karte oder Revolut Pay zahlen. Wir halten die Daten 48 Stunden für Sie frei.\n\nBis bald,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
+    confermata: ['Buchung bestätigt {id}',
+      'Hallo {nome},\n\nwir haben Ihre Zahlung erhalten: Ihre Buchung für {alloggio} vom {arrivo} bis {partenza} ist bestätigt.\nCheck-in ab 15 Uhr, Check-out bis 10 Uhr. Restbetrag und Kurtaxe zahlen Sie vor Ort.\n\nWir freuen uns auf Sie!\nLi Guira · Contrada Cannavali, 84075 Stio (SA), Italien\nWhatsApp +39 320 146 4485'],
+  },
+};
+
+function mailOspite(email, lingua, tipo, d) {
+  const T = (TESTI[lingua] || TESTI.it)[tipo];
+  const dati = Object.assign({}, d, { alloggio: d.alloggio && d.nomeAlloggio ? d.nomeAlloggio : d.alloggio, arrivo: it(d.arrivo), partenza: it(d.partenza) });
+  const f = s => s.replace(/\{(\w+)\}/g, (_, k) => dati[k] != null ? dati[k] : '');
+  MailApp.sendEmail({ to: email, replyTo: DESTINATARIO, name: 'Li Guira', subject: f(T[0]), body: f(T[1]) });
+}
