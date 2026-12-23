@@ -70,6 +70,12 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .ok h2{color:var(--brace-2)}
 @media (max-width:600px){.dati{grid-template-columns:minmax(0,1fr)}}
 [hidden]{display:none!important}
+.det{font-size:14px;background:none;border:0;color:var(--brace-2);text-decoration:underline;cursor:pointer;padding:6px 0;text-align:left;width:max-content;font-family:inherit}
+#detDlg{border:0;padding:0;width:min(1000px,96vw);height:92vh;max-width:none;max-height:none;background:var(--notte)}
+#detDlg::backdrop{background:rgba(0,0,0,.75)}
+#detDlg iframe{border:0;width:100%;height:100%}
+#detDlg .x{position:absolute;top:10px;right:10px;width:44px;height:44px;background:rgba(22,18,15,.85);color:var(--lino);border:1px solid rgba(236,227,212,.3);font-size:22px;cursor:pointer;z-index:2}
+.card.evid{border-color:var(--brace)}
 </style>
 </head>
 <body>
@@ -125,6 +131,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
   </div>
 </section>
 </main>
+<dialog id="detDlg" aria-label="Foto e dettagli"><button class="x" type="button" aria-label="Chiudi">×</button><iframe id="detFrame" title="Foto e dettagli dell'alloggio"></iframe></dialog>
 
 <script>
 (function(){
@@ -144,6 +151,15 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     occupato:'Nel frattempo queste date sono state prenotate. Scegline altre.', contatti:'Controlla nome, cognome ed email.',
     'non configurato':'Pagina di prova: l\u2019invio delle richieste non è ancora attivo.'};
   var $ = function(id){return document.getElementById(id)};
+  var DETTAGLI=['nido'];
+  var PRE=(location.search.match(/[?&]alloggio=([a-z]+)/)||[])[1]||'';
+  function dettagli(id){ $('detFrame').src='/alloggi/'+id+'/?embed=1'; $('detDlg').showModal(); }
+  window.addEventListener('message',function(e){
+    if(e.origin!==location.origin||!e.data||e.data.liguira!=='scegli') return;
+    $('detDlg').close();
+    var a=(stato.alloggi||[]).filter(function(x){return x.id===e.data.alloggio&&x.disponibile})[0];
+    if(a) scegli(a); else msg('Questo alloggio non è disponibile per le date scelte.');
+  });
   var stato = {}, scelto = null;
   var fmt = function(s){var p=s.split('-');return p[2]+'/'+p[1]+'/'+p[0]};
   var eur = function(n){return n.toLocaleString('it-IT')+' \u20ac'};
@@ -172,6 +188,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
       var b=document.createElement('div'); b.className='b';
       var h=document.createElement('h3'); h.textContent=a.nome; var sp=document.createElement('span'); sp.className='pax'; sp.textContent='  fino a '+a.ospiti+' ospiti'; h.appendChild(sp); b.appendChild(h);
       var p=document.createElement('p'); p.style.cssText='font-size:15px;color:var(--lino-2)'; p.textContent=DESC[a.id]; b.appendChild(p);
+      if(DETTAGLI.indexOf(a.id)>=0){ var dl=document.createElement('button'); dl.type='button'; dl.className='det'; dl.textContent='Foto e dettagli'; dl.onclick=function(){dettagli(a.id)}; b.appendChild(dl); }
+      if(a.id===PRE) c.className+=' evid';
       var riga=document.createElement('div'); riga.className='riga';
       if(a.disponibile){
         var pr=document.createElement('div'); pr.className='prezzo'; pr.innerHTML='<strong></strong> <span></span>';
@@ -247,6 +265,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     $('passo2').scrollIntoView({behavior:'smooth',block:'start'});
   }
   $('colazione').addEventListener('change',riepilogo);
+  document.querySelector('#detDlg .x').onclick=function(){$('detDlg').close()};
   $('indietro').onclick=function(){ $('passo2').hidden=true; $('risultati').hidden=false };
 
   $('dati').addEventListener('submit',function(e){
