@@ -20,6 +20,7 @@
 
 const TOKEN = 'CAMBIAMI-con-una-parola-segreta-lunga';
 const DESTINATARIO = 'info@liguira.it';
+const MITTENTE = 'info@liguira.it'; // usato se in Gmail è attivo "Invia messaggio come" per questo indirizzo
 const FOGLIO = 'Prenotazioni';
 const COL = ['ID', 'Ricevuta il', 'Stato', 'Blocco fino al', 'Alloggio', 'Arrivo', 'Partenza', 'Notti', 'Ospiti',
              'Colazione €', 'Canc. gratuita (gg prima)', 'Totale €', 'Acconto €', 'Nome', 'Cognome', 'Email', 'Telefono', 'Lingua', 'Note', 'Link pagamento', 'id alloggio'];
@@ -57,7 +58,7 @@ function doPost(e) {
     sh.appendRow(riga);
     sh.getRange(sh.getLastRow(), C['Arrivo'], 1, 2).setNumberFormat('@').setValues([[p.arrivo, p.partenza]]);
 
-    MailApp.sendEmail({
+    invia({
       to: DESTINATARIO, replyTo: p.email,
       subject: 'Nuova richiesta di prenotazione ' + id + ': ' + p.nomeAlloggio + ', ' + it(p.arrivo) + ' → ' + it(p.partenza),
       body: [
@@ -162,6 +163,17 @@ function rigaSelezionata() {
   return leggi(sh.getRange(n, 1, 1, COL.length).getValues()[0], n);
 }
 
+// Invia da info@liguira.it se Gmail ha l'alias configurato, altrimenti dall'account Google (con risposta a info@).
+function invia(m) {
+  let alias = [];
+  try { alias = GmailApp.getAliases(); } catch (e) {}
+  if (alias.indexOf(MITTENTE) >= 0) {
+    GmailApp.sendEmail(m.to, m.subject, m.body, { from: MITTENTE, name: m.name || 'Li Guira', replyTo: m.replyTo });
+  } else {
+    MailApp.sendEmail(m);
+  }
+}
+
 function it(s) { const p = String(s).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
 function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
@@ -203,5 +215,5 @@ function mailOspite(email, lingua, tipo, d) {
   const dati = Object.assign({}, d, { alloggio: d.alloggio && d.nomeAlloggio ? d.nomeAlloggio : d.alloggio, arrivo: it(d.arrivo), partenza: it(d.partenza),
     colTxt: d.colazione ? X.col.replace('{colazione}', d.colazione) : '', cancTxt: X.canc(d.canc || 1) });
   const f = s => s.replace(/\{(\w+)\}/g, (_, k) => dati[k] != null ? dati[k] : '');
-  MailApp.sendEmail({ to: email, replyTo: DESTINATARIO, name: 'Li Guira', subject: f(T[0]), body: f(T[1]) });
+  invia({ to: email, replyTo: DESTINATARIO, name: 'Li Guira', subject: f(T[0]), body: f(T[1]) });
 }
