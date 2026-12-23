@@ -9,7 +9,7 @@
 //   PRENOTA_SCRIPT_URL  (testo)   URL /exec dell'app web Apps Script
 //   PRENOTA_TOKEN       (Secret)  parola segreta uguale a TOKEN nello script
 //   BOOKING_ICAL        (testo)   JSON {"nido":"https://...ics", ...} con i calendari esportati da Booking.com
-import { APERTURA, STAGIONI, ALLOGGI, COLLEGATI, ACCONTO, SCONTO_DIRETTO } from './prenota-config.js';
+import { APERTURA, STAGIONI, ALLOGGI, COLLEGATI, ACCONTO, SCONTO_DIRETTO, COLAZIONE, CANCELLAZIONE } from './prenota-config.js';
 
 const DAY = 864e5;
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
@@ -94,7 +94,8 @@ async function disponibilita(url, env, ctx) {
     const motivo = a.ospiti < ospiti ? 'ospiti' : notti < minNotti ? 'minimo' : !libero(a.id, arrivo, partenza, occ) ? 'occupato' : '';
     return { id: a.id, nome: a.nome, ospiti: a.ospiti, totale, acconto: Math.round(totale * ACCONTO), minNotti, disponibile: !motivo, motivo };
   });
-  return json({ arrivo, partenza, notti, ospiti, alloggi });
+  return json({ arrivo, partenza, notti, ospiti, alloggi, colazione: COLAZIONE * ospiti * notti,
+                cancellazioneGiorni: arrivo.slice(5, 7) === '08' ? CANCELLAZIONE.giorniAgosto : CANCELLAZIONE.giorni });
 }
 
 async function richiesta(request, env, ctx) {
@@ -110,9 +111,12 @@ async function richiesta(request, env, ctx) {
   if (!s('nome') || !s('cognome') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s('email'))) return json({ errore: 'contatti' }, 400);
   const ospiti = parseInt(d.ospiti, 10) || 0;
   if (ospiti < 1 || ospiti > a.ospiti) return json({ errore: 'ospiti' }, 400);
-  const { totale, minNotti } = preventivo(a, s('arrivo'), s('partenza'));
+  const { totale: soloAlloggio, minNotti } = preventivo(a, s('arrivo'), s('partenza'));
   const notti = (t(s('partenza')) - t(s('arrivo'))) / DAY;
   if (notti < minNotti) return json({ errore: 'minimo', minNotti }, 400);
+  const colazione = d.colazione === true || d.colazione === 'si' ? COLAZIONE * ospiti * notti : 0;
+  const totale = soloAlloggio + colazione;
+  const cancGiorni = s('arrivo').slice(5, 7) === '08' ? CANCELLAZIONE.giorniAgosto : CANCELLAZIONE.giorni;
 
   let occ;
   try { occ = await occupati(env, ctx); } catch (e) { return json({ errore: 'servizio' }, 503); }
@@ -122,7 +126,7 @@ async function richiesta(request, env, ctx) {
   const body = new URLSearchParams({
     token: env.PRENOTA_TOKEN, azione: 'richiesta', alloggio: a.id, nomeAlloggio: a.nome,
     arrivo: s('arrivo'), partenza: s('partenza'), notti: String(notti), ospiti: String(ospiti),
-    totale: String(totale), acconto: String(Math.round(totale * ACCONTO)),
+    totale: String(totale), acconto: String(Math.round(totale * ACCONTO)), colazione: String(colazione), cancGiorni: String(cancGiorni),
     nome: s('nome'), cognome: s('cognome'), email: s('email'), telefono: s('telefono'), note: s('note'), lingua,
   });
   try {

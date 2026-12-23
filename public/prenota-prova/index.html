@@ -51,6 +51,11 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .riepilogo{grid-column:1/-1;font-size:15px;color:var(--lino-2);border-bottom:1px solid rgba(236,227,212,.15);padding-bottom:12px}
 .riepilogo b{color:var(--lino)}
 .trap{position:absolute;left:-9999px}
+.chk{flex-direction:column;text-transform:none;letter-spacing:0;font-size:15px;color:var(--lino);gap:4px}
+.chk span{display:flex;gap:10px;align-items:center}
+.chk input{width:22px;height:22px;min-height:0;padding:0;accent-color:var(--brace)}
+.chk small{color:var(--cenere);font-size:13px;padding-left:32px}
+.sconto{display:inline-block;font-size:12px;letter-spacing:.06em;color:#1a110b;background:var(--brace-2);padding:2px 8px;margin-left:6px}
 .ok{background:var(--pietra);border:1px solid var(--brace);padding:26px;margin:8px 0 56px}
 .ok h2{color:var(--brace-2)}
 @media (max-width:600px){.dati{grid-template-columns:minmax(0,1fr)}}
@@ -88,13 +93,14 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     <label>Cognome<input name="cognome" required autocomplete="family-name"></label>
     <label>Email<input name="email" type="email" required autocomplete="email"></label>
     <label>Telefono / WhatsApp<input name="telefono" type="tel" autocomplete="tel"></label>
+    <label class="full chk"><span><input type="checkbox" name="colazione" id="colazione"> Aggiungi la colazione con prodotti dell'azienda e del territorio</span><small id="colPrezzo"></small></label>
     <label class="full">Note (orario di arrivo, cani, richieste)<textarea name="note" rows="3"></textarea></label>
     <label class="trap" aria-hidden="true">Sito<input name="sito" tabindex="-1" autocomplete="off"></label>
     <div class="full" style="display:flex;gap:12px;flex-wrap:wrap">
       <button class="btn" type="submit" id="invia">Invia la richiesta</button>
       <button class="btn btn-ghost" type="button" id="indietro">Cambia alloggio</button>
     </div>
-    <p class="full" style="font-size:13px;color:var(--cenere)">Inviando la richiesta le date restano bloccate per 24 ore. Riceverai via email il link Revolut per l'acconto; il saldo e la tassa di soggiorno si pagano in struttura.</p>
+    <p class="full" style="font-size:13px;color:var(--cenere)" id="condizioni"></p>
   </form>
 </section>
 
@@ -155,7 +161,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
       var riga=document.createElement('div'); riga.className='riga';
       if(a.disponibile){
         var pr=document.createElement('div'); pr.className='prezzo'; pr.innerHTML='<strong></strong> <span></span>';
-        pr.firstChild.textContent=eur(a.totale); pr.lastChild.textContent='totale \u00b7 acconto '+eur(a.acconto); riga.appendChild(pr);
+        pr.firstChild.textContent=eur(a.totale); pr.lastChild.textContent='totale \u00b7 prezzo diretto, 10% in meno dei portali'; riga.appendChild(pr);
         var bt=document.createElement('button'); bt.className='btn'; bt.type='button'; bt.textContent='Scegli'; bt.onclick=function(){scegli(a)}; riga.appendChild(bt);
       } else {
         var s=document.createElement('span'); s.className='stato'; s.textContent=(MOTIVO[a.motivo]||'Non disponibile').replace('{n}',a.minNotti); riga.appendChild(s);
@@ -165,21 +171,29 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     if(!d.alloggi.some(function(a){return a.disponibile})) msg('Nessun alloggio libero per queste date. Prova altre date o scrivici su WhatsApp.');
   }
 
-  function scegli(a){
-    scelto=a; $('risultati').hidden=true; $('passo2').hidden=false;
+  function riepilogo(){
+    var a=scelto, col=$('colazione').checked?stato.colazione:0, tot=a.totale+col, acc=Math.round(tot*0.3);
     $('riepilogo').innerHTML='';
     var t=document.createElement('span'); t.innerHTML='<b></b><br>';
     t.firstChild.textContent=a.nome+' \u00b7 '+fmt(stato.arrivo)+' \u2192 '+fmt(stato.partenza)+' \u00b7 '+stato.ospiti+(stato.ospiti==1?' ospite':' ospiti');
-    t.appendChild(document.createTextNode('Totale '+eur(a.totale)+' \u00b7 acconto da pagare per confermare: '+eur(a.acconto)));
+    t.appendChild(document.createTextNode('Totale '+eur(tot)+(col?' (colazione inclusa)':'')+' \u00b7 acconto da pagare per confermare: '+eur(acc)));
     $('riepilogo').appendChild(t);
+  }
+  function scegli(a){
+    scelto=a; $('risultati').hidden=true; $('passo2').hidden=false; $('colazione').checked=false;
+    $('colPrezzo').textContent='9 \u20ac a persona a notte: '+eur(stato.colazione)+' per '+stato.ospiti+(stato.ospiti==1?' persona':' persone')+' e '+stato.notti+(stato.notti==1?' notte':' notti');
+    var g=stato.cancellazioneGiorni;
+    $('condizioni').textContent='Inviando la richiesta le date restano bloccate per 24 ore. Riceverai via email il link Revolut per l\u2019acconto del 30%; il saldo e la tassa di soggiorno si pagano in struttura. Cancellazione gratuita fino a '+(g==1?'1 giorno':g+' giorni')+' prima dell\u2019arrivo, con rimborso dell\u2019acconto'+(g>1?' (regola per i soggiorni in agosto)':'')+'; dopo, l\u2019acconto non è rimborsabile.';
+    riepilogo();
     $('passo2').scrollIntoView({behavior:'smooth',block:'start'});
   }
+  $('colazione').addEventListener('change',riepilogo);
   $('indietro').onclick=function(){ $('passo2').hidden=true; $('risultati').hidden=false };
 
   $('dati').addEventListener('submit',function(e){
     e.preventDefault(); msg('');
     var f=new FormData($('dati')), body={alloggio:scelto.id, arrivo:stato.arrivo, partenza:stato.partenza, ospiti:stato.ospiti, lingua:'it'};
-    f.forEach(function(v,k){body[k]=v});
+    f.forEach(function(v,k){body[k]=v}); body.colazione=$('colazione').checked;
     $('invia').disabled=true; $('invia').textContent='Invio\u2026';
     fetch('/api/prenota/richiesta',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})
       .then(function(r){return r.json()}).then(function(d){

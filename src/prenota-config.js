@@ -26,7 +26,13 @@ export const ALLOGGI = [
 ];
 
 // Sconto per chi prenota sul sito rispetto ai portali (0 = stesso prezzo di Booking; 0.1 = -10%).
-export const SCONTO_DIRETTO = 0;
+export const SCONTO_DIRETTO = 0.1;
+
+// Colazione opzionale: euro a persona a notte (non scontata).
+export const COLAZIONE = 9;
+
+// Cancellazione gratuita fino a N giorni prima dell'arrivo (agosto: 7 giorni). Dopo, l'acconto non si rimborsa.
+export const CANCELLAZIONE = { giorni: 1, giorniAgosto: 7 };
 
 // La Quercia è Il Nido + L'Ulivo: se uno è occupato, la Quercia non è prenotabile, e viceversa.
 export const COLLEGATI = { quercia: ['nido', 'ulivo'], nido: ['quercia'], ulivo: ['quercia'] };
