@@ -187,7 +187,7 @@ async function ical(id, env) {
 // Elenco alloggi senza date: prezzo minimo a notte (diretto) per mostrarli subito nella pagina.
 function elenco() {
   const alloggi = ALLOGGI.map(a => ({ id: a.id, nome: a.nome, ospiti: a.ospiti,
-    da: Math.round(Math.min(...Object.values(a.prezzi)) * (1 - SCONTO_DIRETTO)) }));
+    da: Math.round(a.prezzi.base * (1 - SCONTO_DIRETTO)) })); // prezzo di aprile, maggio e ottobre
   return new Response(JSON.stringify({ alloggi, esperienze: ESPERIENZE, apertura: APERTURA }), {
     headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300' } });
 }
