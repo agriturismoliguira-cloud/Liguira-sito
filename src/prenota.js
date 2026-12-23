@@ -43,7 +43,8 @@ async function occupati(env, ctx) {
     try {
       const r = await fetch(env.PRENOTA_SCRIPT_URL + '?token=' + encodeURIComponent(env.PRENOTA_TOKEN), { redirect: 'follow' });
       const d = await r.json();
-      for (const p of d.occupati || []) if (isoOk(p.arrivo) && isoOk(p.partenza)) out.push(p);
+      if (!Array.isArray(d.occupati)) throw new Error(d.errore || 'risposta foglio');
+      for (const p of d.occupati) if (isoOk(p.arrivo) && isoOk(p.partenza)) out.push(p);
     } catch (e) { console.error('foglio prenotazioni', e); throw new Error('foglio'); }
   }
   let ical = {};
