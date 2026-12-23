@@ -58,14 +58,14 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 </style>
 </head>
 <body>
-<div class="prova">Pagina di prova: prezzi provvisori, nessuna prenotazione reale.</div>
+<div class="prova">Pagina di prova: nessuna prenotazione reale.</div>
 <header><div class="wrap"><a class="logo" href="/">Li Guira</a><a href="https://wa.me/393201464485">WhatsApp 320 146 4485</a></div></header>
 
 <main class="wrap">
 <section class="hero">
   <div class="eyebrow">Prenotazione diretta</div>
   <h1>Prenota il tuo soggiorno <em>a Li Guira.</em></h1>
-  <p class="lead">Scegli le date e vedi subito cosa è libero. Ti mandiamo un link di pagamento sicuro per l'acconto: con il pagamento la prenotazione è confermata. Aperti dal 3 aprile a inizio novembre.</p>
+  <p class="lead">Scegli le date e vedi subito cosa è libero. Ti mandiamo un link di pagamento sicuro per l'acconto: con il pagamento la prenotazione è confermata. Aperti dal 3 aprile al 7 novembre.</p>
   <form class="cerca" id="cerca">
     <label>Arrivo<input type="date" id="arrivo" required></label>
     <label>Partenza<input type="date" id="partenza" required></label>
@@ -119,7 +119,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
   };
   var MOTIVO = {ospiti:'Troppi ospiti per questo alloggio', occupato:'Già prenotato in queste date', minimo:'Soggiorno minimo: {n} notti'};
   var ERR = {date:'Scegli le date di arrivo e partenza.', ordine:'La partenza deve essere dopo l\u2019arrivo.', passato:'Le date sono nel passato.',
-    chiuso:'Siamo aperti dal 3 aprile al 2 novembre 2027.', lungo:'Per soggiorni oltre 30 notti scrivici su WhatsApp.',
+    chiuso:'Siamo aperti dal 3 aprile all\u20198 novembre 2027 (ultima notte il 7).', lungo:'Per soggiorni oltre 30 notti scrivici su WhatsApp.',
     servizio:'Il calendario non risponde in questo momento. Riprova tra poco o scrivici su WhatsApp.',
     occupato:'Nel frattempo queste date sono state prenotate. Scegline altre.', contatti:'Controlla nome, cognome ed email.',
     'non configurato':'Pagina di prova: l\u2019invio delle richieste non è ancora attivo.'};
@@ -130,7 +130,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
   function msg(t){var m=$('msg'); m.textContent=t||''; m.hidden=!t}
 
   for (var i=1;i<=9;i++){var o=document.createElement('option');o.value=i;o.textContent=i+(i===1?' ospite':' ospiti');if(i===2)o.selected=true;$('ospiti').appendChild(o)}
-  $('arrivo').min='2027-04-03'; $('arrivo').max='2027-11-01'; $('partenza').min='2027-04-04'; $('partenza').max='2027-11-02';
+  $('arrivo').min='2027-04-03'; $('arrivo').max='2027-11-07'; $('partenza').min='2027-04-04'; $('partenza').max='2027-11-08';
   $('arrivo').addEventListener('change',function(){ if($('arrivo').value && (!$('partenza').value || $('partenza').value<=$('arrivo').value)){var d=new Date($('arrivo').value+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+3);$('partenza').value=d.toISOString().slice(0,10)} });
 
   $('cerca').addEventListener('submit',function(e){

@@ -9,7 +9,7 @@
 //   PRENOTA_SCRIPT_URL  (testo)   URL /exec dell'app web Apps Script
 //   PRENOTA_TOKEN       (Secret)  parola segreta uguale a TOKEN nello script
 //   BOOKING_ICAL        (testo)   JSON {"nido":"https://...ics", ...} con i calendari esportati da Booking.com
-import { APERTURA, STAGIONI, ALLOGGI, COLLEGATI, ACCONTO } from './prenota-config.js';
+import { APERTURA, STAGIONI, ALLOGGI, COLLEGATI, ACCONTO, SCONTO_DIRETTO } from './prenota-config.js';
 
 const DAY = 864e5;
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
@@ -22,7 +22,7 @@ const overlap = (a1, b1, a2, b2) => t(a1) < t(b2) && t(a2) < t(b1);
 
 function stagioneDi(notte) {
   const md = notte.slice(5);
-  return STAGIONI.find(s => s.dal <= md && md <= s.al);
+  return STAGIONI.find(s => s.date.some(([a, b]) => a <= md && md <= b));
 }
 
 // Prezzo e soggiorno minimo per un alloggio e un periodo.
@@ -33,7 +33,7 @@ function preventivo(alloggio, arrivo, partenza) {
     totale += alloggio.prezzi[s.id];
     minNotti = Math.max(minNotti, s.minNotti);
   }
-  return { totale, minNotti };
+  return { totale: Math.round(totale * (1 - SCONTO_DIRETTO)), minNotti };
 }
 
 // Periodi occupati: { alloggio, arrivo, partenza } da Foglio Google + calendari Booking.

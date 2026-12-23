@@ -1,25 +1,32 @@
 // Li Guira — configurazione del sistema di prenotazione (versione Revolut Pro).
-// I PREZZI QUI SOTTO SONO PROVVISORI: vanno sostituiti con quelli veri prima di usarlo con gli ospiti.
 
-export const APERTURA = { dal: '2027-04-03', al: '2027-11-02' }; // ultima notte possibile: 1 novembre
+export const APERTURA = { dal: '2027-04-03', al: '2027-11-08' }; // ultima notte possibile: 7 novembre
 
-// Stagioni: la prima che contiene la notte vale. Date "MM-GG", estremi inclusi.
+// Periodi (stessi prezzi e notti minime di Booking, Airbnb e agriturismo.it, listino 2027).
+// Date "MM-GG" riferite alle notti, estremi inclusi. Vale il primo periodo che contiene la notte.
 export const STAGIONI = [
-  { id: 'alta',  dal: '07-15', al: '08-31', minNotti: 3 },
-  { id: 'media', dal: '06-15', al: '07-14', minNotti: 2 },
-  { id: 'media', dal: '09-01', al: '09-20', minNotti: 2 },
-  { id: 'bassa', dal: '01-01', al: '12-31', minNotti: 2 },
+  { id: 'ferragosto', minNotti: 4, date: [['08-12', '08-17']] },
+  { id: 'agosto',     minNotti: 3, date: [['08-01', '08-11'], ['08-18', '08-22']] },
+  { id: 'luglio',     minNotti: 2, date: [['07-01', '07-31'], ['08-23', '08-31']] },
+  { id: 'giugno',     minNotti: 2, date: [['04-23', '04-25'], ['04-30', '05-02'], ['05-28', '06-30'], ['09-01', '09-30']] },
+  { id: 'castagna',   minNotti: 2, date: [['10-29', '11-01']] },
+  { id: 'bassa',      minNotti: 1, date: [['11-02', '11-07']] },
+  { id: 'base',       minNotti: 1, date: [['01-01', '12-31']] }, // aprile, maggio, ottobre
 ];
 
-// Prezzo a notte per alloggio (euro), per stagione. PROVVISORI.
+// Prezzo a notte per alloggio (euro).
+const P = (base, giugno, luglio, agosto, ferragosto, castagna, bassa) => ({ base, giugno, luglio, agosto, ferragosto, castagna, bassa });
 export const ALLOGGI = [
-  { id: 'casale',   nome: 'Il Casale',   ospiti: 4, prezzi: { bassa: 110, media: 130, alta: 160 } },
-  { id: 'nido',     nome: 'Il Nido',     ospiti: 2, prezzi: { bassa: 70,  media: 80,  alta: 95 } },
-  { id: 'ulivo',    nome: "L'Ulivo",     ospiti: 7, prezzi: { bassa: 140, media: 160, alta: 200 } },
-  { id: 'gardenia', nome: 'La Gardenia', ospiti: 4, prezzi: { bassa: 90,  media: 105, alta: 130 } },
-  { id: 'fienile',  nome: 'Il Fienile',  ospiti: 2, prezzi: { bassa: 70,  media: 80,  alta: 95 } },
-  { id: 'quercia',  nome: 'La Quercia',  ospiti: 9, prezzi: { bassa: 200, media: 230, alta: 280 } },
+  { id: 'fienile',  nome: 'Il Fienile',  ospiti: 2, prezzi: P(68, 79, 85, 89, 98, 89, 58) },
+  { id: 'nido',     nome: 'Il Nido',     ospiti: 2, prezzi: P(85, 96, 105, 109, 120, 109, 72) },
+  { id: 'gardenia', nome: 'La Gardenia', ospiti: 4, prezzi: P(108, 122, 130, 138, 152, 138, 92) },
+  { id: 'casale',   nome: 'Il Casale',   ospiti: 4, prezzi: P(136, 157, 168, 175, 193, 175, 116) },
+  { id: 'ulivo',    nome: "L'Ulivo",     ospiti: 7, prezzi: P(187, 213, 229, 239, 263, 239, 160) },
+  { id: 'quercia',  nome: 'La Quercia',  ospiti: 9, prezzi: P(238, 267, 285, 295, 325, 295, 200) },
 ];
+
+// Sconto per chi prenota sul sito rispetto ai portali (0 = stesso prezzo di Booking; 0.1 = -10%).
+export const SCONTO_DIRETTO = 0;
 
 // La Quercia è Il Nido + L'Ulivo: se uno è occupato, la Quercia non è prenotabile, e viceversa.
 export const COLLEGATI = { quercia: ['nido', 'ulivo'], nido: ['quercia'], ulivo: ['quercia'] };
