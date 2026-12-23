@@ -125,6 +125,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     <label>Cognome<input name="cognome" required autocomplete="family-name"></label>
     <label>Email<input name="email" type="email" required autocomplete="email"></label>
     <label>Telefono / WhatsApp<input name="telefono" type="tel" autocomplete="tel"></label>
+    <img class="full" src="/img/colazione-vassoio.jpg" alt="Il vassoio della colazione" style="width:100%;max-height:220px;object-fit:cover">
     <label class="full chk"><span><input type="checkbox" name="colazione" id="colazione"> Aggiungi la colazione con prodotti dell'azienda e del territorio</span><small id="colPrezzo"></small></label>
     <div class="full esp">
       <h3>Arricchisci il soggiorno</h3>
@@ -199,6 +200,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
       $('listaBase').appendChild(scheda(a,riga));
     });
     var FE={aperitivo:'terrazza',zainetto:'fiume',ebike:'panorama',pasta:'pasta',asado:'griglia'};
+    d.esperienze=[{id:'colazione',nome:'Colazione',tipo:'fisso',prezzo:9,unita:'persona a notte',desc:'Croissant, pane tostato, marmellate fatte in casa, frutta fresca, frutta secca e succo. Si aggiunge con una spunta.'}].concat(d.esperienze);
+    FE.colazione='colazione-vassoio';
     d.esperienze.forEach(function(e){
       var c=document.createElement('article');
       var im=document.createElement('img'); im.src='/img/'+FE[e.id]+'.jpg'; im.alt=e.nome; im.loading='lazy'; c.appendChild(im);
