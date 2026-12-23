@@ -388,6 +388,8 @@ def build(lang):
     s = re.sub(r'(src|poster|href|content)="(img|video|pdf)/', r'\1="../\2/', s)
     # prenotazione e Adotta nella lingua giusta
     s = s.replace('https://liguira.it/hotelier-appartamenti/', BOOK[lang])
+    # le schede alloggi per ora sono solo in italiano: in EN/DE le card portano alla pagina di prenotazione
+    s = re.sub(r'href="/alloggi/[a-z]+/"', 'href="'+BOOK[lang]+'" target="_blank" rel="noopener"', s)
     s = s.replace('/adotta/it/#prenota', ADOTTA[lang] + '#prenota').replace('/adotta/it/', ADOTTA[lang])
     # selettore lingua
     s = s.replace('<a class="lg" href="./" hreflang="it" aria-current="true">IT</a><a class="lg" href="en/" hreflang="en">EN</a><a class="lg" href="de/" hreflang="de">DE</a>',
