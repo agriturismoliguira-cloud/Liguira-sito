@@ -184,8 +184,17 @@ async function ical(id, env) {
   return new Response(body, { headers: { 'content-type': 'text/calendar; charset=utf-8', 'cache-control': 'no-store' } });
 }
 
+// Elenco alloggi senza date: prezzo minimo a notte (diretto) per mostrarli subito nella pagina.
+function elenco() {
+  const alloggi = ALLOGGI.map(a => ({ id: a.id, nome: a.nome, ospiti: a.ospiti,
+    da: Math.round(Math.min(...Object.values(a.prezzi)) * (1 - SCONTO_DIRETTO)) }));
+  return new Response(JSON.stringify({ alloggi, esperienze: ESPERIENZE, apertura: APERTURA }), {
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300' } });
+}
+
 export async function handlePrenota(request, env, ctx) {
   const url = new URL(request.url);
+  if (url.pathname === '/api/prenota/alloggi') return elenco();
   if (url.pathname === '/api/prenota/disponibilita') return disponibilita(url, env, ctx);
   if (url.pathname === '/api/prenota/richiesta') return richiesta(request, env, ctx);
   const m = /^\/ical\/([a-z]+)\.ics$/.exec(url.pathname);

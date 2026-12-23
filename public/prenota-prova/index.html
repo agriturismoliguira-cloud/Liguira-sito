@@ -70,6 +70,13 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .ok h2{color:var(--brace-2)}
 @media (max-width:600px){.dati{grid-template-columns:minmax(0,1fr)}}
 [hidden]{display:none!important}
+.espGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:0 0 56px}
+.espGrid article{background:var(--pietra);border:1px solid rgba(236,227,212,.12)}
+.espGrid img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.espGrid .b{padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--lino-2)}
+.espGrid h3{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--lino)}
+.espGrid .pz{color:var(--brace-2);font-weight:600}
+.ex img{width:120px;height:90px}
 .det{font-size:14px;background:none;border:0;color:var(--brace-2);text-decoration:underline;cursor:pointer;padding:6px 0;text-align:left;width:max-content;font-family:inherit}
 #detDlg{border:0;padding:0;width:min(1000px,96vw);height:92vh;max-width:none;max-height:none;background:var(--notte)}
 #detDlg::backdrop{background:rgba(0,0,0,.75)}
@@ -94,6 +101,15 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     <button class="btn" type="submit">Verifica disponibilità</button>
   </form>
   <div class="msg" id="msg" role="status" hidden></div>
+</section>
+
+<section id="elenco">
+  <h2>I nostri alloggi</h2>
+  <p class="lead" style="margin:-6px 0 16px;font-size:15px">Scegli le date qui sopra per vedere disponibilità e prezzo esatto.</p>
+  <div class="lista" id="listaBase"></div>
+  <h2>Le esperienze</h2>
+  <p class="lead" style="margin:-6px 0 16px;font-size:15px">Si aggiungono al momento della prenotazione. L'aperitivo al tramonto è incluso per chi prenota sul sito.</p>
+  <div class="espGrid" id="espBase"></div>
 </section>
 
 <section id="risultati" hidden>
@@ -151,7 +167,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     occupato:'Nel frattempo queste date sono state prenotate. Scegline altre.', contatti:'Controlla nome, cognome ed email.',
     'non configurato':'Pagina di prova: l\u2019invio delle richieste non è ancora attivo.'};
   var $ = function(id){return document.getElementById(id)};
-  var DETTAGLI=['nido'];
+  var DETTAGLI=['nido','casale','gardenia','fienile','ulivo','quercia'];
   var PRE=(location.search.match(/[?&]alloggio=([a-z]+)/)||[])[1]||'';
   function dettagli(id){ $('detFrame').src='/alloggi/'+id+'/?embed=1'; $('detDlg').showModal(); }
   window.addEventListener('message',function(e){
@@ -165,12 +181,41 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
   var eur = function(n){return n.toLocaleString('it-IT')+' \u20ac'};
   function msg(t){var m=$('msg'); m.textContent=t||''; m.hidden=!t}
 
+  function scheda(a, riga){
+    var c=document.createElement('article'); c.className='card'+(a.no?' no':'')+(a.id===PRE?' evid':'');
+    var img=document.createElement('img'); img.src='/img/'+FOTO[a.id]+'.jpg'; img.alt=a.nome; img.loading='lazy'; c.appendChild(img);
+    var b=document.createElement('div'); b.className='b';
+    var h=document.createElement('h3'); h.textContent=a.nome; var sp=document.createElement('span'); sp.className='pax'; sp.textContent='  fino a '+a.ospiti+' ospiti'; h.appendChild(sp); b.appendChild(h);
+    var p=document.createElement('p'); p.style.cssText='font-size:15px;color:var(--lino-2)'; p.textContent=DESC[a.id]; b.appendChild(p);
+    var dl=document.createElement('button'); dl.type='button'; dl.className='det'; dl.textContent='Foto e dettagli'; dl.onclick=function(){dettagli(a.id)}; b.appendChild(dl);
+    b.appendChild(riga); c.appendChild(b); return c;
+  }
+  fetch('/api/prenota/alloggi').then(function(r){return r.json()}).then(function(d){
+    d.alloggi.forEach(function(a){
+      var riga=document.createElement('div'); riga.className='riga';
+      var pr=document.createElement('div'); pr.className='prezzo'; pr.innerHTML='<span>da </span><strong></strong><span> a notte</span>'; pr.children[1].textContent=eur(a.da); riga.appendChild(pr);
+      var bt=document.createElement('button'); bt.className='btn btn-ghost'; bt.type='button'; bt.textContent='Scegli le date';
+      bt.onclick=function(){ PRE=a.id; $('arrivo').focus(); window.scrollTo({top:0,behavior:'smooth'}) }; riga.appendChild(bt);
+      $('listaBase').appendChild(scheda(a,riga));
+    });
+    var FE={aperitivo:'terrazza',zainetto:'fiume',ebike:'panorama',pasta:'pasta',asado:'griglia'};
+    d.esperienze.forEach(function(e){
+      var c=document.createElement('article');
+      var im=document.createElement('img'); im.src='/img/'+FE[e.id]+'.jpg'; im.alt=e.nome; im.loading='lazy'; c.appendChild(im);
+      var b=document.createElement('div'); b.className='b';
+      var h=document.createElement('h3'); h.textContent=e.nome; b.appendChild(h);
+      var t=document.createElement('span'); t.textContent=e.desc; b.appendChild(t);
+      var pz=document.createElement('span'); pz.className='pz'; pz.textContent=e.tipo==='incluso'?'Incluso':(e.prezzo+' \u20ac a '+e.unita+(e.min?' (min. '+e.min+')':'')); b.appendChild(pz);
+      c.appendChild(b); $('espBase').appendChild(c);
+    });
+  }).catch(function(){});
+
   for (var i=1;i<=9;i++){var o=document.createElement('option');o.value=i;o.textContent=i+(i===1?' ospite':' ospiti');if(i===2)o.selected=true;$('ospiti').appendChild(o)}
   $('arrivo').min='2027-04-03'; $('arrivo').max='2027-11-07'; $('partenza').min='2027-04-04'; $('partenza').max='2027-11-08';
   $('arrivo').addEventListener('change',function(){ if($('arrivo').value && (!$('partenza').value || $('partenza').value<=$('arrivo').value)){var d=new Date($('arrivo').value+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+3);$('partenza').value=d.toISOString().slice(0,10)} });
 
   $('cerca').addEventListener('submit',function(e){
-    e.preventDefault(); msg(''); $('passo2').hidden=true; $('fatto').hidden=true;
+    e.preventDefault(); msg(''); $('passo2').hidden=true; $('fatto').hidden=true; $('elenco').hidden=true;
     var q='arrivo='+$('arrivo').value+'&partenza='+$('partenza').value+'&ospiti='+$('ospiti').value;
     $('lista').innerHTML='<p style="color:var(--cenere)">Controllo il calendario\u2026</p>'; $('risultati').hidden=false;
     fetch('/api/prenota/disponibilita?'+q).then(function(r){return r.json()}).then(function(d){

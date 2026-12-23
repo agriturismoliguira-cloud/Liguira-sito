@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Il Nido — Agriturismo Li Guira, Stio (Cilento)</title>
-<meta name="description" content="Il Nido: appartamento per due al primo piano, con soggiorno e camino in mattoni, cucina, camera matrimoniale e bagno con maioliche. Agriturismo Li Guira, Stio, Parco Nazionale del Cilento.">
+<meta name="description" content="Con L&#x27;Ulivo, era la casa delle estati di famiglia. Il Nido è un appartamento al primo piano, sopra l&#x27;antica stalla della tenuta del Cinquecento. Si entra n">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
@@ -88,22 +88,21 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
   <section class="cols">
     <div class="testo">
       <h2>Un rifugio <em>per due.</em></h2>
-      <p><i>Con L'Ulivo, era la casa delle estati di famiglia.</i> Il Nido è un appartamento al primo piano, sopra l'antica stalla della tenuta del Cinquecento. Si entra nel soggiorno con il camino in mattoni e le poltrone, accanto la cucina con il tavolo da pranzo e la porta che dà sul terrazzino.</p>
+      <p><i>Con L'Ulivo, era la casa delle estati di famiglia.</i> Il Nido è un appartamento al primo piano, sopra l'antica stalla della tenuta del Cinquecento. Si entra nel soggiorno con il camino in mattoni e le poltrone, accanto la cucina con il tavolo da pranzo.</p>
       <p>La camera, luminosa e silenziosa, ha il letto matrimoniale, l'armadio e uno scrittoio sotto lo specchio. Il bagno è rivestito di maioliche colorate. Intorno ci sono 40 ettari di uliveto e bosco, e la sera il cielo senza luci.</p>
       <h2 style="margin-top:26px">Cosa trovi</h2>
       <ul class="servizi">
         <li>Soggiorno con camino in mattoni</li>
-        <li>Cucina attrezzata: forno e 4 fuochi</li>
+        <li>Cucina attrezzata con forno</li>
         <li>Camera con letto matrimoniale</li>
         <li>Bagno privato con maioliche</li>
         <li>Wi-Fi veloce, spazio per lavorare</li>
         <li>Riscaldamento</li>
-        <li>Culla su richiesta</li>
         <li>Cani benvenuti</li>
         <li>Parcheggio gratuito in tenuta</li>
         <li>Colazione su richiesta, 9 € a persona</li>
       </ul>
-      <p class="nota">Check-in dalle 15:00, check-out entro le 10:00. Il Nido si può prenotare anche insieme all'Ulivo come <a href="/prenota-prova/">La Quercia</a>, fino a 9 ospiti.</p>
+      <p class="nota">Check-in dalle 15:00, check-out entro le 10:00. Il Nido si può prenotare anche insieme all'Ulivo come <a href="/alloggi/quercia/">La Quercia</a>, fino a 9 ospiti.</p>
     </div>
     <aside class="box">
       <div class="eyebrow">Prenotazione diretta</div>
@@ -116,7 +115,7 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 
 <footer><div class="wrap">Agriturismo Li Guira · Contrada Cannavali, 84075 Stio (SA) · WhatsApp 320 146 4485</div></footer>
 
-<dialog id="vis" aria-label="Foto del Nido">
+<dialog id="vis" aria-label="Foto: Il Nido">
   <figure class="vis">
     <img id="visImg" alt="">
     <figcaption id="visCap"></figcaption>
@@ -128,16 +127,8 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 
 <script>
 (function(){
-  var DIR='/img/alloggi/nido/';
-  var FOTO=[
-    ['01','Il soggiorno con il camino e la cucina'],
-    ['02','Il soggiorno e la porta sul terrazzino'],
-    ['03','La cucina attrezzata'],
-    ['04','La camera matrimoniale'],
-    ['05','La camera, con lo scrittoio'],
-    ['06','Armadio e scrittoio'],
-    ['07','Il bagno con le maioliche']
-  ];
+  var DIR='/img/alloggi/';
+  var FOTO=[["nido/01", "Il soggiorno con il camino e la cucina"], ["nido/02", "Il soggiorno"], ["nido/03", "La cucina attrezzata"], ["nido/04", "La camera matrimoniale"], ["nido/05", "La camera, con lo scrittoio"], ["nido/06", "Armadio e scrittoio"], ["nido/07", "Il bagno con le maioliche"]];
   var embed=/[?&]embed=1/.test(location.search);
   if(embed){document.documentElement.classList.add('embed'); document.body.classList.add('embed');}
   var $=function(id){return document.getElementById(id)};
@@ -161,7 +152,7 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
   var x0=null; d.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
   d.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) (dx<0?d.querySelector('.succ'):d.querySelector('.prec')).click(); x0=null; });
   if(embed){
-    var c=$('cta'); c.textContent='Scegli Il Nido';
+    var c=$('cta'); c.textContent='Scegli questo alloggio';
     c.onclick=function(e){ e.preventDefault(); parent.postMessage({liguira:'scegli',alloggio:'nido'}, location.origin); };
   }
 })();
