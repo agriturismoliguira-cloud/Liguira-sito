@@ -141,6 +141,7 @@ T = [
  'The days pass slowly and become part of the journey. Fire, nature, flavours, silence: choose your own way to live this place.',
  'Die Tage vergehen langsam und werden Teil der Reise. Feuer, Natur, Geschmack, Stille: Wählen Sie Ihre Art, diesen Ort zu erleben.'),
 ('alt="Il fiume nel bosco sotto Li Guira"', 'alt="The river in the woods below Li Guira"', 'alt="Der Fluss im Wald unterhalb von Li Guira"'),
+('<strong>40 ettari</strong>', '<strong>40 hectares</strong>', '<strong>40 Hektar</strong>'),
 ('<span class="tag">Sentieri antichi</span><h3>Giù al fiume</h3><p>Cammini tra ulivi e bosco fino al fiume, senza rumori e senza fretta. Con lo Zainetto del Mugnaio, il nostro kit da trekking.</p>',
  "<span class=\"tag\">Ancient paths</span><h3>Down to the river</h3><p>Walk through olive groves and woods down to the river, in quiet and without hurry. With the Miller's Backpack, our trekking kit.</p>",
  '<span class="tag">Alte Pfade</span><h3>Hinunter zum Fluss</h3><p>Durch Olivenhaine und Wald hinunter zum Fluss, in Ruhe und ohne Eile. Mit dem Müller-Rucksack, unserem Wanderset.</p>'),
