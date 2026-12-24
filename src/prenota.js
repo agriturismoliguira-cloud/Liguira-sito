@@ -1,4 +1,5 @@
-// Li Guira — prenotazioni dirette: acconto con PayPal (immediato) o con link Revolut Pro (semi-automatico).
+// Li Guira — prenotazioni dirette: acconto con carta (Stripe) o PayPal subito, oppure "paga entro 24 ore" con link via email.
+//   GET  /api/prenota/paga?id=&a=&l=&f=  link dell'email: apre il pagamento Stripe dell'acconto se le date sono ancora bloccate
 //
 //   GET  /api/prenota/disponibilita?arrivo=AAAA-MM-GG&partenza=AAAA-MM-GG&ospiti=N
 //   POST /api/prenota/richiesta     (JSON: alloggio, arrivo, partenza, ospiti, nome, cognome, email, telefono, note, lingua)
@@ -136,13 +137,15 @@ async function richiesta(request, env, ctx) {
   if (!libero(a.id, s('arrivo'), s('partenza'), occ)) return json({ errore: 'occupato' }, 409);
 
   const lingua = ['it', 'en', 'de'].includes(s('lingua')) ? s('lingua') : 'it';
-  const metodo = ['paypal', 'carta'].includes(s('pagamento')) ? s('pagamento') : 'revolut';
+  const metodo = ['paypal', 'carta', 'dopo'].includes(s('pagamento')) ? s('pagamento') : 'revolut';
+  const auto = metodo === 'dopo' && !!env.STRIPE_SECRET; // "Prenota ora, paga entro 24 ore": link Stripe via email, in automatico
   const body = new URLSearchParams({
     token: env.PRENOTA_TOKEN, azione: 'richiesta', alloggio: a.id, nomeAlloggio: a.nome,
     arrivo: s('arrivo'), partenza: s('partenza'), notti: String(notti), ospiti: String(ospiti),
     totale: String(totale), acconto: String(Math.round(totale * ACCONTO)), colazione: String(colazione), cancGiorni: String(cancGiorni),
     esperienze: ex.testo, extraFissi: String(ex.fissi), extraRichiesta: String(ex.richiesta),
     nome: s('nome'), cognome: s('cognome'), email: s('email'), telefono: s('telefono'), note: s('note'), lingua, pagamento: metodo, pagaOra: (metodo === 'paypal' && env.PAYPAL_SECRET) || (metodo === 'carta' && env.STRIPE_SECRET) ? 'si' : 'no',
+    auto: auto ? 'si' : 'no',
   });
   try {
     const r = await fetch(env.PRENOTA_SCRIPT_URL, { method: 'POST', body, redirect: 'follow' });
@@ -154,6 +157,14 @@ async function richiesta(request, env, ctx) {
       risp.paypal = { clientId: PAYPAL.clientId, firma: await firma(env, out.id + '|' + acconto) };
     }
     if (metodo === 'carta' && env.STRIPE_SECRET) risp.stripe = { firma: await firma(env, out.id + '|' + acconto) };
+    if (auto) {
+      // Il foglio manda all'ospite l'email con il link (apre la pagina di pagamento Stripe dell'acconto).
+      const link = new URL(request.url).origin + '/api/prenota/paga?' + new URLSearchParams({ id: out.id, a: String(acconto), l: lingua, f: await firma(env, out.id + '|' + acconto) });
+      try {
+        const r2 = await fetch(env.PRENOTA_SCRIPT_URL, { method: 'POST', redirect: 'follow', body: new URLSearchParams({ token: env.PRENOTA_TOKEN, azione: 'linkauto', id: out.id, link }) });
+        risp.linkInviato = !!(await r2.json()).ok;
+      } catch (e) { console.error('link automatico', e); risp.linkInviato = false; }
+    }
     return json(risp);
   } catch (e) {
     console.error('invio richiesta', e);
@@ -315,6 +326,31 @@ async function stSessione(request, env) {
   } catch (e) { console.error(String(e.message)); return json({ errore: 'stripe' }, 502); }
 }
 
+// Link dell'email "paga entro 24 ore": controlla che la prenotazione sia ancora bloccata e apre Stripe.
+async function stLink(request, url, env, ctx) {
+  const id = url.searchParams.get('id') || '', acconto = parseInt(url.searchParams.get('a'), 10);
+  const lingua = ['en', 'de'].includes(url.searchParams.get('l')) ? url.searchParams.get('l') : 'it';
+  const pagina = url.origin + (lingua === 'it' ? '' : '/' + lingua) + '/prenota/';
+  if (!env.STRIPE_SECRET || !/^LG\d{6}-\d{4}$/.test(id) || !(acconto > 0) || url.searchParams.get('f') !== await firma(env, id + '|' + acconto))
+    return Response.redirect(pagina + '?linkerrato=1', 302);
+  let occ;
+  try { occ = await occupati(env, ctx); } catch (e) { return Response.redirect(pagina + '?linkerrato=1', 302); }
+  if (!occ.some(p => p.id === id)) return Response.redirect(pagina + '?scaduto=' + id, 302);
+  try {
+    const s = await stripe(env, 'checkout/sessions', {
+      mode: 'payment', locale: lingua, client_reference_id: id, 'metadata[prenotazione]': id,
+      'line_items[0][quantity]': '1', 'line_items[0][price_data][currency]': 'eur',
+      'line_items[0][price_data][unit_amount]': String(acconto * 100),
+      'line_items[0][price_data][product_data][name]': ({ it: 'Acconto prenotazione ', en: 'Booking deposit ', de: 'Anzahlung Buchung ' })[lingua] + id,
+      'line_items[0][price_data][product_data][description]': 'Agriturismo Li Guira, Stio (Cilento)',
+      'payment_intent_data[description]': 'Acconto ' + id + ' - Agriturismo Li Guira',
+      'payment_intent_data[metadata][prenotazione]': id,
+      success_url: pagina + '?pagato={CHECKOUT_SESSION_ID}', cancel_url: pagina + '?annullato=' + id,
+    }, 'link-' + id + '-' + acconto + '-' + Math.floor(Date.now() / 36e5)); // una sessione nuova al massimo ogni ora
+    return Response.redirect(s.url, 303);
+  } catch (e) { console.error(String(e.message)); return Response.redirect(pagina + '?linkerrato=1', 302); }
+}
+
 // Segna pagata la prenotazione nel foglio (il foglio ignora i doppioni).
 async function segnaPagato(env, id, importo, riferimento, metodo) {
   const body = new URLSearchParams({ token: env.PRENOTA_TOKEN, azione: 'pagato', id, importo, riferimento, metodo });
@@ -359,6 +395,7 @@ export async function handlePrenota(request, env, ctx) {
   if (url.pathname === '/api/prenota/paypal/ordine') return ppOrdine(request, env);
   if (url.pathname === '/api/prenota/paypal/cattura') return ppCattura(request, env);
   if (url.pathname === '/api/prenota/stripe/sessione') return stSessione(request, env);
+  if (url.pathname === '/api/prenota/paga') return stLink(request, url, env, ctx);
   if (url.pathname === '/api/prenota/stripe/verifica') return stVerifica(url, env);
   if (url.pathname === '/api/prenota/stripe/webhook') return stWebhook(request, env);
   const m = /^\/ical\/([a-z]+)\.ics$/.exec(url.pathname);

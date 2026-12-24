@@ -80,7 +80,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .espGrid .pz{color:var(--brace-2);font-weight:600}
 .ex img{width:120px;height:90px}
 #ppBox{margin-top:18px;max-width:420px}#ppBottoni{background:#fff;padding:14px;border-radius:4px}
-.pag{border:0;padding:0;margin:0;display:flex;gap:22px;flex-wrap:wrap;align-items:center}.pag legend{width:100%;margin-bottom:8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--lino-2)}.pag legend{float:left;width:100%}.pag label{flex-direction:row;gap:10px;align-items:center;font-size:15px;letter-spacing:0;text-transform:none;color:var(--lino);cursor:pointer}.pag input{width:22px;height:22px;min-height:0;padding:0;margin:0;accent-color:var(--brace)}
+.pag{border:0;padding:0;margin:0;display:flex;gap:22px;flex-wrap:wrap;align-items:center}.pag legend{width:100%;margin-bottom:8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--lino-2)}.pag legend{float:left;width:100%}.pag label{flex-direction:row;gap:10px;align-items:center;font-size:15px;letter-spacing:0;text-transform:none;color:var(--lino);cursor:pointer}.pag .dopo{flex-basis:100%;align-items:flex-start}.pag .dopo small{display:block;font-size:13px;color:var(--lino-2);margin-top:2px}.pag input{width:22px;height:22px;min-height:0;padding:0;margin:0;accent-color:var(--brace)}
 .det{font-size:14px;background:none;border:0;color:var(--brace-2);text-decoration:underline;cursor:pointer;padding:6px 0;text-align:left;width:max-content;font-family:inherit}
 #detDlg{border:0;padding:0;width:min(1000px,96vw);height:92vh;max-width:none;max-height:none;background:var(--notte)}
 #detDlg::backdrop{background:rgba(0,0,0,.75)}
@@ -134,7 +134,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     <fieldset class="full pag"><legend>Come preferisci pagare l'acconto?</legend>
       <label><input type="radio" name="pagamento" value="carta" checked> Carta, Apple Pay o Google Pay</label>
       <label><input type="radio" name="pagamento" value="paypal"> PayPal</label>
-      <label><input type="radio" name="pagamento" value="revolut"> Link via email (Revolut)</label>
+      <label class="dopo"><input type="radio" name="pagamento" value="dopo"><span>Prenota ora, paga entro 24 ore<small>Blocchiamo le date e ti mandiamo via email un link sicuro per pagare l'acconto con carta.</small></span></label>
     </fieldset>
     <div class="full esp">
       <h3>Arricchisci il soggiorno</h3>
@@ -320,7 +320,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     scelto=a; $('risultati').hidden=true; $('passo2').hidden=false; $('colazione').checked=false;
     $('colPrezzo').textContent='9 \u20ac a persona a notte: '+eur(stato.colazione)+' per '+stato.ospiti+(stato.ospiti==1?' persona':' persone')+' e '+stato.notti+(stato.notti==1?' notte':' notti');
     var g=stato.cancellazioneGiorni;
-    $('condizioni').textContent='Paghi subito l\u2019acconto del 30% con carta o PayPal e la prenotazione \u00e8 confermata (con Revolut ti mandiamo il link via email e le date restano bloccate per 24 ore); il saldo e la tassa di soggiorno si pagano in struttura. Cancellazione gratuita fino a '+(g==1?'1 giorno':g+' giorni')+' prima dell\u2019arrivo, con rimborso dell\u2019acconto'+(g>1?' (regola per i soggiorni in agosto)':'')+'; dopo, l\u2019acconto non è rimborsabile.';
+    $('condizioni').textContent='Con carta o PayPal paghi subito l\u2019acconto del 30% e la prenotazione \u00e8 confermata; se scegli di pagare dopo, blocchiamo le date per 24 ore e ti mandiamo via email il link per l\u2019acconto. Il saldo e la tassa di soggiorno si pagano in struttura. Cancellazione gratuita fino a '+(g==1?'1 giorno':g+' giorni')+' prima dell\u2019arrivo, con rimborso dell\u2019acconto'+(g>1?' (regola per i soggiorni in agosto)':'')+'; dopo, l\u2019acconto non è rimborsabile.';
     esperienze(); riepilogo();
     $('passo2').scrollIntoView({behavior:'smooth',block:'start'});
   }
@@ -369,9 +369,10 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
   }
   // Ritorno da Stripe.
   (function(){
-    var q=new URLSearchParams(location.search), sid=q.get('pagato'), ann=q.get('annullato');
-    if(!sid && !ann) return;
+    var q=new URLSearchParams(location.search), sid=q.get('pagato'), ann=q.get('annullato'), sca=q.get('scaduto'), err=q.get('linkerrato');
+    if(!sid && !ann && !sca && !err) return;
     $('elenco').hidden=true; $('fatto').hidden=false;
+    if(sca||err){ $('fattoTitolo').textContent='Link non più valido'; $('fattoTesto').textContent='Questo link di pagamento è scaduto o non è valido e le date non sono più bloccate. Scegli di nuovo le date qui sotto, oppure scrivici su WhatsApp.'; $('elenco').hidden=false; history.replaceState(null,'',location.pathname); return }
     if(ann){ $('fattoTitolo').textContent='Pagamento annullato'; $('fattoTesto').textContent='Nessun addebito. Le date della prenotazione '+ann+' restano bloccate per 24 ore: ti mandiamo un link di pagamento via email, oppure scrivici su WhatsApp.'; return }
     $('fattoTitolo').textContent='Verifica del pagamento\u2026'; $('fattoTesto').textContent='';
     fetch('/api/prenota/stripe/verifica?sessione='+encodeURIComponent(sid)).then(function(r){return r.json()}).then(function(v){
@@ -391,7 +392,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
         $('invia').disabled=false; $('invia').textContent='Invia la richiesta';
         if(!d.ok){ msg(ERR[d.errore]||'Invio non riuscito. Riprova o scrivici su WhatsApp.'); $('msg').scrollIntoView({block:'center'}); return }
         $('passo2').hidden=true; $('fatto').hidden=false;
-        $('fattoTesto').textContent='Grazie! Il codice della tua richiesta è '+d.id+'. Abbiamo bloccato le date per 24 ore: a breve ricevi via email il link di pagamento'+(document.querySelector('input[name=pagamento]:checked').value==='paypal'?' PayPal':'')+' per l\u2019acconto di '+eur(d.acconto)+'. Con il pagamento la prenotazione è confermata.';
+        $('fattoTesto').textContent='Grazie! Abbiamo bloccato le date per 24 ore. '+(d.linkInviato?'Ti abbiamo appena mandato via email':'A breve ricevi via email')+' il link per pagare l\u2019acconto di '+eur(d.acconto)+': con il pagamento la prenotazione è confermata. Codice: '+d.id+'.';
         if(d.stripe) return pagaConStripe(d, body.email);
         if(d.paypal) pagaConPayPal(d);
         $('fatto').scrollIntoView({behavior:'smooth'});

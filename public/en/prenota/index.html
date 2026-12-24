@@ -80,7 +80,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .espGrid .pz{color:var(--brace-2);font-weight:600}
 .ex img{width:120px;height:90px}
 #ppBox{margin-top:18px;max-width:420px}#ppBottoni{background:#fff;padding:14px;border-radius:4px}
-.pag{border:0;padding:0;margin:0;display:flex;gap:22px;flex-wrap:wrap;align-items:center}.pag legend{width:100%;margin-bottom:8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--lino-2)}.pag legend{float:left;width:100%}.pag label{flex-direction:row;gap:10px;align-items:center;font-size:15px;letter-spacing:0;text-transform:none;color:var(--lino);cursor:pointer}.pag input{width:22px;height:22px;min-height:0;padding:0;margin:0;accent-color:var(--brace)}
+.pag{border:0;padding:0;margin:0;display:flex;gap:22px;flex-wrap:wrap;align-items:center}.pag legend{width:100%;margin-bottom:8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--lino-2)}.pag legend{float:left;width:100%}.pag label{flex-direction:row;gap:10px;align-items:center;font-size:15px;letter-spacing:0;text-transform:none;color:var(--lino);cursor:pointer}.pag .dopo{flex-basis:100%;align-items:flex-start}.pag .dopo small{display:block;font-size:13px;color:var(--lino-2);margin-top:2px}.pag input{width:22px;height:22px;min-height:0;padding:0;margin:0;accent-color:var(--brace)}
 .det{font-size:14px;background:none;border:0;color:var(--brace-2);text-decoration:underline;cursor:pointer;padding:6px 0;text-align:left;width:max-content;font-family:inherit}
 #detDlg{border:0;padding:0;width:min(1000px,96vw);height:92vh;max-width:none;max-height:none;background:var(--notte)}
 #detDlg::backdrop{background:rgba(0,0,0,.75)}
@@ -134,7 +134,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     <fieldset class="full pag"><legend>How would you like to pay the deposit?</legend>
       <label><input type="radio" name="pagamento" value="carta" checked> Card, Apple Pay or Google Pay</label>
       <label><input type="radio" name="pagamento" value="paypal"> PayPal</label>
-      <label><input type="radio" name="pagamento" value="revolut"> Link by email (Revolut)</label>
+      <label class="dopo"><input type="radio" name="pagamento" value="dopo"><span>Book now, pay within 24 hours<small>We hold the dates and email you a secure link to pay the deposit by card.</small></span></label>
     </fieldset>
     <div class="full esp">
       <h3>Make more of your stay</h3>
@@ -320,7 +320,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     scelto=a; $('risultati').hidden=true; $('passo2').hidden=false; $('colazione').checked=false;
     $('colPrezzo').textContent='\u20ac9 per person per night: '+eur(stato.colazione)+' for '+stato.ospiti+(stato.ospiti==1?' person':' people')+' and '+stato.notti+(stato.notti==1?' night':' nights');
     var g=stato.cancellazioneGiorni;
-    $('condizioni').textContent='You pay the 30% deposit now by card or PayPal and your booking is confirmed (with Revolut we email you a link and hold the dates for 24 hours); the balance and the local tourist tax are paid on site. Free cancellation until '+(g==1?'1 day':g+' days')+' before arrival, with a refund of the deposit'+(g>1?' (rule for stays in August)':'')+'; after that the deposit is non-refundable.';
+    $('condizioni').textContent='By card or PayPal you pay the 30% deposit now and your booking is confirmed; if you choose to pay later, we hold the dates for 24 hours and email you the link for the deposit. The balance and the local tourist tax are paid on site. Free cancellation until '+(g==1?'1 day':g+' days')+' before arrival, with a refund of the deposit'+(g>1?' (rule for stays in August)':'')+'; after that the deposit is non-refundable.';
     esperienze(); riepilogo();
     $('passo2').scrollIntoView({behavior:'smooth',block:'start'});
   }
@@ -369,9 +369,10 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
   }
   // Ritorno da Stripe.
   (function(){
-    var q=new URLSearchParams(location.search), sid=q.get('pagato'), ann=q.get('annullato');
-    if(!sid && !ann) return;
+    var q=new URLSearchParams(location.search), sid=q.get('pagato'), ann=q.get('annullato'), sca=q.get('scaduto'), err=q.get('linkerrato');
+    if(!sid && !ann && !sca && !err) return;
     $('elenco').hidden=true; $('fatto').hidden=false;
+    if(sca||err){ $('fattoTitolo').textContent='Link no longer valid'; $('fattoTesto').textContent='This payment link has expired or is not valid, and the dates are no longer held. Choose your dates again below, or message us on WhatsApp.'; $('elenco').hidden=false; history.replaceState(null,'',location.pathname); return }
     if(ann){ $('fattoTitolo').textContent='Payment cancelled'; $('fattoTesto').textContent='You have not been charged. We hold the dates of booking '+ann+' for 24 hours: we will email you a payment link, or message us on WhatsApp.'; return }
     $('fattoTitolo').textContent='Checking the payment\u2026'; $('fattoTesto').textContent='';
     fetch('/api/prenota/stripe/verifica?sessione='+encodeURIComponent(sid)).then(function(r){return r.json()}).then(function(v){
@@ -391,7 +392,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
         $('invia').disabled=false; $('invia').textContent='Book now';
         if(!d.ok){ msg(ERR[d.errore]||'Sending failed. Please try again or message us on WhatsApp.'); $('msg').scrollIntoView({block:'center'}); return }
         $('passo2').hidden=true; $('fatto').hidden=false;
-        $('fattoTesto').textContent='Thank you! Your request code is '+d.id+'. We are holding the dates for 24 hours: you will shortly receive by email the'+(document.querySelector('input[name=pagamento]:checked').value==='paypal'?' PayPal':'')+' payment link for the deposit of '+eur(d.acconto)+'. Your booking is confirmed once it is paid.';
+        $('fattoTesto').textContent='Thank you! We are holding the dates for 24 hours. '+(d.linkInviato?'We have just emailed you':'You will shortly receive by email')+' the link to pay the deposit of '+eur(d.acconto)+': your booking is confirmed once it is paid. Code: '+d.id+'.';
         if(d.stripe) return pagaConStripe(d, body.email);
         if(d.paypal) pagaConPayPal(d);
         $('fatto').scrollIntoView({behavior:'smooth'});

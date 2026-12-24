@@ -1,5 +1,5 @@
 /**
- * Li Guira — Prenotazioni dal sito (carta con Stripe, PayPal o link Revolut) + calendario dei portali.
+ * Li Guira — Prenotazioni dal sito (carta con Stripe, PayPal, oppure "paga entro 24 ore" con link automatico) + calendario dei portali.
  *
  * Schede del file:
  *   Prenotazioni  richieste dal sito (una riga ciascuna). Colonna "Azione": Invia link / Conferma / Annulla, anche dal telefono.
@@ -12,7 +12,9 @@
  * Come funziona:
  *   1. L'ospite sceglie date e alloggio su liguira.it e invia la richiesta.
  *      Qui arriva una riga "in attesa" e le date restano bloccate per 24 ore.
- *   2. Ti arriva un'email. Dall'app Revolut (conto Pro) crei un link di pagamento per l'acconto.
+ *      Con "Prenota ora, paga entro 24 ore" l'ospite riceve subito via email il link per pagare con carta:
+ *      se paga, la prenotazione si conferma da sola. Se no, alla scadenza le date tornano libere.
+ *   2. (Solo se il link automatico non è partito) dall'app Revolut (conto Pro) crei un link di pagamento per l'acconto.
  *   3. Nel foglio selezioni la riga → menu "Li Guira" → "Invia link di pagamento" e incolli il link:
  *      l'ospite lo riceve per email, nella sua lingua, e la richiesta resta bloccata altre 48 ore.
  *   4. Quando Revolut ti avvisa del pagamento: riga selezionata → "Conferma (pagato)".
@@ -45,8 +47,9 @@ function doGet(e) {
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
-  if (p.token !== TOKEN || !['richiesta', 'pagato'].includes(p.azione)) return out({ ok: false, errore: 'non autorizzato' });
+  if (p.token !== TOKEN || !['richiesta', 'pagato', 'linkauto'].includes(p.azione)) return out({ ok: false, errore: 'non autorizzato' });
   if (p.azione === 'pagato') return pagato(p);
+  if (p.azione === 'linkauto') return linkAuto(p);
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -68,7 +71,8 @@ function doPost(e) {
     const paypal = p.pagamento === 'paypal';
     const carta = p.pagamento === 'carta';
     const pagaOra = p.pagaOra === 'si'; // paga subito sul sito (PayPal o carta con Stripe)
-    const nomeMetodo = paypal ? 'PayPal' : carta ? 'Carta (Stripe)' : 'Revolut';
+    const auto = p.auto === 'si';       // paga entro 24 ore: il link con carta parte in automatico
+    const nomeMetodo = paypal ? 'PayPal' : carta ? 'Carta (Stripe)' : auto ? 'Carta (link)' : 'Revolut';
     set('Pagamento', nomeMetodo);
     sh.appendRow(riga);
     sh.getRange(sh.getLastRow(), C['Arrivo'], 1, 2).setNumberFormat('@').setValues([[p.arrivo, p.partenza]]);
@@ -85,13 +89,14 @@ function doPost(e) {
         'Esperienze: ' + (p.esperienze || '—'),
         (+p.extraRichiesta ? 'Esperienze da confermare (non nel totale): ' + p.extraRichiesta + ' €' : ''),
         'Totale: ' + p.totale + ' € (prezzo diretto, -10%)  ·  Acconto da chiedere: ' + p.acconto + ' €',
-        'Pagamento preferito: ' + (paypal ? 'PayPal' : 'carta / Revolut'),
+        'Pagamento preferito: ' + (paypal ? 'PayPal' : auto ? 'paga entro 24 ore (link carta automatico)' : 'carta / Revolut'),
         'Cancellazione gratuita fino a ' + p.cancGiorni + (p.cancGiorni == 1 ? ' giorno' : ' giorni') + ' prima dell\'arrivo.',
         '',
         'Ospite: ' + p.nome + ' ' + p.cognome + ' (lingua: ' + p.lingua.toUpperCase() + ')',
         'Email: ' + p.email + '  ·  Telefono: ' + (p.telefono || '—'),
         'Note: ' + (p.note || '—'),
         '',
+        (auto ? 'L\'ospite ha ricevuto in automatico il link per pagare l\'acconto con carta. Se paga entro 24 ore la prenotazione si conferma da sola e ti arriva un\'altra email; altrimenti le date tornano libere. Non devi fare nulla.\n' : '') +
         (pagaOra ? 'L\'ospite sta pagando l\'acconto (' + nomeMetodo + ') direttamente sul sito: se il pagamento va a buon fine la prenotazione si conferma da sola e ti arriva un\'altra email. Se entro qualche ora non arriva, segui i passi qui sotto.\n' : '') + 'Cosa fare:',
         (paypal
           ? '1. App PayPal Business → Richiedi pagamento (o Fattura) → ' + p.acconto + ' € a ' + p.email + ' (descrizione: ' + id + '), poi copia il link.'
@@ -102,7 +107,7 @@ function doPost(e) {
         'Se non puoi accettarla: menu Li Guira → Annulla (libera le date).'
       ].join('\n')
     });
-    if (!pagaOra) mailOspite(p.email, p.lingua, 'ricevuta', { id: id, alloggio: p.nomeAlloggio, arrivo: p.arrivo, partenza: p.partenza, totale: p.totale, acconto: p.acconto, nome: p.nome, colazione: +p.colazione, canc: +p.cancGiorni, esperienze: p.esperienze || '', pagamento: paypal ? 'PayPal' : 'Revolut' });
+    if (!pagaOra && !auto) mailOspite(p.email, p.lingua, 'ricevuta', { id: id, alloggio: p.nomeAlloggio, arrivo: p.arrivo, partenza: p.partenza, totale: p.totale, acconto: p.acconto, nome: p.nome, colazione: +p.colazione, canc: +p.cancGiorni, esperienze: p.esperienze || '', pagamento: paypal ? 'PayPal' : 'Revolut' });
     return out({ ok: true, id: id });
   } finally {
     lock.releaseLock();
@@ -152,6 +157,18 @@ function pagato(p) {
   }
 }
 
+// Il sito ha creato il link di pagamento con carta: lo mandiamo subito all'ospite (date bloccate 24 ore).
+function linkAuto(p) {
+  const sh = foglio(), v = sh.getDataRange().getValues();
+  const i = v.findIndex((row, k) => k > 0 && row[C['ID'] - 1] === p.id);
+  if (i < 1 || !/^https:\/\/\S+$/.test(p.link || '')) return out({ ok: false, errore: 'non trovata' });
+  const r = leggi(v[i], i + 1);
+  sh.getRange(r.n, C['Link pagamento']).setValue(p.link);
+  sh.getRange(r.n, C['Stato']).setValue('link inviato');
+  mailOspite(r.email, r.lingua, 'link', Object.assign({}, r, { link: p.link, pagamento: 'Carta', ore: 24 }));
+  return out({ ok: true });
+}
+
 function menuLink() {
   const r = rigaSelezionata(); if (!r) return;
   const ui = SpreadsheetApp.getUi();
@@ -187,7 +204,7 @@ function inviaLink(r, link) {
   sh.getRange(r.n, C['Link pagamento']).setValue(link);
   sh.getRange(r.n, C['Stato']).setValue('link inviato');
   sh.getRange(r.n, C['Blocco fino al']).setValue(new Date(Date.now() + 48 * 3600e3));
-  mailOspite(r.email, r.lingua, 'link', Object.assign({}, r, { link: link }));
+  mailOspite(r.email, r.lingua, 'link', Object.assign({}, r, { link: link, ore: 48 }));
 }
 function conferma(r) {
   const sh = foglio();
@@ -523,7 +540,7 @@ const TESTI = {
     ricevuta: ['Abbiamo ricevuto la tua richiesta {id}',
       'Ciao {nome},\n\ngrazie! Abbiamo ricevuto la tua richiesta per {alloggio}, dal {arrivo} al {partenza}.\nTotale: {totale} €{colTxt}.\n{cancTxt}{espTxt}\n\nEntro 24 ore ti mandiamo un link di pagamento sicuro ({pagamento}) per l\'acconto di {acconto} €: con il pagamento la prenotazione è confermata.\n\nA presto,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
     link: ['Link di pagamento per la tua prenotazione {id}',
-      'Ciao {nome},\n\necco il link per pagare l\'acconto di {acconto} € per {alloggio}, dal {arrivo} al {partenza}:\n\n{link}\n\n{comePagare} Teniamo le date per te per 48 ore.\n\nA presto,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
+      'Ciao {nome},\n\necco il link per pagare l\'acconto di {acconto} € per {alloggio}, dal {arrivo} al {partenza}:\n\n{link}\n\n{comePagare} Teniamo le date per te per {ore} ore.\n\nA presto,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
     confermata: ['Prenotazione confermata {id}',
       'Ciao {nome},\n\nabbiamo ricevuto il pagamento: la tua prenotazione per {alloggio}, dal {arrivo} al {partenza}, è confermata.\nCheck-in dalle 15:00, check-out entro le 10:00. Il saldo e la tassa di soggiorno si pagano in struttura.\n{cancTxt}{espTxt}\n\nTi aspettiamo!\nLi Guira · Contrada Cannavali, 84075 Stio (SA)\nWhatsApp +39 320 146 4485'],
   },
@@ -531,7 +548,7 @@ const TESTI = {
     ricevuta: ['We received your request {id}',
       'Hi {nome},\n\nthank you! We received your request for {alloggio}, from {arrivo} to {partenza}.\nTotal: €{totale}{colTxt}.\n{cancTxt}{espTxt}\n\nWithin 24 hours we will send you a secure payment link ({pagamento}) for the €{acconto} deposit: once paid, your booking is confirmed.\n\nSee you soon,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
     link: ['Payment link for your booking {id}',
-      'Hi {nome},\n\nhere is the link to pay the €{acconto} deposit for {alloggio}, from {arrivo} to {partenza}:\n\n{link}\n\n{comePagare} We hold the dates for you for 48 hours.\n\nSee you soon,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
+      'Hi {nome},\n\nhere is the link to pay the €{acconto} deposit for {alloggio}, from {arrivo} to {partenza}:\n\n{link}\n\n{comePagare} We hold the dates for you for {ore} hours.\n\nSee you soon,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
     confermata: ['Booking confirmed {id}',
       'Hi {nome},\n\nwe received your payment: your booking for {alloggio}, from {arrivo} to {partenza}, is confirmed.\nCheck-in from 3 pm, check-out by 10 am. The balance and the tourist tax are paid on site.\n{cancTxt}{espTxt}\n\nWe look forward to welcoming you!\nLi Guira · Contrada Cannavali, 84075 Stio (SA), Italy\nWhatsApp +39 320 146 4485'],
   },
@@ -539,22 +556,22 @@ const TESTI = {
     ricevuta: ['Wir haben Ihre Anfrage {id} erhalten',
       'Hallo {nome},\n\nvielen Dank! Wir haben Ihre Anfrage für {alloggio} vom {arrivo} bis {partenza} erhalten.\nGesamtpreis: {totale} €{colTxt}.\n{cancTxt}{espTxt}\n\nInnerhalb von 24 Stunden senden wir Ihnen einen sicheren Zahlungslink ({pagamento}) für die Anzahlung von {acconto} €. Mit der Zahlung ist Ihre Buchung bestätigt.\n\nBis bald,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
     link: ['Zahlungslink für Ihre Buchung {id}',
-      'Hallo {nome},\n\nhier ist der Link für die Anzahlung von {acconto} € für {alloggio} vom {arrivo} bis {partenza}:\n\n{link}\n\n{comePagare} Wir halten die Daten 48 Stunden für Sie frei.\n\nBis bald,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
+      'Hallo {nome},\n\nhier ist der Link für die Anzahlung von {acconto} € für {alloggio} vom {arrivo} bis {partenza}:\n\n{link}\n\n{comePagare} Wir halten die Daten {ore} Stunden für Sie frei.\n\nBis bald,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
     confermata: ['Buchung bestätigt {id}',
       'Hallo {nome},\n\nwir haben Ihre Zahlung erhalten: Ihre Buchung für {alloggio} vom {arrivo} bis {partenza} ist bestätigt.\nCheck-in ab 15 Uhr, Check-out bis 10 Uhr. Restbetrag und Kurtaxe zahlen Sie vor Ort.\n{cancTxt}{espTxt}\n\nWir freuen uns auf Sie!\nLi Guira · Contrada Cannavali, 84075 Stio (SA), Italien\nWhatsApp +39 320 146 4485'],
   },
 };
 
 const EXTRA = {
-  it: { paypal: 'Puoi pagare con il tuo conto PayPal o con carta, anche senza conto.', revolut: 'Puoi pagare con carta o Revolut Pay.', esp: 'Esperienze', col: ' (colazione inclusa, {colazione} €)', canc: n => 'Cancellazione gratuita fino a ' + (n == 1 ? '1 giorno' : n + ' giorni') + ' prima dell\'arrivo: in quel caso ti restituiamo l\'acconto. Dopo, l\'acconto non è rimborsabile.' },
-  en: { paypal: 'You can pay with your PayPal account or by card, even without an account.', revolut: 'You can pay by card or Revolut Pay.', esp: 'Experiences', col: ' (breakfast included, €{colazione})', canc: n => 'Free cancellation up to ' + (n == 1 ? '1 day' : n + ' days') + ' before arrival, with the deposit refunded. After that, the deposit is non-refundable.' },
-  de: { paypal: 'Sie können mit Ihrem PayPal-Konto oder per Karte zahlen, auch ohne Konto.', revolut: 'Sie können per Karte oder Revolut Pay zahlen.', esp: 'Erlebnisse', col: ' (inkl. Frühstück, {colazione} €)', canc: n => 'Kostenlose Stornierung bis ' + (n == 1 ? '1 Tag' : n + ' Tage') + ' vor Anreise, mit Rückerstattung der Anzahlung. Danach ist die Anzahlung nicht erstattbar.' },
+  it: { paypal: 'Puoi pagare con il tuo conto PayPal o con carta, anche senza conto.', revolut: 'Puoi pagare con carta o Revolut Pay.', carta: 'Puoi pagare con carta, Apple Pay o Google Pay su una pagina sicura.', esp: 'Esperienze', col: ' (colazione inclusa, {colazione} €)', canc: n => 'Cancellazione gratuita fino a ' + (n == 1 ? '1 giorno' : n + ' giorni') + ' prima dell\'arrivo: in quel caso ti restituiamo l\'acconto. Dopo, l\'acconto non è rimborsabile.' },
+  en: { paypal: 'You can pay with your PayPal account or by card, even without an account.', revolut: 'You can pay by card or Revolut Pay.', carta: 'You can pay by card, Apple Pay or Google Pay on a secure page.', esp: 'Experiences', col: ' (breakfast included, €{colazione})', canc: n => 'Free cancellation up to ' + (n == 1 ? '1 day' : n + ' days') + ' before arrival, with the deposit refunded. After that, the deposit is non-refundable.' },
+  de: { paypal: 'Sie können mit Ihrem PayPal-Konto oder per Karte zahlen, auch ohne Konto.', revolut: 'Sie können per Karte oder Revolut Pay zahlen.', carta: 'Sie können auf einer sicheren Seite per Karte, Apple Pay oder Google Pay zahlen.', esp: 'Erlebnisse', col: ' (inkl. Frühstück, {colazione} €)', canc: n => 'Kostenlose Stornierung bis ' + (n == 1 ? '1 Tag' : n + ' Tage') + ' vor Anreise, mit Rückerstattung der Anzahlung. Danach ist die Anzahlung nicht erstattbar.' },
 };
 
 function mailOspite(email, lingua, tipo, d) {
   const T = (TESTI[lingua] || TESTI.it)[tipo], X = EXTRA[lingua] || EXTRA.it;
   const dati = Object.assign({}, d, { alloggio: d.alloggio && d.nomeAlloggio ? d.nomeAlloggio : d.alloggio, arrivo: it(d.arrivo), partenza: it(d.partenza),
-    colTxt: d.colazione ? X.col.replace('{colazione}', d.colazione) : '', comePagare: d.pagamento === 'PayPal' ? X.paypal : X.revolut, cancTxt: X.canc(d.canc || 1), espTxt: d.esperienze ? '\n\n' + X.esp + ': ' + d.esperienze : '' });
+    colTxt: d.colazione ? X.col.replace('{colazione}', d.colazione) : '', comePagare: d.pagamento === 'PayPal' ? X.paypal : d.pagamento === 'Carta' ? X.carta : X.revolut, ore: d.ore || 48, cancTxt: X.canc(d.canc || 1), espTxt: d.esperienze ? '\n\n' + X.esp + ': ' + d.esperienze : '' });
   const f = s => s.replace(/\{(\w+)\}/g, (_, k) => dati[k] != null ? dati[k] : '');
   invia({ to: email, replyTo: DESTINATARIO, name: 'Li Guira', subject: f(T[0]), body: f(T[1]) });
 }

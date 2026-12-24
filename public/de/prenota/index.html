@@ -80,7 +80,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .espGrid .pz{color:var(--brace-2);font-weight:600}
 .ex img{width:120px;height:90px}
 #ppBox{margin-top:18px;max-width:420px}#ppBottoni{background:#fff;padding:14px;border-radius:4px}
-.pag{border:0;padding:0;margin:0;display:flex;gap:22px;flex-wrap:wrap;align-items:center}.pag legend{width:100%;margin-bottom:8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--lino-2)}.pag legend{float:left;width:100%}.pag label{flex-direction:row;gap:10px;align-items:center;font-size:15px;letter-spacing:0;text-transform:none;color:var(--lino);cursor:pointer}.pag input{width:22px;height:22px;min-height:0;padding:0;margin:0;accent-color:var(--brace)}
+.pag{border:0;padding:0;margin:0;display:flex;gap:22px;flex-wrap:wrap;align-items:center}.pag legend{width:100%;margin-bottom:8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--lino-2)}.pag legend{float:left;width:100%}.pag label{flex-direction:row;gap:10px;align-items:center;font-size:15px;letter-spacing:0;text-transform:none;color:var(--lino);cursor:pointer}.pag .dopo{flex-basis:100%;align-items:flex-start}.pag .dopo small{display:block;font-size:13px;color:var(--lino-2);margin-top:2px}.pag input{width:22px;height:22px;min-height:0;padding:0;margin:0;accent-color:var(--brace)}
 .det{font-size:14px;background:none;border:0;color:var(--brace-2);text-decoration:underline;cursor:pointer;padding:6px 0;text-align:left;width:max-content;font-family:inherit}
 #detDlg{border:0;padding:0;width:min(1000px,96vw);height:92vh;max-width:none;max-height:none;background:var(--notte)}
 #detDlg::backdrop{background:rgba(0,0,0,.75)}
@@ -134,7 +134,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     <fieldset class="full pag"><legend>Wie möchten Sie die Anzahlung bezahlen?</legend>
       <label><input type="radio" name="pagamento" value="carta" checked> Karte, Apple Pay oder Google Pay</label>
       <label><input type="radio" name="pagamento" value="paypal"> PayPal</label>
-      <label><input type="radio" name="pagamento" value="revolut"> Link per E-Mail (Revolut)</label>
+      <label class="dopo"><input type="radio" name="pagamento" value="dopo"><span>Jetzt buchen, innerhalb von 24 Stunden bezahlen<small>Wir halten die Daten frei und senden Ihnen per E-Mail einen sicheren Link, um die Anzahlung per Karte zu bezahlen.</small></span></label>
     </fieldset>
     <div class="full esp">
       <h3>Mehr aus Ihrem Aufenthalt machen</h3>
@@ -320,7 +320,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     scelto=a; $('risultati').hidden=true; $('passo2').hidden=false; $('colazione').checked=false;
     $('colPrezzo').textContent='9 \u20ac pro Person und Nacht: '+eur(stato.colazione)+' für '+stato.ospiti+(stato.ospiti==1?' Person':' Personen')+' und '+stato.notti+(stato.notti==1?' Nacht':' Nächte');
     var g=stato.cancellazioneGiorni;
-    $('condizioni').textContent='Sie zahlen jetzt die Anzahlung von 30 % per Karte oder PayPal, und Ihre Buchung ist bestätigt (bei Revolut senden wir Ihnen einen Link per E-Mail und halten die Daten 24 Stunden frei); der Restbetrag und die Kurtaxe werden vor Ort bezahlt. Kostenlose Stornierung bis '+(g==1?'1 Tag':g+' Tage')+' vor der Anreise, mit Rückerstattung der Anzahlung'+(g>1?' (Regel für Aufenthalte im August)':'')+'; danach ist die Anzahlung nicht erstattungsfähig.';
+    $('condizioni').textContent='Per Karte oder PayPal zahlen Sie die Anzahlung von 30 % sofort, und Ihre Buchung ist bestätigt; wenn Sie später zahlen möchten, halten wir die Daten 24 Stunden frei und senden Ihnen den Link für die Anzahlung per E-Mail. Der Restbetrag und die Kurtaxe werden vor Ort bezahlt. Kostenlose Stornierung bis '+(g==1?'1 Tag':g+' Tage')+' vor der Anreise, mit Rückerstattung der Anzahlung'+(g>1?' (Regel für Aufenthalte im August)':'')+'; danach ist die Anzahlung nicht erstattungsfähig.';
     esperienze(); riepilogo();
     $('passo2').scrollIntoView({behavior:'smooth',block:'start'});
   }
@@ -369,9 +369,10 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
   }
   // Ritorno da Stripe.
   (function(){
-    var q=new URLSearchParams(location.search), sid=q.get('pagato'), ann=q.get('annullato');
-    if(!sid && !ann) return;
+    var q=new URLSearchParams(location.search), sid=q.get('pagato'), ann=q.get('annullato'), sca=q.get('scaduto'), err=q.get('linkerrato');
+    if(!sid && !ann && !sca && !err) return;
     $('elenco').hidden=true; $('fatto').hidden=false;
+    if(sca||err){ $('fattoTitolo').textContent='Link nicht mehr gültig'; $('fattoTesto').textContent='Dieser Zahlungslink ist abgelaufen oder ungültig, und die Daten sind nicht mehr reserviert. Wählen Sie unten erneut Ihre Daten oder schreiben Sie uns per WhatsApp.'; $('elenco').hidden=false; history.replaceState(null,'',location.pathname); return }
     if(ann){ $('fattoTitolo').textContent='Zahlung abgebrochen'; $('fattoTesto').textContent='Es wurde nichts abgebucht. Wir halten die Daten der Buchung '+ann+' 24 Stunden frei: Wir senden Ihnen einen Zahlungslink per E-Mail, oder schreiben Sie uns per WhatsApp.'; return }
     $('fattoTitolo').textContent='Zahlung wird geprüft\u2026'; $('fattoTesto').textContent='';
     fetch('/api/prenota/stripe/verifica?sessione='+encodeURIComponent(sid)).then(function(r){return r.json()}).then(function(v){
@@ -391,7 +392,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
         $('invia').disabled=false; $('invia').textContent='Jetzt buchen';
         if(!d.ok){ msg(ERR[d.errore]||'Senden fehlgeschlagen. Bitte versuchen Sie es erneut oder schreiben Sie uns per WhatsApp.'); $('msg').scrollIntoView({block:'center'}); return }
         $('passo2').hidden=true; $('fatto').hidden=false;
-        $('fattoTesto').textContent='Vielen Dank! Ihr Anfragecode ist '+d.id+'. Wir halten die Daten 24 Stunden frei: Sie erhalten in Kürze per E-Mail den'+(document.querySelector('input[name=pagamento]:checked').value==='paypal'?' PayPal-':'')+'Zahlungslink für die Anzahlung von '+eur(d.acconto)+'. Mit der Zahlung ist Ihre Buchung bestätigt.';
+        $('fattoTesto').textContent='Vielen Dank! Wir halten die Daten 24 Stunden frei. '+(d.linkInviato?'Wir haben Ihnen soeben per E-Mail':'Sie erhalten in Kürze per E-Mail')+' den Link für die Anzahlung von '+eur(d.acconto)+(d.linkInviato?' gesendet':'')+'. Mit der Zahlung ist Ihre Buchung bestätigt. Code: '+d.id+'.';
         if(d.stripe) return pagaConStripe(d, body.email);
         if(d.paypal) pagaConPayPal(d);
         $('fatto').scrollIntoView({behavior:'smooth'});
