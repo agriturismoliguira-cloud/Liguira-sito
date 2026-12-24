@@ -196,7 +196,8 @@ footer a:hover{color:var(--lino)}
 .serv-grid p{color:var(--cenere);font-size:15px}
 .serv-bar{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:center;margin-top:50px;border-top:1px solid rgba(210,115,58,.45);padding-top:26px}
 .serv-bar img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:2px}.serv-bar h3{font-size:25px;margin-bottom:8px}.serv-bar p{color:var(--cenere);font-size:15px}
-@media(max-width:760px){.serv-bar{grid-template-columns:1fr}}
+.serv-bar+.serv-bar{grid-template-columns:1fr 1.2fr}.serv-bar+.serv-bar img{order:2}
+@media(max-width:760px){.serv-bar{grid-template-columns:1fr}.serv-bar+.serv-bar img{order:0}}
 .foto-larga{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:2px;margin:40px 0 0}.stio .foto-larga{margin:0 0 28px}
 @media(max-width:860px){.serv-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.serv-grid{grid-template-columns:1fr}}
@@ -463,6 +464,7 @@ footer a:hover{color:var(--lino)}
       <div class="rv"><h3>Schnelles WLAN</h3><p>Es ist da, und es ist hervorragend. Aber deswegen kommt man nicht hierher.</p></div>
     </div>
     <div class="serv-bar rv"><img src="../img/bar.jpg" alt="Die Vorratskammer mit Tresen und Getränkekühlschrank" loading="lazy"><div><h3>Vorratskammer und Bar</h3><p>Im Gemeinschaftsbereich gibt es eine Vorratskammer mit Tresen: Wein aus der Gegend, Bier und kalte Getränke, jederzeit für unsere Gäste.</p></div></div>
+    <div class="serv-bar rv"><img src="../img/orto-ospiti.jpg" alt="Der Gemüsegarten mit Gemüse der Saison und den Bergen im Hintergrund" loading="lazy"><div><h3>Der Gemüsegarten für Gäste</h3><p>Im Sommer steht der Gemüsegarten den Gästen offen: Gemüse der Saison und Kräuter zum Selberpflücken, für das Abendessen oder die Brotzeit am Abend.</p></div></div>
   </div>
 </section>
 
