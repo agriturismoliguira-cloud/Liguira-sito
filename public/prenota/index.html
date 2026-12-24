@@ -95,7 +95,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 <section class="hero">
   <div class="eyebrow">Prenotazione diretta</div>
   <h1>Prenota il tuo soggiorno <em>a Li Guira.</em></h1>
-  <p class="lead">Scegli le date e vedi subito cosa è libero. Ti mandiamo un link di pagamento sicuro per l'acconto: con il pagamento la prenotazione è confermata. Aperti dal 3 aprile al 7 novembre.</p>
+  <p class="lead">Scegli le date e vedi subito cosa è libero. Paghi online l'acconto del 30% con carta o PayPal e la prenotazione è subito confermata. Cancellazione gratuita fino al giorno prima dell'arrivo (7 giorni prima ad agosto). Aperti dal 3 aprile al 7 novembre.</p>
   <form class="cerca" id="cerca">
     <label>Arrivo<input type="date" id="arrivo" required></label>
     <label>Partenza<input type="date" id="partenza" required></label>
@@ -316,7 +316,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     scelto=a; $('risultati').hidden=true; $('passo2').hidden=false; $('colazione').checked=false;
     $('colPrezzo').textContent='9 \u20ac a persona a notte: '+eur(stato.colazione)+' per '+stato.ospiti+(stato.ospiti==1?' persona':' persone')+' e '+stato.notti+(stato.notti==1?' notte':' notti');
     var g=stato.cancellazioneGiorni;
-    $('condizioni').textContent='Inviando la richiesta le date restano bloccate per 24 ore. Riceverai via email il link di pagamento (carta, Revolut o PayPal) per l\u2019acconto del 30%; il saldo e la tassa di soggiorno si pagano in struttura. Cancellazione gratuita fino a '+(g==1?'1 giorno':g+' giorni')+' prima dell\u2019arrivo, con rimborso dell\u2019acconto'+(g>1?' (regola per i soggiorni in agosto)':'')+'; dopo, l\u2019acconto non è rimborsabile.';
+    $('condizioni').textContent='Paghi subito l\u2019acconto del 30% con carta o PayPal e la prenotazione \u00e8 confermata (con Revolut ti mandiamo il link via email e le date restano bloccate per 24 ore); il saldo e la tassa di soggiorno si pagano in struttura. Cancellazione gratuita fino a '+(g==1?'1 giorno':g+' giorni')+' prima dell\u2019arrivo, con rimborso dell\u2019acconto'+(g>1?' (regola per i soggiorni in agosto)':'')+'; dopo, l\u2019acconto non è rimborsabile.';
     esperienze(); riepilogo();
     $('passo2').scrollIntoView({behavior:'smooth',block:'start'});
   }
