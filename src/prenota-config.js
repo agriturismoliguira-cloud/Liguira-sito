@@ -61,6 +61,6 @@ export const ESPERIENZE = [
 // Il Client ID è pubblico; il Secret sta solo su Cloudflare (variabile segreta PAYPAL_SECRET).
 // Per passare ai pagamenti veri: ambiente 'live' e Client ID dell'app Live.
 export const PAYPAL = {
-  ambiente: 'sandbox',
-  clientId: 'BAALb_kJf6KEX0_Ab47Xn_wKcLIL9pbWAXRjst3QrnhRH8ZjXqTxLL2-aciBdcmho3Hr3XYLmSXsDi1txU',
+  ambiente: 'live',
+  clientId: 'BAALu9qvSp8QGDsUy2vArPIMDi0H17H8TWnNgYttyhhIWRaq2wUVeBl5huyihBv1NnWcoCOOb1c-hVtci0',
 };
