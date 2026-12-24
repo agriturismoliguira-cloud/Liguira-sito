@@ -10,6 +10,8 @@
 //   PRENOTA_TOKEN       (Secret)  parola segreta uguale a TOKEN nello script
 //   BOOKING_ICAL        (testo)   JSON {"nido":"https://...ics", ...} con i calendari esportati da Booking.com
 //   PAYPAL_SECRET       (Secret)  Secret dell'app PayPal (Client ID e ambiente in prenota-config.js)
+//   STRIPE_SECRET       (Secret)  chiave segreta Stripe (sk_test_... per le prove, sk_live_... per i pagamenti veri)
+//   STRIPE_WEBHOOK      (Secret)  segreto di firma del webhook Stripe (whsec_...), facoltativo ma consigliato
 //
 //   POST /api/prenota/paypal/ordine   {id, acconto, firma}  crea l'ordine PayPal per l'acconto
 //   POST /api/prenota/paypal/cattura  {ordine}              incassa e conferma la prenotazione nel foglio
@@ -129,12 +131,13 @@ async function richiesta(request, env, ctx) {
   if (!libero(a.id, s('arrivo'), s('partenza'), occ)) return json({ errore: 'occupato' }, 409);
 
   const lingua = ['it', 'en', 'de'].includes(s('lingua')) ? s('lingua') : 'it';
+  const metodo = ['paypal', 'carta'].includes(s('pagamento')) ? s('pagamento') : 'revolut';
   const body = new URLSearchParams({
     token: env.PRENOTA_TOKEN, azione: 'richiesta', alloggio: a.id, nomeAlloggio: a.nome,
     arrivo: s('arrivo'), partenza: s('partenza'), notti: String(notti), ospiti: String(ospiti),
     totale: String(totale), acconto: String(Math.round(totale * ACCONTO)), colazione: String(colazione), cancGiorni: String(cancGiorni),
     esperienze: ex.testo, extraFissi: String(ex.fissi), extraRichiesta: String(ex.richiesta),
-    nome: s('nome'), cognome: s('cognome'), email: s('email'), telefono: s('telefono'), note: s('note'), lingua, pagamento: s('pagamento') === 'paypal' ? 'paypal' : 'revolut', pagaOra: s('pagamento') === 'paypal' && env.PAYPAL_SECRET ? 'si' : 'no',
+    nome: s('nome'), cognome: s('cognome'), email: s('email'), telefono: s('telefono'), note: s('note'), lingua, pagamento: metodo, pagaOra: (metodo === 'paypal' && env.PAYPAL_SECRET) || (metodo === 'carta' && env.STRIPE_SECRET) ? 'si' : 'no',
   });
   try {
     const r = await fetch(env.PRENOTA_SCRIPT_URL, { method: 'POST', body, redirect: 'follow' });
@@ -142,9 +145,10 @@ async function richiesta(request, env, ctx) {
     if (!out.ok) return json({ errore: out.errore || 'foglio' }, out.errore === 'occupato' ? 409 : 502);
     const acconto = Math.round(totale * ACCONTO);
     const risp = { ok: true, id: out.id, totale, acconto };
-    if (s('pagamento') === 'paypal' && env.PAYPAL_SECRET) {
+    if (metodo === 'paypal' && env.PAYPAL_SECRET) {
       risp.paypal = { clientId: PAYPAL.clientId, firma: await firma(env, out.id + '|' + acconto) };
     }
+    if (metodo === 'carta' && env.STRIPE_SECRET) risp.stripe = { firma: await firma(env, out.id + '|' + acconto) };
     return json(risp);
   } catch (e) {
     console.error('invio richiesta', e);
@@ -261,11 +265,80 @@ async function ppCattura(request, env) {
   // Il pagamento è avvenuto: segniamo la prenotazione come confermata nel foglio (che manda le email).
   let foglio = false;
   try {
-    const body = new URLSearchParams({ token: env.PRENOTA_TOKEN, azione: 'pagato', id, importo: cap.amount.value, riferimento: 'PayPal ' + cap.id });
-    const f = await fetch(env.PRENOTA_SCRIPT_URL, { method: 'POST', body, redirect: 'follow' });
-    foglio = !!(await f.json()).ok;
+    foglio = await segnaPagato(env, id, cap.amount.value, 'PayPal ' + cap.id, 'PayPal');
   } catch (e) { console.error('foglio pagato', e); }
   return json({ ok: true, id, importo: cap.amount.value, foglio });
+}
+
+// ---------- Stripe (carta, Apple Pay, Google Pay) ----------
+async function stripe(env, path, params, chiave) {
+  const h = { authorization: 'Bearer ' + String(env.STRIPE_SECRET).trim() };
+  if (params) { h['content-type'] = 'application/x-www-form-urlencoded'; if (chiave) h['idempotency-key'] = chiave; }
+  const r = await fetch('https://api.stripe.com/v1/' + path, { method: params ? 'POST' : 'GET', headers: h, body: params ? new URLSearchParams(params) : undefined });
+  const d = await r.json();
+  if (d.error) throw new Error('stripe ' + r.status + ' ' + (d.error.message || d.error.code));
+  return d;
+}
+
+// Crea la pagina di pagamento Stripe per l'acconto (importo protetto dalla firma).
+async function stSessione(request, env) {
+  if (request.method !== 'POST' || !env.STRIPE_SECRET) return json({ errore: 'non configurato' }, 503);
+  let d; try { d = await request.json(); } catch (e) { return json({ errore: 'dati' }, 400); }
+  const id = String(d.id || ''), acconto = parseInt(d.acconto, 10);
+  if (!/^LG\d{6}-\d{4}$/.test(id) || !(acconto > 0) || d.firma !== await firma(env, id + '|' + acconto)) return json({ errore: 'firma' }, 400);
+  const base = new URL(request.url).origin + '/prenota-prova/';
+  const email = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email || '') ? d.email : '';
+  try {
+    const p = {
+      mode: 'payment', locale: 'it', client_reference_id: id, 'metadata[prenotazione]': id,
+      'line_items[0][quantity]': '1', 'line_items[0][price_data][currency]': 'eur',
+      'line_items[0][price_data][unit_amount]': String(acconto * 100),
+      'line_items[0][price_data][product_data][name]': 'Acconto prenotazione ' + id,
+      'line_items[0][price_data][product_data][description]': 'Agriturismo Li Guira, Stio (Cilento)',
+      'payment_intent_data[description]': 'Acconto ' + id + ' - Agriturismo Li Guira',
+      'payment_intent_data[metadata][prenotazione]': id,
+      success_url: base + '?pagato={CHECKOUT_SESSION_ID}', cancel_url: base + '?annullato=' + id,
+    };
+    if (email) p.customer_email = email;
+    const s = await stripe(env, 'checkout/sessions', p, 'ses-' + id + '-' + acconto);
+    return json({ url: s.url });
+  } catch (e) { console.error(String(e.message)); return json({ errore: 'stripe' }, 502); }
+}
+
+// Segna pagata la prenotazione nel foglio (il foglio ignora i doppioni).
+async function segnaPagato(env, id, importo, riferimento, metodo) {
+  const body = new URLSearchParams({ token: env.PRENOTA_TOKEN, azione: 'pagato', id, importo, riferimento, metodo });
+  const f = await fetch(env.PRENOTA_SCRIPT_URL, { method: 'POST', body, redirect: 'follow' });
+  return !!(await f.json()).ok;
+}
+
+// Ritorno dalla pagina Stripe: verifichiamo il pagamento direttamente con Stripe.
+async function stVerifica(url, env) {
+  const sid = url.searchParams.get('sessione') || '';
+  if (!env.STRIPE_SECRET || !/^cs_(test|live)_[A-Za-z0-9]+$/.test(sid)) return json({ errore: 'dati' }, 400);
+  try {
+    const s = await stripe(env, 'checkout/sessions/' + sid);
+    if (s.payment_status !== 'paid') return json({ ok: false, stato: s.status });
+    const importo = (s.amount_total / 100).toFixed(2);
+    const foglio = await segnaPagato(env, s.client_reference_id, importo, 'Stripe ' + s.payment_intent, 'Carta (Stripe)');
+    return json({ ok: true, id: s.client_reference_id, importo, foglio });
+  } catch (e) { console.error(String(e.message)); return json({ errore: 'stripe' }, 502); }
+}
+
+// Webhook Stripe: conferma anche se l'ospite chiude la pagina subito dopo aver pagato.
+async function stWebhook(request, env) {
+  if (!env.STRIPE_WEBHOOK) return new Response('non configurato', { status: 503 });
+  const testo = await request.text(), sig = request.headers.get('stripe-signature') || '';
+  const t = (/(?:^|,)t=(\d+)/.exec(sig) || [])[1], v1 = [...sig.matchAll(/v1=([0-9a-f]+)/g)].map(m => m[1]);
+  if (!t || Math.abs(Date.now() / 1000 - t) > 600) return new Response('firma', { status: 400 });
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(String(env.STRIPE_WEBHOOK).trim()), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const atteso = [...new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(t + '.' + testo)))].map(b => b.toString(16).padStart(2, '0')).join('');
+  if (!v1.includes(atteso)) return new Response('firma', { status: 400 });
+  const ev = JSON.parse(testo), s = ev.data && ev.data.object;
+  if ((ev.type === 'checkout.session.completed' || ev.type === 'checkout.session.async_payment_succeeded') && s.payment_status === 'paid' && s.client_reference_id) {
+    await segnaPagato(env, s.client_reference_id, (s.amount_total / 100).toFixed(2), 'Stripe ' + s.payment_intent, 'Carta (Stripe)');
+  }
+  return new Response('ok');
 }
 
 export async function handlePrenota(request, env, ctx) {
@@ -275,6 +348,9 @@ export async function handlePrenota(request, env, ctx) {
   if (url.pathname === '/api/prenota/richiesta') return richiesta(request, env, ctx);
   if (url.pathname === '/api/prenota/paypal/ordine') return ppOrdine(request, env);
   if (url.pathname === '/api/prenota/paypal/cattura') return ppCattura(request, env);
+  if (url.pathname === '/api/prenota/stripe/sessione') return stSessione(request, env);
+  if (url.pathname === '/api/prenota/stripe/verifica') return stVerifica(url, env);
+  if (url.pathname === '/api/prenota/stripe/webhook') return stWebhook(request, env);
   const m = /^\/ical\/([a-z]+)\.ics$/.exec(url.pathname);
   if (m) return ical(m[1], env);
   return json({ errore: 'non trovato' }, 404);

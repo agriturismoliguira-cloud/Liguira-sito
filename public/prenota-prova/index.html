@@ -130,8 +130,9 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     <img class="full" src="/img/colazione-vassoio.jpg" alt="Il vassoio della colazione" style="width:100%;max-height:220px;object-fit:cover">
     <label class="full chk"><span><input type="checkbox" name="colazione" id="colazione"> Aggiungi la colazione con prodotti dell'azienda e del territorio</span><small id="colPrezzo"></small></label>
     <fieldset class="full pag"><legend>Come preferisci pagare l'acconto?</legend>
-      <label><input type="radio" name="pagamento" value="paypal" checked> Subito, con PayPal o carta</label>
-      <label><input type="radio" name="pagamento" value="revolut"> Con un link via email (carta o Revolut)</label>
+      <label><input type="radio" name="pagamento" value="carta" checked> Carta, Apple Pay o Google Pay</label>
+      <label><input type="radio" name="pagamento" value="paypal"> PayPal</label>
+      <label><input type="radio" name="pagamento" value="revolut"> Link via email (Revolut)</label>
     </fieldset>
     <div class="full esp">
       <h3>Arricchisci il soggiorno</h3>
@@ -353,6 +354,29 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     document.head.appendChild(s);
   }
 
+  // Carta, Apple Pay, Google Pay: pagina di pagamento sicura di Stripe.
+  function pagaConStripe(d, email){
+    $('passo2').hidden=true; $('fatto').hidden=false;
+    $('fattoTitolo').textContent='Ti portiamo al pagamento\u2026';
+    $('fattoTesto').textContent='Codice prenotazione '+d.id+'. Acconto da pagare: '+eur(d.acconto)+'.';
+    fetch('/api/prenota/stripe/sessione',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:d.id,acconto:d.acconto,firma:d.stripe.firma,email:email})})
+      .then(function(r){return r.json()}).then(function(s){ if(!s.url) throw 0; location.href=s.url })
+      .catch(function(){ $('fattoTitolo').textContent='Richiesta inviata'; $('fattoTesto').textContent='Non siamo riusciti ad aprire il pagamento. Le date restano bloccate per 24 ore: ti mandiamo il link di pagamento via email. Codice: '+d.id+'.' });
+  }
+  // Ritorno da Stripe.
+  (function(){
+    var q=new URLSearchParams(location.search), sid=q.get('pagato'), ann=q.get('annullato');
+    if(!sid && !ann) return;
+    $('elenco').hidden=true; $('fatto').hidden=false;
+    if(ann){ $('fattoTitolo').textContent='Pagamento annullato'; $('fattoTesto').textContent='Nessun addebito. Le date della prenotazione '+ann+' restano bloccate per 24 ore: ti mandiamo un link di pagamento via email, oppure scrivici su WhatsApp.'; return }
+    $('fattoTitolo').textContent='Verifica del pagamento\u2026'; $('fattoTesto').textContent='';
+    fetch('/api/prenota/stripe/verifica?sessione='+encodeURIComponent(sid)).then(function(r){return r.json()}).then(function(v){
+      if(v.ok){ $('fattoTitolo').textContent='Prenotazione confermata'; $('fattoTesto').textContent='Grazie! Abbiamo ricevuto l\u2019acconto di '+eur(+v.importo)+'. La tua prenotazione '+v.id+' è confermata: trovi il riepilogo nella tua email. A presto a Li Guira!' }
+      else { $('fattoTitolo').textContent='Pagamento in verifica'; $('fattoTesto').textContent='Non vediamo ancora il pagamento. Se hai pagato, riceverai la conferma via email a breve; altrimenti scrivici su WhatsApp.' }
+    }).catch(function(){ $('fattoTitolo').textContent='Pagamento in verifica'; $('fattoTesto').textContent='Riceverai la conferma via email a breve.' });
+    history.replaceState(null,'',location.pathname);
+  })();
+
   $('dati').addEventListener('submit',function(e){
     e.preventDefault(); msg('');
     var f=new FormData($('dati')), body={alloggio:scelto.id, arrivo:stato.arrivo, partenza:stato.partenza, ospiti:stato.ospiti, lingua:'it'};
@@ -364,6 +388,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
         if(!d.ok){ msg(ERR[d.errore]||'Invio non riuscito. Riprova o scrivici su WhatsApp.'); $('msg').scrollIntoView({block:'center'}); return }
         $('passo2').hidden=true; $('fatto').hidden=false;
         $('fattoTesto').textContent='Grazie! Il codice della tua richiesta è '+d.id+'. Abbiamo bloccato le date per 24 ore: a breve ricevi via email il link di pagamento'+(document.querySelector('input[name=pagamento]:checked').value==='paypal'?' PayPal':'')+' per l\u2019acconto di '+eur(d.acconto)+'. Con il pagamento la prenotazione è confermata.';
+        if(d.stripe) return pagaConStripe(d, body.email);
         if(d.paypal) pagaConPayPal(d);
         $('fatto').scrollIntoView({behavior:'smooth'});
       }).catch(function(){ $('invia').disabled=false; $('invia').textContent='Invia la richiesta'; msg(ERR.servizio) });

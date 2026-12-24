@@ -57,8 +57,10 @@ function doPost(e) {
     set('Nome', p.nome); set('Cognome', p.cognome); set('Email', p.email); set('Telefono', p.telefono);
     set('Lingua', p.lingua); set('Note', p.note); set('id alloggio', p.alloggio);
     const paypal = p.pagamento === 'paypal';
-    const pagaOra = paypal && p.pagaOra === 'si'; // paga subito sul sito con i pulsanti PayPal
-    set('Pagamento', paypal ? 'PayPal' : 'Revolut');
+    const carta = p.pagamento === 'carta';
+    const pagaOra = p.pagaOra === 'si'; // paga subito sul sito (PayPal o carta con Stripe)
+    const nomeMetodo = paypal ? 'PayPal' : carta ? 'Carta (Stripe)' : 'Revolut';
+    set('Pagamento', nomeMetodo);
     sh.appendRow(riga);
     sh.getRange(sh.getLastRow(), C['Arrivo'], 1, 2).setNumberFormat('@').setValues([[p.arrivo, p.partenza]]);
 
@@ -81,7 +83,7 @@ function doPost(e) {
         'Email: ' + p.email + '  ·  Telefono: ' + (p.telefono || '—'),
         'Note: ' + (p.note || '—'),
         '',
-        (pagaOra ? 'L\'ospite sta pagando l\'acconto con PayPal direttamente sul sito: se il pagamento va a buon fine la prenotazione si conferma da sola e ti arriva un\'altra email. Se entro qualche ora non arriva, segui i passi qui sotto.\n' : '') + 'Cosa fare:',
+        (pagaOra ? 'L\'ospite sta pagando l\'acconto (' + nomeMetodo + ') direttamente sul sito: se il pagamento va a buon fine la prenotazione si conferma da sola e ti arriva un\'altra email. Se entro qualche ora non arriva, segui i passi qui sotto.\n' : '') + 'Cosa fare:',
         (paypal
           ? '1. App PayPal Business → Richiedi pagamento (o Fattura) → ' + p.acconto + ' € a ' + p.email + ' (descrizione: ' + id + '), poi copia il link.'
           : '1. App Revolut → conto Pro → Richiedi pagamento / Link di pagamento → ' + p.acconto + ' € (descrizione: ' + id + ').'),
@@ -108,7 +110,7 @@ function onOpen() {
     .addToUi();
 }
 
-// Pagamento PayPal completato sul sito: conferma la riga e manda le email (una volta sola).
+// Pagamento completato sul sito (PayPal o Stripe): conferma la riga e manda le email (una volta sola).
 function pagato(p) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -120,17 +122,17 @@ function pagato(p) {
     if (r.stato === 'confermata') return out({ ok: true, gia: true });
     if (r.stato === 'annullata') {
       invia({ to: DESTINATARIO, subject: 'ATTENZIONE ' + r.id + ': pagata una prenotazione annullata',
-        body: 'La riga ' + r.id + ' era annullata ma l\'ospite ' + r.nome + ' (' + r.email + ') ha pagato ' + p.importo + ' € con PayPal (' + p.riferimento + ').\nControlla la disponibilità: se le date sono libere rimetti la riga in attesa e confermala dal menu, altrimenti rimborsa da PayPal.' });
+        body: 'La riga ' + r.id + ' era annullata ma l\'ospite ' + r.nome + ' (' + r.email + ') ha pagato ' + p.importo + ' € (' + p.riferimento + ').\nControlla la disponibilità: se le date sono libere rimetti la riga in attesa e confermala dal menu, altrimenti rimborsa dall\'app (PayPal o Stripe).' });
       return out({ ok: true, annullata: true });
     }
     sh.getRange(r.n, C['Stato']).setValue('confermata');
     sh.getRange(r.n, C['Blocco fino al']).setValue('');
     sh.getRange(r.n, C['Link pagamento']).setValue(p.riferimento + ' · ' + p.importo + ' €');
-    sh.getRange(r.n, C['Pagamento']).setValue('PayPal');
+    sh.getRange(r.n, C['Pagamento']).setValue(p.metodo || 'PayPal');
     mailOspite(r.email, r.lingua, 'confermata', r);
     invia({ to: DESTINATARIO, replyTo: r.email,
       subject: 'Pagata e confermata ' + r.id + ': ' + r.nomeAlloggio + ', ' + it(r.arrivo) + ' → ' + it(r.partenza),
-      body: 'L\'ospite ' + r.nome + ' (' + r.email + ') ha pagato l\'acconto di ' + p.importo + ' € con PayPal sul sito (' + p.riferimento + ').\n\n' +
+      body: 'L\'ospite ' + r.nome + ' (' + r.email + ') ha pagato l\'acconto di ' + p.importo + ' € sul sito (' + p.riferimento + ').\n\n' +
             'La prenotazione è confermata nel foglio e l\'ospite ha ricevuto la conferma. Non devi fare nulla.' });
     return out({ ok: true });
   } finally {
