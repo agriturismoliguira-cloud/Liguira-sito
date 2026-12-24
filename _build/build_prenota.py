@@ -64,6 +64,7 @@ T = [
 ('<h2>I tuoi dati</h2>', '<h2>Your details</h2>', '<h2>Ihre Daten</h2>'),
 ('<label>Nome<input name="nome"', '<label>First name<input name="nome"', '<label>Vorname<input name="nome"'),
 ('<label>Cognome<input name="cognome"', '<label>Last name<input name="cognome"', '<label>Nachname<input name="cognome"'),
+('<label>Email<input name="email"', '<label>Email<input name="email"', '<label>E-Mail<input name="email"'),
 ('<label>Telefono / WhatsApp<input', '<label>Phone / WhatsApp<input', '<label>Telefon / WhatsApp<input'),
 ('alt="Il vassoio della colazione"', 'alt="The breakfast tray"', 'alt="Das Frühstückstablett"'),
 ("> Aggiungi la colazione con prodotti dell'azienda e del territorio</span>", "> Add breakfast with produce from our farm and the area</span>", "> Frühstück mit Produkten vom Hof und aus der Region hinzufügen</span>"),
