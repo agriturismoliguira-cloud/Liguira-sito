@@ -178,7 +178,9 @@ function calcolaEsperienze(sel, ospiti, notti) {
 
 // Calendario .ics per Booking.com: solo le prenotazioni del sito (in attesa e confermate).
 // La Quercia esporta anche Nido e Ulivo, e viceversa, così Booking chiude le camere giuste.
-async function ical(id, env) {
+// ?per=booking → esclude le prenotazioni arrivate da Booking (che le ha già); ?per=airbnb idem per Airbnb.
+// Senza parametro: solo le prenotazioni dirette del sito.
+async function ical(id, env, per) {
   if (!ALLOGGI.some(a => a.id === id)) return new Response('Not found', { status: 404 });
   let occ = [];
   if (env.PRENOTA_SCRIPT_URL && env.PRENOTA_TOKEN) {
@@ -188,10 +190,11 @@ async function ical(id, env) {
   const coinvolti = [id].concat(COLLEGATI[id] || []);
   const ymd = s => s.replace(/-/g, '');
   const now = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
-  const ev = occ.filter(p => coinvolti.includes(p.alloggio)).map((p, i) => [
-    'BEGIN:VEVENT', `UID:liguira-${p.id || i}-${id}@liguira.it`, `DTSTAMP:${now}`,
+  const tieni = p => { const f = p.fonte || 'sito'; return f === 'sito' || (per === 'booking' && f === 'airbnb') || (per === 'airbnb' && f === 'booking'); };
+  const ev = occ.filter(p => coinvolti.includes(p.alloggio) && tieni(p)).map((p, i) => [
+    'BEGIN:VEVENT', `UID:liguira-${String(p.id || i).replace(/[^A-Za-z0-9-]/g, '')}-${id}@liguira.it`, `DTSTAMP:${now}`,
     `DTSTART;VALUE=DATE:${ymd(p.arrivo)}`, `DTEND;VALUE=DATE:${ymd(p.partenza)}`,
-    'SUMMARY:Prenotazione diretta liguira.it', 'END:VEVENT'].join('\r\n'));
+    (p.fonte && p.fonte !== 'sito' ? 'SUMMARY:Prenotato (' + p.fonte + ')' : 'SUMMARY:Prenotazione diretta liguira.it'), 'END:VEVENT'].join('\r\n'));
   const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Li Guira//Prenotazioni//IT', 'CALSCALE:GREGORIAN']
     .concat(ev, ['END:VCALENDAR']).join('\r\n') + '\r\n';
   return new Response(body, { headers: { 'content-type': 'text/calendar; charset=utf-8', 'cache-control': 'no-store' } });
@@ -352,6 +355,6 @@ export async function handlePrenota(request, env, ctx) {
   if (url.pathname === '/api/prenota/stripe/verifica') return stVerifica(url, env);
   if (url.pathname === '/api/prenota/stripe/webhook') return stWebhook(request, env);
   const m = /^\/ical\/([a-z]+)\.ics$/.exec(url.pathname);
-  if (m) return ical(m[1], env);
+  if (m) return ical(m[1], env, url.searchParams.get('per'));
   return json({ errore: 'non trovato' }, 404);
 }
