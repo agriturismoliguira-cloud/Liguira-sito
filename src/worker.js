@@ -78,6 +78,9 @@ export default {
     const key = path.endsWith('/') ? path : path + '/';
     if (REDIRECTS[key]) return Response.redirect('https://' + CANONICAL + REDIRECTS[key], 301);
 
+    // /prenota, /en/prenota, /alloggi… senza slash finale → stessa pagina con lo slash (altrimenti finirebbero a WordPress).
+    if (NEW_PREFIX.includes(path + '/')) return Response.redirect('https://' + CANONICAL + path + '/' + url.search, 301);
+
     const wpQuery = [...url.searchParams.keys()].some(k => !TRACKING.test(k));
     const isNew = (NEW_EXACT.has(path) && !(path === '/' && wpQuery)) || NEW_PREFIX.some(p => path.startsWith(p));
     if (isNew) return env.ASSETS.fetch(request);
