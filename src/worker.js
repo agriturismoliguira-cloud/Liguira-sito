@@ -31,7 +31,6 @@ const REDIRECTS = {
   '/en/contact/': '/en/#contatti',
   '/home-2/esperienze/': '/#esperienze',
   '/prenota-prova/': '/prenota/',
-  '/hotelier-appartamenti/': '/prenota/',
   '/de/erlebnisse/': '/de/#esperienze',
   '/de/unterkunfte/': '/de/#alloggi',
   '/de/olivenhof-cilento/': '/de/#storia',
@@ -68,6 +67,10 @@ export default {
       const l = al === 'it' ? 'it' : al === 'de' ? 'de' : 'en';
       return Response.redirect('https://' + CANONICAL + '/adotta/' + l + '/' + url.search, 302);
     }
+
+    // Vecchie pagine di prenotazione Hotelier (in tutte le lingue) → nuova pagina di prenotazione.
+    const hot = path.match(/^\/(?:(en|de)\/)?hotelier[^/]*(?:\/|$)/i);
+    if (hot) return Response.redirect('https://' + CANONICAL + (hot[1] ? '/' + hot[1].toLowerCase() : '') + '/prenota/', 301);
 
     const key = path.endsWith('/') ? path : path + '/';
     if (REDIRECTS[key]) return Response.redirect('https://' + CANONICAL + REDIRECTS[key], 301);
