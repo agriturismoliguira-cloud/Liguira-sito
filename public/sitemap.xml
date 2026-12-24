@@ -9,11 +9,46 @@
   <url><loc>https://liguira.it/adotta/it/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://liguira.it/adotta/en/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://liguira.it/adotta/de/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://liguira.it/prenota/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://liguira.it/alloggi/casale/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://liguira.it/alloggi/nido/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://liguira.it/alloggi/ulivo/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://liguira.it/alloggi/gardenia/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://liguira.it/alloggi/fienile/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://liguira.it/alloggi/quercia/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://liguira.it/prenota/</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/prenota/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/prenota/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/prenota/"/></url>
+  <url><loc>https://liguira.it/en/prenota/</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/prenota/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/prenota/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/prenota/"/></url>
+  <url><loc>https://liguira.it/de/prenota/</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/prenota/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/prenota/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/prenota/"/></url>
+  <url><loc>https://liguira.it/alloggi/casale/</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/alloggi/casale/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/alloggi/casale/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/alloggi/casale/"/></url>
+  <url><loc>https://liguira.it/en/alloggi/casale/</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/alloggi/casale/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/alloggi/casale/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/alloggi/casale/"/></url>
+  <url><loc>https://liguira.it/de/alloggi/casale/</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/alloggi/casale/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/alloggi/casale/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/alloggi/casale/"/></url>
+  <url><loc>https://liguira.it/alloggi/nido/</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/alloggi/nido/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/alloggi/nido/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/alloggi/nido/"/></url>
+  <url><loc>https://liguira.it/en/alloggi/nido/</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/alloggi/nido/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/alloggi/nido/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/alloggi/nido/"/></url>
+  <url><loc>https://liguira.it/de/alloggi/nido/</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/alloggi/nido/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/alloggi/nido/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/alloggi/nido/"/></url>
+  <url><loc>https://liguira.it/alloggi/ulivo/</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/alloggi/ulivo/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/alloggi/ulivo/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/alloggi/ulivo/"/></url>
+  <url><loc>https://liguira.it/en/alloggi/ulivo/</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/alloggi/ulivo/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/alloggi/ulivo/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/alloggi/ulivo/"/></url>
+  <url><loc>https://liguira.it/de/alloggi/ulivo/</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/alloggi/ulivo/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/alloggi/ulivo/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/alloggi/ulivo/"/></url>
+  <url><loc>https://liguira.it/alloggi/gardenia/</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/alloggi/gardenia/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/alloggi/gardenia/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/alloggi/gardenia/"/></url>
+  <url><loc>https://liguira.it/en/alloggi/gardenia/</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/alloggi/gardenia/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/alloggi/gardenia/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/alloggi/gardenia/"/></url>
+  <url><loc>https://liguira.it/de/alloggi/gardenia/</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/alloggi/gardenia/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/alloggi/gardenia/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/alloggi/gardenia/"/></url>
+  <url><loc>https://liguira.it/alloggi/fienile/</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/alloggi/fienile/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/alloggi/fienile/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/alloggi/fienile/"/></url>
+  <url><loc>https://liguira.it/en/alloggi/fienile/</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/alloggi/fienile/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/alloggi/fienile/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/alloggi/fienile/"/></url>
+  <url><loc>https://liguira.it/de/alloggi/fienile/</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/alloggi/fienile/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/alloggi/fienile/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/alloggi/fienile/"/></url>
+  <url><loc>https://liguira.it/alloggi/quercia/</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/alloggi/quercia/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/alloggi/quercia/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/alloggi/quercia/"/></url>
+  <url><loc>https://liguira.it/en/alloggi/quercia/</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/alloggi/quercia/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/alloggi/quercia/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/alloggi/quercia/"/></url>
+  <url><loc>https://liguira.it/de/alloggi/quercia/</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/alloggi/quercia/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/alloggi/quercia/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/alloggi/quercia/"/></url>
 </urlset>

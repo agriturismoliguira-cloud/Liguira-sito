@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="it">
+<html lang="{{LANG}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>{{NOME}} — Agriturismo Li Guira, Stio (Cilento)</title>
+<link rel="canonical" href="https://liguira.it{{PRE}}/alloggi/{{ID}}/">
+<link rel="alternate" hreflang="it" href="https://liguira.it/alloggi/{{ID}}/"><link rel="alternate" hreflang="en" href="https://liguira.it/en/alloggi/{{ID}}/"><link rel="alternate" hreflang="de" href="https://liguira.it/de/alloggi/{{ID}}/">
+<title>{{NOME}} — Agriturismo Li Guira, Stio (Cilento{{PAESE}})</title>
 <meta name="description" content="{{DESCR}}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +20,7 @@ img{display:block;max-width:100%}
 header{border-bottom:1px solid rgba(236,227,212,.12)}
 header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px;gap:12px;flex-wrap:wrap}
 .logo{font-family:var(--serif);font-size:24px;color:var(--lino);text-decoration:none}
+.hd{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.lingue{display:flex;gap:10px;font-size:13px;letter-spacing:.1em}.lingue a{color:var(--cenere);text-decoration:none}.lingue a[aria-current]{color:var(--brace-2)}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--brace-2)}
 h1{font-family:var(--serif);font-weight:350;font-size:clamp(36px,5vw,56px);line-height:1.08;margin:10px 0 8px}
 h1 em,h2 em{color:var(--brace-2);font-weight:300}
@@ -73,7 +75,7 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="/">Li Guira</a><a href="/#alloggi">← Tutti gli alloggi</a></div></header>
+<header><div class="wrap"><a class="logo" href="{{PRE}}/">Li Guira</a><div class="hd">{{LINGUE}}<a href="{{PRE}}/#alloggi">{{L_TUTTI}}</a></div></div></header>
 
 <main class="wrap">
   <section class="intro">
@@ -82,36 +84,36 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
     <div class="fatti">{{FATTI}}</div>
 
     <div class="gal" id="gal"></div>
-    <div class="thumbs" id="thumbs" aria-label="Altre foto"></div>
+    <div class="thumbs" id="thumbs" aria-label="{{L_ALTRE}}"></div>
   </section>
 
   <section class="cols">
     <div class="testo">
       <h2>{{TITOLO}}</h2>
       {{TESTO}}
-      <h2 style="margin-top:26px">Cosa trovi</h2>
+      <h2 style="margin-top:26px">{{L_COSA}}</h2>
       <ul class="servizi">{{SERVIZI}}
       </ul>
       <p class="nota">{{NOTA}}</p>
     </div>
     <aside class="box">
-      <div class="eyebrow">Prenotazione diretta</div>
-      <div class="p">Sul sito paghi il 10% in meno che sui portali, e l'aperitivo al tramonto è incluso.</div>
-      <a class="btn" id="cta" href="/prenota/?alloggio={{ID}}">Verifica disponibilità</a>
-      <a class="btn btn-ghost solo-sito" href="https://wa.me/393201464485">Scrivici su WhatsApp</a>
+      <div class="eyebrow">{{L_DIRETTA}}</div>
+      <div class="p">{{L_BOX}}</div>
+      <a class="btn" id="cta" href="{{PRE}}/prenota/?alloggio={{ID}}">{{L_VERIFICA}}</a>
+      <a class="btn btn-ghost solo-sito" href="https://wa.me/393201464485">{{L_WA}}</a>
     </aside>
   </section>
 </main>
 
 <footer><div class="wrap">Agriturismo Li Guira · Contrada Cannavali, 84075 Stio (SA) · WhatsApp 320 146 4485</div></footer>
 
-<dialog id="vis" aria-label="Foto: {{NOME_ATTR}}">
+<dialog id="vis" aria-label="{{L_FOTO}}: {{NOME_ATTR}}">
   <figure class="vis">
     <img id="visImg" alt="">
     <figcaption id="visCap"></figcaption>
-    <button class="chiudi" type="button" aria-label="Chiudi">×</button>
-    <button class="prec" type="button" aria-label="Foto precedente">‹</button>
-    <button class="succ" type="button" aria-label="Foto successiva">›</button>
+    <button class="chiudi" type="button" aria-label="{{L_CHIUDI}}">×</button>
+    <button class="prec" type="button" aria-label="{{L_PREC}}">‹</button>
+    <button class="succ" type="button" aria-label="{{L_SUCC}}">›</button>
   </figure>
 </dialog>
 
@@ -124,7 +126,7 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
   var $=function(id){return document.getElementById(id)};
   function bottone(i,cls,src){
     var b=document.createElement('button'); b.type='button'; if(cls) b.className=cls;
-    b.setAttribute('aria-label','Apri foto: '+FOTO[i][1]);
+    b.setAttribute('aria-label','{{L_APRI}}: '+FOTO[i][1]);
     var im=document.createElement('img'); im.src=src; im.alt=FOTO[i][1]; im.loading=i<3?'eager':'lazy'; b.appendChild(im);
     b.onclick=function(){apri(i)}; return b;
   }
@@ -142,7 +144,7 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
   var x0=null; d.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
   d.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) (dx<0?d.querySelector('.succ'):d.querySelector('.prec')).click(); x0=null; });
   if(embed){
-    var c=$('cta'); c.textContent='Scegli questo alloggio';
+    var c=$('cta'); c.textContent='{{L_SCEGLI}}';
     c.onclick=function(e){ e.preventDefault(); parent.postMessage({liguira:'scegli',alloggio:'{{ID}}'}, location.origin); };
   }
 })();

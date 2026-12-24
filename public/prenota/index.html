@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Prenota direttamente il tuo soggiorno a Li Guira, Stio (Cilento): miglior prezzo garantito, 10% di sconto e aperitivo al tramonto incluso.">
 <link rel="canonical" href="https://liguira.it/prenota/">
+<link rel="alternate" hreflang="it" href="https://liguira.it/prenota/"><link rel="alternate" hreflang="en" href="https://liguira.it/en/prenota/"><link rel="alternate" hreflang="de" href="https://liguira.it/de/prenota/">
 <title>Prenota — Agriturismo Li Guira</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,10 +87,11 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 #detDlg iframe{border:0;width:100%;height:100%}
 #detDlg .x{position:absolute;top:10px;right:10px;width:44px;height:44px;background:rgba(22,18,15,.85);color:var(--lino);border:1px solid rgba(236,227,212,.3);font-size:22px;cursor:pointer;z-index:2}
 .card.evid{border-color:var(--brace)}
+.hd{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.lingue{display:flex;gap:10px;font-size:13px;letter-spacing:.1em}.lingue a{color:var(--cenere);text-decoration:none}.lingue a[aria-current]{color:var(--brace-2)}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="/">Li Guira</a><a href="https://wa.me/393201464485">WhatsApp 320 146 4485</a></div></header>
+<header><div class="wrap"><a class="logo" href="/">Li Guira</a><div class="hd"><nav class="lingue"><a href="/prenota/" hreflang="it" aria-current="true">IT</a><a href="/en/prenota/" hreflang="en">EN</a><a href="/de/prenota/" hreflang="de">DE</a></nav><a href="https://wa.me/393201464485">WhatsApp 320 146 4485</a></div></div></header>
 
 <main class="wrap">
 <section class="hero">
@@ -160,6 +162,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 
 <script>
 (function(){
+  var LANG='it', PRE_L='', ESPT={}, UNITA={};
+  function tE(e){var x=ESPT[e.id]; if(x){e.nome=x[0]; e.desc=x[1]} if(UNITA[e.unita]) e.unita=UNITA[e.unita]; return e}
   var FOTO = {casale:'casale',nido:'nido',ulivo:'ulivo',gardenia:'gardenia',fienile:'fienile',quercia:'quercia'};
   var DESC = {
     casale:'Su due livelli: due camere, due bagni, salotto e terrazza panoramica con barbecue.',
@@ -178,7 +182,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
   var $ = function(id){return document.getElementById(id)};
   var DETTAGLI=['nido','casale','gardenia','fienile','ulivo','quercia'];
   var PRE=(location.search.match(/[?&]alloggio=([a-z]+)/)||[])[1]||'';
-  function dettagli(id){ $('detFrame').src='/alloggi/'+id+'/?embed=1'; $('detDlg').showModal(); }
+  function dettagli(id){ $('detFrame').src=PRE_L+'/alloggi/'+id+'/?embed=1'; $('detDlg').showModal(); }
   window.addEventListener('message',function(e){
     if(e.origin!==location.origin||!e.data||e.data.liguira!=='scegli') return;
     $('detDlg').close();
@@ -210,7 +214,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     var FE={aperitivo:'aperitivo-prato',zainetto:'esp-zainetto',ebike:'esp-ebike',pasta:'pasta',asado:'asado-ospiti',bosco:'tenda-dentro'};
     d.esperienze=[{id:'colazione',nome:'Colazione',tipo:'fisso',prezzo:9,unita:'persona a notte',desc:'Croissant, pane tostato, marmellate fatte in casa, frutta fresca, frutta secca e succo. Si aggiunge con una spunta.'}].concat(d.esperienze);
     FE.colazione='colazione-vassoio';
-    d.esperienze.forEach(function(e){
+    d.esperienze.forEach(function(e){ tE(e);
       var c=document.createElement('article');
       var im=document.createElement('img'); im.src='/img/'+FE[e.id]+'.jpg'; im.alt=e.nome; im.loading='lazy'; c.appendChild(im);
       var b=document.createElement('div'); b.className='b';
@@ -263,7 +267,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
   function opzioni(sel,da,a,suff1,suffN,def){sel.innerHTML='';for(var i=da;i<=a;i++){var o=document.createElement('option');o.value=i;o.textContent=i+' '+(i===1?suff1:suffN);if(i===def)o.selected=true;sel.appendChild(o)}}
   function esperienze(){
     var L=$('espLista'); L.innerHTML='';
-    (stato.esperienze||[]).forEach(function(e){
+    (stato.esperienze||[]).forEach(function(e){ tE(e);
       if(e.min && stato.ospiti<e.min) return;
       var r=document.createElement('div'); r.className='ex';
       var im=document.createElement('img'); im.src='/img/'+FOTOESP[e.id]+'.jpg'; im.alt=''; r.appendChild(im);
@@ -359,7 +363,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     $('passo2').hidden=true; $('fatto').hidden=false;
     $('fattoTitolo').textContent='Ti portiamo al pagamento\u2026';
     $('fattoTesto').textContent='Codice prenotazione '+d.id+'. Acconto da pagare: '+eur(d.acconto)+'.';
-    fetch('/api/prenota/stripe/sessione',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:d.id,acconto:d.acconto,firma:d.stripe.firma,email:email})})
+    fetch('/api/prenota/stripe/sessione',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:d.id,acconto:d.acconto,firma:d.stripe.firma,email:email,lingua:LANG})})
       .then(function(r){return r.json()}).then(function(s){ if(!s.url) throw 0; location.href=s.url })
       .catch(function(){ $('fattoTitolo').textContent='Richiesta inviata'; $('fattoTesto').textContent='Non siamo riusciti ad aprire il pagamento. Le date restano bloccate per 24 ore: ti mandiamo il link di pagamento via email. Codice: '+d.id+'.' });
   }
@@ -379,7 +383,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 
   $('dati').addEventListener('submit',function(e){
     e.preventDefault(); msg('');
-    var f=new FormData($('dati')), body={alloggio:scelto.id, arrivo:stato.arrivo, partenza:stato.partenza, ospiti:stato.ospiti, lingua:'it'};
+    var f=new FormData($('dati')), body={alloggio:scelto.id, arrivo:stato.arrivo, partenza:stato.partenza, ospiti:stato.ospiti, lingua:LANG};
     f.forEach(function(v,k){body[k]=v}); body.colazione=$('colazione').checked; body.esperienze=sceltaEsp();
     $('invia').disabled=true; $('invia').textContent='Invio\u2026';
     fetch('/api/prenota/richiesta',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})

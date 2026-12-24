@@ -7,7 +7,7 @@ import re, sys, os
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'public')
 SRC = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 
-BOOK = {'en': '/prenota/', 'de': '/prenota/'}
+BOOK = {'en': '/en/prenota/', 'de': '/de/prenota/'}
 ADOTTA = {'en': '/adotta/en/', 'de': '/adotta/de/'}
 
 # (italiano, inglese, tedesco)
@@ -409,7 +409,8 @@ def build(lang):
     # prenotazione e Adotta nella lingua giusta
     s = s.replace('https://liguira.it/hotelier-appartamenti/', BOOK[lang])
     # le schede alloggi per ora sono solo in italiano: in EN/DE le card portano alla pagina di prenotazione
-    s = re.sub(r'href="/alloggi/[a-z]+/"', 'href="'+BOOK[lang]+'"', s)
+    s = s.replace('href="/prenota/"', 'href="' + BOOK[lang] + '"')
+    s = re.sub(r'href="/alloggi/([a-z]+)/"', 'href="/' + lang + r'/alloggi/\1/"', s)
     s = s.replace('/adotta/it/#prenota', ADOTTA[lang] + '#prenota').replace('/adotta/it/', ADOTTA[lang])
     # selettore lingua
     s = s.replace('<a class="lg" href="./" hreflang="it" aria-current="true">IT</a><a class="lg" href="en/" hreflang="en">EN</a><a class="lg" href="de/" hreflang="de">DE</a>',

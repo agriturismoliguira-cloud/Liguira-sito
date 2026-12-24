@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Book your stay at Li Guira, Stio (Cilento, Italy) directly: best price guaranteed, 10% off and a sunset aperitivo included.">
+<link rel="canonical" href="https://liguira.it/en/prenota/">
+<link rel="alternate" hreflang="it" href="https://liguira.it/prenota/"><link rel="alternate" hreflang="en" href="https://liguira.it/en/prenota/"><link rel="alternate" hreflang="de" href="https://liguira.it/de/prenota/">
+<title>Book — Agriturismo Li Guira</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--notte:#16120f;--pietra:#221c17;--pietra-2:#2d251e;--cenere:#a89a8a;--lino:#ece3d4;--lino-2:#cfc4b3;--brace:#d2733a;--brace-2:#e89a5c;--serif:'Fraunces',Georgia,serif;--sans:'Archivo',system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--notte);color:var(--lino);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--brace-2)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.prova{background:#5a3b1f;color:#fde9d6;text-align:center;font-size:13px;padding:8px 12px}
+header{border-bottom:1px solid rgba(236,227,212,.12)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px;gap:12px;flex-wrap:wrap}
+.logo{font-family:var(--serif);font-size:24px;color:var(--lino);text-decoration:none}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--brace-2)}
+h1{font-family:var(--serif);font-weight:350;font-size:clamp(34px,5vw,54px);line-height:1.1;margin:12px 0 10px}
+h1 em{color:var(--brace-2);font-weight:300}
+h2{font-family:var(--serif);font-weight:350;font-size:28px;margin-bottom:14px}
+.lead{color:var(--lino-2);max-width:56ch}
+.hero{padding:48px 0 32px}
+form.cerca{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;background:var(--pietra);border:1px solid rgba(236,227,212,.15);padding:16px;margin-top:26px}
+label{display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--lino-2)}
+form.cerca label{flex:1 1 160px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--lino);background:var(--notte);border:1px solid rgba(236,227,212,.28);padding:12px;min-height:48px;letter-spacing:0;text-transform:none;border-radius:0;color-scheme:dark}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--brace-2);outline-offset:1px}
+.btn{min-height:48px;padding:0 22px;border:0;background:var(--brace);color:#1a110b;font:600 14px var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:var(--brace-2)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn-ghost{background:transparent;color:var(--brace-2);border:1px solid var(--brace)}
+.btn-ghost:hover{background:rgba(210,115,58,.15)}
+.msg{margin-top:16px;padding:12px 14px;border-left:3px solid var(--brace);background:var(--pietra);color:var(--lino-2)}
+.lista{display:flex;flex-direction:column;gap:14px;margin:8px 0 56px}
+.card{display:flex;flex-wrap:wrap;background:var(--pietra);border:1px solid rgba(236,227,212,.12)}
+.card img{flex:1 1 220px;width:220px;max-width:100%;height:170px;object-fit:cover}
+.card .b{flex:999 1 280px;padding:16px 20px;display:flex;flex-direction:column;gap:6px}
+.card h3{font-family:var(--serif);font-weight:400;font-size:23px}
+.card .pax{font-size:13px;color:var(--cenere)}
+.card .riga{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.card.no{opacity:.62}
+.card .stato{font-size:14px;color:#e0a080}
+.prezzo strong{font-size:20px}
+.prezzo span{font-size:13px;color:var(--cenere)}
+.dati{background:var(--pietra-2);border:1px solid rgba(236,227,212,.15);padding:22px;margin:8px 0 56px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dati .full{grid-column:1/-1}
+.riepilogo{grid-column:1/-1;font-size:15px;color:var(--lino-2);border-bottom:1px solid rgba(236,227,212,.15);padding-bottom:12px}
+.riepilogo b{color:var(--lino)}
+.trap{position:absolute;left:-9999px}
+.chk{flex-direction:column;text-transform:none;letter-spacing:0;font-size:15px;color:var(--lino);gap:4px}
+.chk span{display:flex;gap:10px;align-items:center}
+.chk input{width:22px;height:22px;min-height:0;padding:0;accent-color:var(--brace)}
+.chk small{color:var(--cenere);font-size:13px;padding-left:32px}
+.esp h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:6px 0 10px}
+.ex{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid rgba(236,227,212,.12)}
+.ex img{width:84px;height:84px;object-fit:cover;flex:none}
+.ex .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--lino-2)}
+.ex .t b{color:var(--lino);font-size:16px;font-weight:600}
+.ex .t label.c{flex-direction:row;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:15px;color:var(--lino)}
+.ex .t label.c input{width:22px;height:22px;min-height:0;padding:0;accent-color:var(--brace)}
+.ex .q{display:flex;gap:8px;flex-wrap:wrap}
+.ex .q select{min-height:44px;padding:8px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.06em;padding:2px 8px;border:1px solid var(--brace-2);color:var(--brace-2);width:max-content}
+.sconto{display:inline-block;font-size:12px;letter-spacing:.06em;color:#1a110b;background:var(--brace-2);padding:2px 8px;margin-left:6px}
+.ok{background:var(--pietra);border:1px solid var(--brace);padding:26px;margin:8px 0 56px}
+.ok h2{color:var(--brace-2)}
+@media (max-width:600px){.dati{grid-template-columns:minmax(0,1fr)}}
+[hidden]{display:none!important}
+.espGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:0 0 56px}
+.espGrid article{background:var(--pietra);border:1px solid rgba(236,227,212,.12)}
+.espGrid img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.espGrid .b{padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--lino-2)}
+.espGrid h3{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--lino)}
+.espGrid .pz{color:var(--brace-2);font-weight:600}
+.ex img{width:120px;height:90px}
+#ppBox{margin-top:18px;max-width:420px}#ppBottoni{background:#fff;padding:14px;border-radius:4px}
+.pag{border:0;padding:0;margin:0;display:flex;gap:22px;flex-wrap:wrap;align-items:center}.pag legend{width:100%;margin-bottom:8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--lino-2)}.pag legend{float:left;width:100%}.pag label{flex-direction:row;gap:10px;align-items:center;font-size:15px;letter-spacing:0;text-transform:none;color:var(--lino);cursor:pointer}.pag input{width:22px;height:22px;min-height:0;padding:0;margin:0;accent-color:var(--brace)}
+.det{font-size:14px;background:none;border:0;color:var(--brace-2);text-decoration:underline;cursor:pointer;padding:6px 0;text-align:left;width:max-content;font-family:inherit}
+#detDlg{border:0;padding:0;width:min(1000px,96vw);height:92vh;max-width:none;max-height:none;background:var(--notte)}
+#detDlg::backdrop{background:rgba(0,0,0,.75)}
+#detDlg iframe{border:0;width:100%;height:100%}
+#detDlg .x{position:absolute;top:10px;right:10px;width:44px;height:44px;background:rgba(22,18,15,.85);color:var(--lino);border:1px solid rgba(236,227,212,.3);font-size:22px;cursor:pointer;z-index:2}
+.card.evid{border-color:var(--brace)}
+.hd{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.lingue{display:flex;gap:10px;font-size:13px;letter-spacing:.1em}.lingue a{color:var(--cenere);text-decoration:none}.lingue a[aria-current]{color:var(--brace-2)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/en/">Li Guira</a><div class="hd"><nav class="lingue"><a href="/prenota/" hreflang="it">IT</a><a href="/en/prenota/" hreflang="en" aria-current="true">EN</a><a href="/de/prenota/" hreflang="de">DE</a></nav><a href="https://wa.me/393201464485">WhatsApp 320 146 4485</a></div></div></header>
+
+<main class="wrap">
+<section class="hero">
+  <div class="eyebrow">Book direct</div>
+  <h1>Book your stay <em>at Li Guira.</em></h1>
+  <p class="lead">Choose your dates and see straight away what is free. Pay the 30% deposit online by card or PayPal and your booking is confirmed at once. Free cancellation until the day before arrival (7 days before in August). Open from 3 April to 7 November.</p>
+  <form class="cerca" id="cerca">
+    <label>Arrival<input type="date" id="arrivo" required></label>
+    <label>Departure<input type="date" id="partenza" required></label>
+    <label>Guests<select id="ospiti"></select></label>
+    <button class="btn" type="submit">Check availability</button>
+  </form>
+  <div class="msg" id="msg" role="status" hidden></div>
+</section>
+
+<section id="elenco">
+  <h2>Our apartments</h2>
+  <p class="lead" style="margin:-6px 0 16px;font-size:15px">Choose your dates above to see availability and the exact price.</p>
+  <div class="lista" id="listaBase"></div>
+  <h2>Experiences</h2>
+  <p class="lead" style="margin:-6px 0 16px;font-size:15px">Add them when you book. The sunset aperitivo is included when you book on our website.</p>
+  <div class="espGrid" id="espBase"></div>
+</section>
+
+<section id="risultati" hidden>
+  <h2 id="titoloRis">Apartments for your dates</h2>
+  <div class="lista" id="lista"></div>
+</section>
+
+<section id="passo2" hidden>
+  <h2>Your details</h2>
+  <form class="dati" id="dati">
+    <div class="riepilogo" id="riepilogo"></div>
+    <label>First name<input name="nome" required autocomplete="given-name"></label>
+    <label>Last name<input name="cognome" required autocomplete="family-name"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Phone / WhatsApp<input name="telefono" type="tel" autocomplete="tel"></label>
+    <img class="full" src="/img/colazione-vassoio.jpg" alt="The breakfast tray" style="width:100%;max-height:220px;object-fit:cover">
+    <label class="full chk"><span><input type="checkbox" name="colazione" id="colazione"> Add breakfast with produce from our farm and the area</span><small id="colPrezzo"></small></label>
+    <fieldset class="full pag"><legend>How would you like to pay the deposit?</legend>
+      <label><input type="radio" name="pagamento" value="carta" checked> Card, Apple Pay or Google Pay</label>
+      <label><input type="radio" name="pagamento" value="paypal"> PayPal</label>
+      <label><input type="radio" name="pagamento" value="revolut"> Link by email (Revolut)</label>
+    </fieldset>
+    <div class="full esp">
+      <h3>Make more of your stay</h3>
+      <div id="espLista"></div>
+    </div>
+    <label class="full">Notes (arrival time, dogs, requests)<textarea name="note" rows="3"></textarea></label>
+    <label class="trap" aria-hidden="true">Sito<input name="sito" tabindex="-1" autocomplete="off"></label>
+    <div class="full" style="display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn" type="submit" id="invia">Book now</button>
+      <button class="btn btn-ghost" type="button" id="indietro">Change apartment</button>
+    </div>
+    <p class="full" style="font-size:13px;color:var(--cenere)" id="condizioni"></p>
+  </form>
+</section>
+
+<section id="fatto" hidden>
+  <div class="ok">
+    <h2 id="fattoTitolo">Request sent</h2>
+    <p id="fattoTesto"></p>
+    <div id="ppBox" hidden><div id="ppBottoni"></div><p id="ppMsg" class="nota" role="status"></p></div>
+  </div>
+</section>
+</main>
+<dialog id="detDlg" aria-label="Photos and details"><button class="x" type="button" aria-label="Close">×</button><iframe id="detFrame" title="Photos and details of the apartment"></iframe></dialog>
+
+<script>
+(function(){
+  var LANG='en', PRE_L='/en', ESPT={"colazione": ["Breakfast", "Croissants, toast, homemade jams, fresh fruit, nuts and juice. Add it with a tick."], "aperitivo": ["Sunset aperitivo", "A board of local produce and Cilento wine under the shade sail, one evening of your stay. Included when you book on our website."], "zainetto": ["The Miller's Backpack", "Map of the old mill trails of Stio and a farmhouse packed lunch."], "ebike": ["E-bike", "For the trails and villages of the National Park. Half day €20, ask on site."], "pasta": ["Fresh pasta class", "Handmade pasta with local produce, and a tasting of Ostium, the olive oil from our own trees."], "asado": ["Cilento asado", "We light the fire pit on the estate for an open-air dinner."], "bosco": ["Private aperitivo in the woods", "Our bell tent among the trees all to yourselves, from the afternoon until sunset: a board of local produce, Cilento wine and a lantern."]}, UNITA={"persona": "person", "bici al giorno": "bike per day", "persona a notte": "person per night"};
+  function tE(e){var x=ESPT[e.id]; if(x){e.nome=x[0]; e.desc=x[1]} if(UNITA[e.unita]) e.unita=UNITA[e.unita]; return e}
+  var FOTO = {casale:'casale',nido:'nido',ulivo:'ulivo',gardenia:'gardenia',fienile:'fienile',quercia:'quercia'};
+  var DESC = {
+    casale:'On two levels: two bedrooms, two bathrooms, a living room and a panoramic terrace with barbecue.',
+    nido:'First floor, kitchen-living room with the old family fireplace. Made for couples.',
+    ulivo:'A spacious apartment with two bathrooms, for large families or groups of friends.',
+    gardenia:'Ground floor, wooden beams and a fitted kitchen, with its door onto the garden.',
+    fienile:'Ground-floor room with a wheelchair-accessible bathroom.',
+    quercia:"Il Nido and L'Ulivo together: three bathrooms and a big kitchen for groups."
+  };
+  var MOTIVO = {ospiti:'Too many guests for this apartment', occupato:'Already booked on these dates', minimo:'Minimum stay: {n} nights'};
+  var ERR = {date:'Choose your arrival and departure dates.', ordine:'Departure must be after arrival.', passato:'These dates are in the past.',
+    chiuso:'We are open from 3 April to 8 November 2027 (last night 7 November).', lungo:'For stays of more than 30 nights, message us on WhatsApp.',
+    servizio:'The calendar is not responding right now. Please try again shortly or message us on WhatsApp.',
+    occupato:'These dates have just been booked. Please choose others.', contatti:'Please check your name and email.',
+    'non configurato':'Online booking is not available right now: message us on WhatsApp or write to info@liguira.it.'};
+  var $ = function(id){return document.getElementById(id)};
+  var DETTAGLI=['nido','casale','gardenia','fienile','ulivo','quercia'];
+  var PRE=(location.search.match(/[?&]alloggio=([a-z]+)/)||[])[1]||'';
+  function dettagli(id){ $('detFrame').src=PRE_L+'/alloggi/'+id+'/?embed=1'; $('detDlg').showModal(); }
+  window.addEventListener('message',function(e){
+    if(e.origin!==location.origin||!e.data||e.data.liguira!=='scegli') return;
+    $('detDlg').close();
+    var a=(stato.alloggi||[]).filter(function(x){return x.id===e.data.alloggio&&x.disponibile})[0];
+    if(a) scegli(a); else msg('This apartment is not available on the dates you chose.');
+  });
+  var stato = {}, scelto = null;
+  var fmt = function(s){var p=s.split('-');return p[2]+'/'+p[1]+'/'+p[0]};
+  var eur = function(n){return '\u20ac'+n.toLocaleString('en-GB')};
+  function msg(t){var m=$('msg'); m.textContent=t||''; m.hidden=!t}
+
+  function scheda(a, riga){
+    var c=document.createElement('article'); c.className='card'+(a.no?' no':'')+(a.id===PRE?' evid':'');
+    var img=document.createElement('img'); img.src='/img/'+FOTO[a.id]+'.jpg'; img.alt=a.nome; img.loading='lazy'; c.appendChild(img);
+    var b=document.createElement('div'); b.className='b';
+    var h=document.createElement('h3'); h.textContent=a.nome; var sp=document.createElement('span'); sp.className='pax'; sp.textContent='  up to '+a.ospiti+' guests'; h.appendChild(sp); b.appendChild(h);
+    var p=document.createElement('p'); p.style.cssText='font-size:15px;color:var(--lino-2)'; p.textContent=DESC[a.id]; b.appendChild(p);
+    var dl=document.createElement('button'); dl.type='button'; dl.className='det'; dl.textContent='Photos and details'; dl.onclick=function(){dettagli(a.id)}; b.appendChild(dl);
+    b.appendChild(riga); c.appendChild(b); return c;
+  }
+  fetch('/api/prenota/alloggi').then(function(r){return r.json()}).then(function(d){
+    d.alloggi.forEach(function(a){
+      var riga=document.createElement('div'); riga.className='riga';
+      var pr=document.createElement('div'); pr.className='prezzo'; pr.innerHTML='<span>from </span><strong></strong><span> per night</span>'; pr.children[1].textContent=eur(a.da); riga.appendChild(pr);
+      var bt=document.createElement('button'); bt.className='btn btn-ghost'; bt.type='button'; bt.textContent='Choose dates';
+      bt.onclick=function(){ PRE=a.id; $('arrivo').focus(); window.scrollTo({top:0,behavior:'smooth'}) }; riga.appendChild(bt);
+      $('listaBase').appendChild(scheda(a,riga));
+    });
+    var FE={aperitivo:'aperitivo-prato',zainetto:'esp-zainetto',ebike:'esp-ebike',pasta:'pasta',asado:'asado-ospiti',bosco:'tenda-dentro'};
+    d.esperienze=[{id:'colazione',nome:'Breakfast',tipo:'fisso',prezzo:9,unita:'persona a notte',desc:'Croissant, pane tostato, marmellate fatte in casa, frutta fresca, frutta secca e succo. Si aggiunge con una spunta.'}].concat(d.esperienze);
+    FE.colazione='colazione-vassoio';
+    d.esperienze.forEach(function(e){ tE(e);
+      var c=document.createElement('article');
+      var im=document.createElement('img'); im.src='/img/'+FE[e.id]+'.jpg'; im.alt=e.nome; im.loading='lazy'; c.appendChild(im);
+      var b=document.createElement('div'); b.className='b';
+      var h=document.createElement('h3'); h.textContent=e.nome; b.appendChild(h);
+      var t=document.createElement('span'); t.textContent=e.desc; b.appendChild(t);
+      var pz=document.createElement('span'); pz.className='pz'; pz.textContent=e.tipo==='incluso'?'Included':('\u20ac'+e.prezzo+' per '+e.unita+(e.min?' (min. '+e.min+')':'')); b.appendChild(pz);
+      c.appendChild(b); $('espBase').appendChild(c);
+    });
+  }).catch(function(){});
+
+  for (var i=1;i<=9;i++){var o=document.createElement('option');o.value=i;o.textContent=i+(i===1?' guest':' guests');if(i===2)o.selected=true;$('ospiti').appendChild(o)}
+  $('arrivo').min='2027-04-03'; $('arrivo').max='2027-11-07'; $('partenza').min='2027-04-04'; $('partenza').max='2027-11-08';
+  $('arrivo').addEventListener('change',function(){ if($('arrivo').value && (!$('partenza').value || $('partenza').value<=$('arrivo').value)){var d=new Date($('arrivo').value+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+3);$('partenza').value=d.toISOString().slice(0,10)} });
+
+  $('cerca').addEventListener('submit',function(e){
+    e.preventDefault(); msg(''); $('passo2').hidden=true; $('fatto').hidden=true; $('elenco').hidden=true;
+    var q='arrivo='+$('arrivo').value+'&partenza='+$('partenza').value+'&ospiti='+$('ospiti').value;
+    $('lista').innerHTML='<p style="color:var(--cenere)">Checking the calendar\u2026</p>'; $('risultati').hidden=false;
+    fetch('/api/prenota/disponibilita?'+q).then(function(r){return r.json()}).then(function(d){
+      if(d.errore){ $('risultati').hidden=true; msg(ERR[d.errore]||'Something went wrong. Please try again.'); return }
+      stato=d; mostra(d);
+    }).catch(function(){ $('risultati').hidden=true; msg(ERR.servizio) });
+  });
+
+  function mostra(d){
+    $('titoloRis').textContent=fmt(d.arrivo)+' \u2192 '+fmt(d.partenza)+' \u00b7 '+d.notti+(d.notti===1?' night':' nights');
+    var L=$('lista'); L.innerHTML='';
+    d.alloggi.sort(function(a,b){return (b.disponibile-a.disponibile)}).forEach(function(a){
+      var c=document.createElement('article'); c.className='card'+(a.disponibile?'':' no');
+      var img=document.createElement('img'); img.src='/img/'+FOTO[a.id]+'.jpg'; img.alt=a.nome; img.loading='lazy'; c.appendChild(img);
+      var b=document.createElement('div'); b.className='b';
+      var h=document.createElement('h3'); h.textContent=a.nome; var sp=document.createElement('span'); sp.className='pax'; sp.textContent='  up to '+a.ospiti+' guests'; h.appendChild(sp); b.appendChild(h);
+      var p=document.createElement('p'); p.style.cssText='font-size:15px;color:var(--lino-2)'; p.textContent=DESC[a.id]; b.appendChild(p);
+      if(DETTAGLI.indexOf(a.id)>=0){ var dl=document.createElement('button'); dl.type='button'; dl.className='det'; dl.textContent='Photos and details'; dl.onclick=function(){dettagli(a.id)}; b.appendChild(dl); }
+      if(a.id===PRE) c.className+=' evid';
+      var riga=document.createElement('div'); riga.className='riga';
+      if(a.disponibile){
+        var pr=document.createElement('div'); pr.className='prezzo'; pr.innerHTML='<strong></strong> <span></span>';
+        pr.firstChild.textContent=eur(a.totale); pr.lastChild.textContent='total \u00b7 direct price, 10% less than on booking sites'; riga.appendChild(pr);
+        var bt=document.createElement('button'); bt.className='btn'; bt.type='button'; bt.textContent='Select'; bt.onclick=function(){scegli(a)}; riga.appendChild(bt);
+      } else {
+        var s=document.createElement('span'); s.className='stato'; s.textContent=(MOTIVO[a.motivo]||'Not available').replace('{n}',a.minNotti); riga.appendChild(s);
+      }
+      b.appendChild(riga); c.appendChild(b); L.appendChild(c);
+    });
+    if(!d.alloggi.some(function(a){return a.disponibile})) msg('Nothing is free on these dates. Try other dates or message us on WhatsApp.');
+  }
+
+  var FOTOESP={aperitivo:'aperitivo-prato',zainetto:'esp-zainetto',ebike:'esp-ebike',pasta:'pasta',asado:'asado-ospiti',bosco:'tenda-dentro'};
+  function opzioni(sel,da,a,suff1,suffN,def){sel.innerHTML='';for(var i=da;i<=a;i++){var o=document.createElement('option');o.value=i;o.textContent=i+' '+(i===1?suff1:suffN);if(i===def)o.selected=true;sel.appendChild(o)}}
+  function esperienze(){
+    var L=$('espLista'); L.innerHTML='';
+    (stato.esperienze||[]).forEach(function(e){ tE(e);
+      if(e.min && stato.ospiti<e.min) return;
+      var r=document.createElement('div'); r.className='ex';
+      var im=document.createElement('img'); im.src='/img/'+FOTOESP[e.id]+'.jpg'; im.alt=''; r.appendChild(im);
+      var t=document.createElement('div'); t.className='t';
+      var b=document.createElement('b'); b.textContent=e.nome; t.appendChild(b);
+      var p=document.createElement('span'); p.textContent=e.desc; t.appendChild(p);
+      if(e.tipo==='incluso'){ var g=document.createElement('span'); g.className='tag'; g.textContent='Included'; t.appendChild(g); r.appendChild(t); L.appendChild(r); return }
+      var lab=document.createElement('label'); lab.className='c';
+      var cb=document.createElement('input'); cb.type='checkbox'; cb.dataset.esp=e.id; lab.appendChild(cb);
+      lab.appendChild(document.createTextNode('\u20ac'+e.prezzo+' per '+e.unita+(e.min?' (min. '+e.min+')':'')+(e.tipo==='richiesta'?' \u00b7 to be confirmed':'')));
+      t.appendChild(lab);
+      var q=document.createElement('div'); q.className='q'; q.hidden=true;
+      if(e.id==='ebike'){
+        var s1=document.createElement('select'); s1.dataset.k='bici'; s1.setAttribute('aria-label','Number of bikes'); var mb=Math.min(stato.ospiti,e.max||stato.ospiti); opzioni(s1,1,mb,'bike','bikes',mb); q.appendChild(s1);
+        var s2=document.createElement('select'); s2.dataset.k='giorni'; s2.setAttribute('aria-label','Number of days'); opzioni(s2,1,stato.notti,'day','days',1); q.appendChild(s2);
+      } else {
+        var s3=document.createElement('select'); s3.dataset.k='persone'; s3.setAttribute('aria-label','Number of people'); opzioni(s3,e.min||1,stato.ospiti,'person','people',stato.ospiti); q.appendChild(s3);
+      }
+      t.appendChild(q);
+      cb.addEventListener('change',function(){q.hidden=!cb.checked; riepilogo()});
+      q.addEventListener('change',riepilogo);
+      r.appendChild(t); L.appendChild(r);
+    });
+  }
+  function sceltaEsp(){
+    var out={};
+    [].forEach.call(document.querySelectorAll('#espLista input[data-esp]'),function(cb){
+      if(!cb.checked) return; var o={};
+      [].forEach.call(cb.closest('.t').querySelectorAll('select'),function(s){o[s.dataset.k]=+s.value});
+      out[cb.dataset.esp]=o;
+    });
+    return out;
+  }
+  function importiEsp(){
+    var sel=sceltaEsp(), f=0, r=0;
+    (stato.esperienze||[]).forEach(function(e){ var s=sel[e.id]; if(!s) return;
+      var q=e.id==='ebike'?s.bici*s.giorni:s.persone; if(e.tipo==='fisso') f+=q*e.prezzo; else r+=q*e.prezzo; });
+    return {f:f,r:r};
+  }
+  function riepilogo(){
+    var a=scelto, col=$('colazione').checked?stato.colazione:0, ie=importiEsp(), tot=a.totale+col+ie.f, acc=Math.round(tot*0.3);
+    $('riepilogo').innerHTML='';
+    var t=document.createElement('span'); t.innerHTML='<b></b><br>';
+    t.firstChild.textContent=a.nome+' \u00b7 '+fmt(stato.arrivo)+' \u2192 '+fmt(stato.partenza)+' \u00b7 '+stato.ospiti+(stato.ospiti==1?' guest':' guests');
+    t.appendChild(document.createTextNode('Total '+eur(tot)+(col||ie.f?' (with the extras you chose)':'')+' \u00b7 deposit to pay to confirm: '+eur(acc)));
+    if(ie.r){ t.appendChild(document.createElement('br')); t.appendChild(document.createTextNode('Experiences to be confirmed: '+eur(ie.r)+', paid separately.')) }
+    $('riepilogo').appendChild(t);
+  }
+  function scegli(a){
+    scelto=a; $('risultati').hidden=true; $('passo2').hidden=false; $('colazione').checked=false;
+    $('colPrezzo').textContent='\u20ac9 per person per night: '+eur(stato.colazione)+' for '+stato.ospiti+(stato.ospiti==1?' person':' people')+' and '+stato.notti+(stato.notti==1?' night':' nights');
+    var g=stato.cancellazioneGiorni;
+    $('condizioni').textContent='You pay the 30% deposit now by card or PayPal and your booking is confirmed (with Revolut we email you a link and hold the dates for 24 hours); the balance and the local tourist tax are paid on site. Free cancellation until '+(g==1?'1 day':g+' days')+' before arrival, with a refund of the deposit'+(g>1?' (rule for stays in August)':'')+'; after that the deposit is non-refundable.';
+    esperienze(); riepilogo();
+    $('passo2').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  $('colazione').addEventListener('change',riepilogo);
+  document.querySelector('#detDlg .x').onclick=function(){$('detDlg').close()};
+  $('indietro').onclick=function(){ $('passo2').hidden=true; $('risultati').hidden=false };
+
+  // Pagamento immediato dell'acconto con i pulsanti PayPal (anche carta senza conto PayPal).
+  function pagaConPayPal(d){
+    $('fattoTitolo').textContent='Last step: pay the deposit';
+    $('fattoTesto').textContent='Your booking code is '+d.id+'. Pay the deposit of '+eur(d.acconto)+' now with PayPal or your card: as soon as the payment goes through, your booking is confirmed and you receive the confirmation by email.';
+    $('ppBox').hidden=false;
+    var post=function(u,b){return fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})};
+    var avvia=function(){
+      paypal.Buttons({
+        style:{layout:'vertical',color:'gold',shape:'rect',label:'pay'},
+        createOrder:function(){ return post('/api/prenota/paypal/ordine',{id:d.id,acconto:d.acconto,firma:d.paypal.firma}).then(function(o){ if(!o.ordine) throw new Error(o.errore); return o.ordine }) },
+        onApprove:function(data,actions){
+          $('ppMsg').textContent='Processing payment\u2026';
+          return post('/api/prenota/paypal/cattura',{ordine:data.orderID}).then(function(c){
+            if(c.errore==='rifiutata') { $('ppMsg').textContent='The payment was declined: please try another method.'; return actions.restart() }
+            if(!c.ok) throw new Error(c.errore);
+            $('ppBox').hidden=true; $('fattoTitolo').textContent='Booking confirmed';
+            $('fattoTesto').textContent='Thank you! We have received your deposit of '+eur(d.acconto)+'. Your booking '+d.id+' is confirmed: you will find the summary in your email. See you soon at Li Guira!';
+          });
+        },
+        onCancel:function(){ $('ppMsg').textContent='Payment cancelled. We hold the dates for 24 hours: you can try again here, or we will email you a link.' },
+        onError:function(){ $('ppMsg').textContent='The payment did not go through. Please try again, or message us on WhatsApp: we hold the dates for 24 hours.' }
+      }).render('#ppBottoni');
+    };
+    if(window.paypal) return avvia();
+    var s=document.createElement('script');
+    s.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(d.paypal.clientId)+'&currency=EUR&intent=capture&components=buttons&locale=en_GB&enable-funding=card&disable-funding=paylater';
+    s.onload=avvia; s.onerror=function(){ $('ppMsg').textContent='PayPal did not load: we will email you a payment link within 24 hours.' };
+    document.head.appendChild(s);
+  }
+
+  // Carta, Apple Pay, Google Pay: pagina di pagamento sicura di Stripe.
+  function pagaConStripe(d, email){
+    $('passo2').hidden=true; $('fatto').hidden=false;
+    $('fattoTitolo').textContent='Taking you to payment\u2026';
+    $('fattoTesto').textContent='Booking code '+d.id+'. Deposit to pay: '+eur(d.acconto)+'.';
+    fetch('/api/prenota/stripe/sessione',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:d.id,acconto:d.acconto,firma:d.stripe.firma,email:email,lingua:LANG})})
+      .then(function(r){return r.json()}).then(function(s){ if(!s.url) throw 0; location.href=s.url })
+      .catch(function(){ $('fattoTitolo').textContent='Request sent'; $('fattoTesto').textContent='We could not open the payment page. We hold the dates for 24 hours and will email you a payment link. Code: '+d.id+'.' });
+  }
+  // Ritorno da Stripe.
+  (function(){
+    var q=new URLSearchParams(location.search), sid=q.get('pagato'), ann=q.get('annullato');
+    if(!sid && !ann) return;
+    $('elenco').hidden=true; $('fatto').hidden=false;
+    if(ann){ $('fattoTitolo').textContent='Payment cancelled'; $('fattoTesto').textContent='You have not been charged. We hold the dates of booking '+ann+' for 24 hours: we will email you a payment link, or message us on WhatsApp.'; return }
+    $('fattoTitolo').textContent='Checking the payment\u2026'; $('fattoTesto').textContent='';
+    fetch('/api/prenota/stripe/verifica?sessione='+encodeURIComponent(sid)).then(function(r){return r.json()}).then(function(v){
+      if(v.ok){ $('fattoTitolo').textContent='Booking confirmed'; $('fattoTesto').textContent='Thank you! We have received your deposit of '+eur(+v.importo)+'. Your booking '+v.id+' is confirmed: you will find the summary in your email. See you soon at Li Guira!' }
+      else { $('fattoTitolo').textContent='Payment being checked'; $('fattoTesto').textContent='We cannot see the payment yet. If you have paid, you will receive the confirmation by email shortly; otherwise message us on WhatsApp.' }
+    }).catch(function(){ $('fattoTitolo').textContent='Payment being checked'; $('fattoTesto').textContent='You will receive the confirmation by email shortly.' });
+    history.replaceState(null,'',location.pathname);
+  })();
+
+  $('dati').addEventListener('submit',function(e){
+    e.preventDefault(); msg('');
+    var f=new FormData($('dati')), body={alloggio:scelto.id, arrivo:stato.arrivo, partenza:stato.partenza, ospiti:stato.ospiti, lingua:LANG};
+    f.forEach(function(v,k){body[k]=v}); body.colazione=$('colazione').checked; body.esperienze=sceltaEsp();
+    $('invia').disabled=true; $('invia').textContent='Sending\u2026';
+    fetch('/api/prenota/richiesta',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json()}).then(function(d){
+        $('invia').disabled=false; $('invia').textContent='Book now';
+        if(!d.ok){ msg(ERR[d.errore]||'Sending failed. Please try again or message us on WhatsApp.'); $('msg').scrollIntoView({block:'center'}); return }
+        $('passo2').hidden=true; $('fatto').hidden=false;
+        $('fattoTesto').textContent='Thank you! Your request code is '+d.id+'. We are holding the dates for 24 hours: you will shortly receive by email the'+(document.querySelector('input[name=pagamento]:checked').value==='paypal'?' PayPal':'')+' payment link for the deposit of '+eur(d.acconto)+'. Your booking is confirmed once it is paid.';
+        if(d.stripe) return pagaConStripe(d, body.email);
+        if(d.paypal) pagaConPayPal(d);
+        $('fatto').scrollIntoView({behavior:'smooth'});
+      }).catch(function(){ $('invia').disabled=false; $('invia').textContent='Book now'; msg(ERR.servizio) });
+  });
+})();
+</script>
+</body>
+</html>

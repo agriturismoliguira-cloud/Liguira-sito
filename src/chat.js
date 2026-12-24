@@ -34,8 +34,8 @@ const LANG = {
 };
 const BOOK = {
   it: 'https://liguira.it/prenota/',
-  en: 'https://liguira.it/prenota/',
-  de: 'https://liguira.it/prenota/',
+  en: 'https://liguira.it/en/prenota/',
+  de: 'https://liguira.it/de/prenota/',
 };
 
 const system = (lang) => `Sei l'assistente del sito dell'Agriturismo Li Guira. Tono caldo, semplice, breve (al massimo 4-5 frasi). ${LANG[lang] || LANG.it}

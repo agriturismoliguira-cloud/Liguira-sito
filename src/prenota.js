@@ -290,14 +290,15 @@ async function stSessione(request, env) {
   let d; try { d = await request.json(); } catch (e) { return json({ errore: 'dati' }, 400); }
   const id = String(d.id || ''), acconto = parseInt(d.acconto, 10);
   if (!/^LG\d{6}-\d{4}$/.test(id) || !(acconto > 0) || d.firma !== await firma(env, id + '|' + acconto)) return json({ errore: 'firma' }, 400);
-  const base = new URL(request.url).origin + '/prenota/';
+  const lingua = ['en', 'de'].includes(d.lingua) ? d.lingua : 'it';
+  const base = new URL(request.url).origin + (lingua === 'it' ? '' : '/' + lingua) + '/prenota/';
   const email = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email || '') ? d.email : '';
   try {
     const p = {
-      mode: 'payment', locale: 'it', client_reference_id: id, 'metadata[prenotazione]': id,
+      mode: 'payment', locale: lingua, client_reference_id: id, 'metadata[prenotazione]': id,
       'line_items[0][quantity]': '1', 'line_items[0][price_data][currency]': 'eur',
       'line_items[0][price_data][unit_amount]': String(acconto * 100),
-      'line_items[0][price_data][product_data][name]': 'Acconto prenotazione ' + id,
+      'line_items[0][price_data][product_data][name]': ({ it: 'Acconto prenotazione ', en: 'Booking deposit ', de: 'Anzahlung Buchung ' })[lingua] + id,
       'line_items[0][price_data][product_data][description]': 'Agriturismo Li Guira, Stio (Cilento)',
       'payment_intent_data[description]': 'Acconto ' + id + ' - Agriturismo Li Guira',
       'payment_intent_data[metadata][prenotazione]': id,
