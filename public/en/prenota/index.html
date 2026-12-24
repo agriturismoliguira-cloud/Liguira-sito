@@ -135,6 +135,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
       <label><input type="radio" name="pagamento" value="carta" checked> Card, Apple Pay or Google Pay</label>
       <label><input type="radio" name="pagamento" value="paypal"> PayPal</label>
       <label class="dopo"><input type="radio" name="pagamento" value="dopo"><span>Book now, pay within 24 hours<small>We hold the dates and email you a secure link to pay the deposit by card.</small></span></label>
+      <label class="dopo bon"><input type="radio" name="pagamento" value="bonifico"><span>Bank transfer, within 48 hours<small>We hold the dates and email you the IBAN and payment reference for the deposit. For arrivals at least 7 days away.</small></span></label>
     </fieldset>
     <div class="full esp">
       <h3>Make more of your stay</h3>
@@ -178,7 +179,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     chiuso:'We are open from 3 April to 8 November 2027 (last night 7 November).', lungo:'For stays of more than 30 nights, message us on WhatsApp.',
     servizio:'The calendar is not responding right now. Please try again shortly or message us on WhatsApp.',
     occupato:'These dates have just been booked. Please choose others.', contatti:'Please check your name and email.',
-    'non configurato':'Online booking is not available right now: message us on WhatsApp or write to info@liguira.it.'};
+    'non configurato':'Online booking is not available right now: message us on WhatsApp or write to info@liguira.it.',
+    bonifico:'Bank transfer is only available for arrivals at least 7 days away: please choose card or PayPal.'};
   var $ = function(id){return document.getElementById(id)};
   var DETTAGLI=['nido','casale','gardenia','fienile','ulivo','quercia'];
   var PRE=(location.search.match(/[?&]alloggio=([a-z]+)/)||[])[1]||'';
@@ -320,7 +322,9 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     scelto=a; $('risultati').hidden=true; $('passo2').hidden=false; $('colazione').checked=false;
     $('colPrezzo').textContent='\u20ac9 per person per night: '+eur(stato.colazione)+' for '+stato.ospiti+(stato.ospiti==1?' person':' people')+' and '+stato.notti+(stato.notti==1?' night':' nights');
     var g=stato.cancellazioneGiorni;
-    $('condizioni').textContent='By card or PayPal you pay the 30% deposit now and your booking is confirmed; if you choose to pay later, we hold the dates for 24 hours and email you the link for the deposit. The balance and the local tourist tax are paid on site. Free cancellation until '+(g==1?'1 day':g+' days')+' before arrival, with a refund of the deposit'+(g>1?' (rule for stays in August)':'')+'; after that the deposit is non-refundable.';
+    $('condizioni').textContent='By card or PayPal you pay the 30% deposit now and your booking is confirmed; if you choose to pay later, we hold the dates for 24 hours (48 for a bank transfer) and email you the link or the details for the deposit. The balance and the local tourist tax are paid on site. Free cancellation until '+(g==1?'1 day':g+' days')+' before arrival, with a refund of the deposit'+(g>1?' (rule for stays in August)':'')+'; after that the deposit is non-refundable.';
+    var bon=document.querySelector('.pag .bon'), vicino=(new Date(stato.arrivo+'T12:00:00')-Date.now())/864e5<7;
+    bon.style.display=vicino?'none':''; if(vicino&&bon.querySelector('input').checked) document.querySelector('.pag input[value=carta]').checked=true;
     esperienze(); riepilogo();
     $('passo2').scrollIntoView({behavior:'smooth',block:'start'});
   }
@@ -393,6 +397,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
         if(!d.ok){ msg(ERR[d.errore]||'Sending failed. Please try again or message us on WhatsApp.'); $('msg').scrollIntoView({block:'center'}); return }
         $('passo2').hidden=true; $('fatto').hidden=false;
         $('fattoTesto').textContent='Thank you! We are holding the dates for 24 hours. '+(d.linkInviato?'We have just emailed you':'You will shortly receive by email')+' the link to pay the deposit of '+eur(d.acconto)+': your booking is confirmed once it is paid. Code: '+d.id+'.';
+        if(body.pagamento==='bonifico') $('fattoTesto').textContent='Thank you! We are holding the dates for 48 hours and have emailed you the IBAN and payment reference for the bank transfer of the '+eur(d.acconto)+' deposit. As soon as we receive it, we will confirm your booking. Code: '+d.id+'.';
         if(d.stripe) return pagaConStripe(d, body.email);
         if(d.paypal) pagaConPayPal(d);
         $('fatto').scrollIntoView({behavior:'smooth'});

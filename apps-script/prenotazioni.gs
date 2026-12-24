@@ -1,5 +1,5 @@
 /**
- * Li Guira — Prenotazioni dal sito (carta con Stripe, PayPal, oppure "paga entro 24 ore" con link automatico) + calendario dei portali.
+ * Li Guira — Prenotazioni dal sito (carta con Stripe, PayPal, "paga entro 24 ore" con link automatico, oppure bonifico entro 48 ore) + calendario dei portali.
  *
  * Schede del file:
  *   Prenotazioni  richieste dal sito (una riga ciascuna). Colonna "Azione": Invia link / Conferma / Annulla, anche dal telefono.
@@ -14,6 +14,8 @@
  *      Qui arriva una riga "in attesa" e le date restano bloccate per 24 ore.
  *      Con "Prenota ora, paga entro 24 ore" l'ospite riceve subito via email il link per pagare con carta:
  *      se paga, la prenotazione si conferma da sola. Se no, alla scadenza le date tornano libere.
+ *      Con "Bonifico" l'ospite riceve IBAN e causale e le date restano bloccate 48 ore (promemoria automatico dopo 24).
+ *      Quando vedi il bonifico sul conto: colonna Azione → "Conferma". Se non arriva, alla scadenza le date tornano libere.
  *   2. (Solo se il link automatico non è partito) dall'app Revolut (conto Pro) crei un link di pagamento per l'acconto.
  *   3. Nel foglio selezioni la riga → menu "Li Guira" → "Invia link di pagamento" e incolli il link:
  *      l'ospite lo riceve per email, nella sua lingua, e la richiesta resta bloccata altre 48 ore.
@@ -35,6 +37,9 @@ const FOGLIO = 'Prenotazioni';
 const COL = ['ID', 'Ricevuta il', 'Stato', 'Blocco fino al', 'Alloggio', 'Arrivo', 'Partenza', 'Notti', 'Ospiti',
              'Colazione €', 'Canc. gratuita (gg prima)', 'Esperienze', 'Totale €', 'Acconto €', 'Nome', 'Cognome', 'Email', 'Telefono', 'Lingua', 'Note', 'Link pagamento', 'id alloggio', 'Pagamento', 'Azione'];
 const C = Object.fromEntries(COL.map((c, i) => [c, i + 1]));
+// Bonifico: conto su cui l'ospite versa l'acconto (entro 48 ore, causale = codice prenotazione).
+const IBAN = 'IT28A0366901600427093032245';
+const INTESTATARIO = 'Emma Cioffi';
 const COLLEGATI = { quercia: ['nido', 'ulivo'], nido: ['quercia'], ulivo: ['quercia'] };
 
 // ---------- Web app: chiamata solo dal sito (Cloudflare) ----------
@@ -60,7 +65,8 @@ function doPost(e) {
 
     const sh = foglio();
     const id = 'LG' + Utilities.formatDate(new Date(), 'Europe/Rome', 'yyMMdd') + '-' + Math.floor(1000 + Math.random() * 9000);
-    const blocco = new Date(Date.now() + 24 * 3600e3);
+    const bonifico = p.pagamento === 'bonifico';
+    const blocco = new Date(Date.now() + (bonifico ? 48 : 24) * 3600e3);
     const riga = new Array(COL.length).fill('');
     const set = (k, v) => riga[C[k] - 1] = v;
     set('ID', id); set('Ricevuta il', new Date()); set('Stato', 'in attesa'); set('Blocco fino al', blocco);
@@ -72,7 +78,7 @@ function doPost(e) {
     const carta = p.pagamento === 'carta';
     const pagaOra = p.pagaOra === 'si'; // paga subito sul sito (PayPal o carta con Stripe)
     const auto = p.auto === 'si';       // paga entro 24 ore: il link con carta parte in automatico
-    const nomeMetodo = paypal ? 'PayPal' : carta ? 'Carta (Stripe)' : auto ? 'Carta (link)' : 'Revolut';
+    const nomeMetodo = paypal ? 'PayPal' : carta ? 'Carta (Stripe)' : auto ? 'Carta (link)' : bonifico ? 'Bonifico' : 'Revolut';
     set('Pagamento', nomeMetodo);
     sh.appendRow(riga);
     sh.getRange(sh.getLastRow(), C['Arrivo'], 1, 2).setNumberFormat('@').setValues([[p.arrivo, p.partenza]]);
@@ -89,13 +95,14 @@ function doPost(e) {
         'Esperienze: ' + (p.esperienze || '—'),
         (+p.extraRichiesta ? 'Esperienze da confermare (non nel totale): ' + p.extraRichiesta + ' €' : ''),
         'Totale: ' + p.totale + ' € (prezzo diretto, -10%)  ·  Acconto da chiedere: ' + p.acconto + ' €',
-        'Pagamento preferito: ' + (paypal ? 'PayPal' : auto ? 'paga entro 24 ore (link carta automatico)' : 'carta / Revolut'),
+        'Pagamento preferito: ' + (paypal ? 'PayPal' : auto ? 'paga entro 24 ore (link carta automatico)' : bonifico ? 'BONIFICO entro 48 ore (causale ' + id + ')' : 'carta / Revolut'),
         'Cancellazione gratuita fino a ' + p.cancGiorni + (p.cancGiorni == 1 ? ' giorno' : ' giorni') + ' prima dell\'arrivo.',
         '',
         'Ospite: ' + p.nome + ' ' + p.cognome + ' (lingua: ' + p.lingua.toUpperCase() + ')',
         'Email: ' + p.email + '  ·  Telefono: ' + (p.telefono || '—'),
         'Note: ' + (p.note || '—'),
         '',
+        (bonifico ? 'L\'ospite ha ricevuto IBAN e causale (' + id + ') per il bonifico di ' + p.acconto + ' €. Dopo 24 ore, se non è confermata, gli arriva un promemoria automatico.\nQuando vedi il bonifico sul conto: nel foglio, colonna Azione della riga ' + id + ' → "Conferma" (l\'ospite riceve la conferma). Se non arriva entro 48 ore le date tornano libere da sole.\n\n' : '') +
         (auto ? 'L\'ospite ha ricevuto in automatico il link per pagare l\'acconto con carta. Se paga entro 24 ore la prenotazione si conferma da sola e ti arriva un\'altra email; altrimenti le date tornano libere. Non devi fare nulla.\n' : '') +
         (pagaOra ? 'L\'ospite sta pagando l\'acconto (' + nomeMetodo + ') direttamente sul sito: se il pagamento va a buon fine la prenotazione si conferma da sola e ti arriva un\'altra email. Se entro qualche ora non arriva, segui i passi qui sotto.\n' : '') + 'Cosa fare:',
         (paypal
@@ -107,7 +114,8 @@ function doPost(e) {
         'Se non puoi accettarla: menu Li Guira → Annulla (libera le date).'
       ].join('\n')
     });
-    if (!pagaOra && !auto) mailOspite(p.email, p.lingua, 'ricevuta', { id: id, alloggio: p.nomeAlloggio, arrivo: p.arrivo, partenza: p.partenza, totale: p.totale, acconto: p.acconto, nome: p.nome, colazione: +p.colazione, canc: +p.cancGiorni, esperienze: p.esperienze || '', pagamento: paypal ? 'PayPal' : 'Revolut' });
+    if (bonifico) mailOspite(p.email, p.lingua, 'bonifico', { id: id, alloggio: p.nomeAlloggio, arrivo: p.arrivo, partenza: p.partenza, totale: p.totale, acconto: p.acconto, nome: p.nome, colazione: +p.colazione, canc: +p.cancGiorni, esperienze: p.esperienze || '', scadenza: Utilities.formatDate(blocco, 'Europe/Rome', 'dd/MM/yyyy HH:mm') });
+    else if (!pagaOra && !auto) mailOspite(p.email, p.lingua, 'ricevuta', { id: id, alloggio: p.nomeAlloggio, arrivo: p.arrivo, partenza: p.partenza, totale: p.totale, acconto: p.acconto, nome: p.nome, colazione: +p.colazione, canc: +p.cancGiorni, esperienze: p.esperienze || '', pagamento: paypal ? 'PayPal' : 'Revolut' });
     return out({ ok: true, id: id });
   } finally {
     lock.releaseLock();
@@ -238,6 +246,18 @@ function onEditAzione(e) {
   aggiornaVista();
 }
 
+// Bonifici non ancora confermati dopo 24 ore: un promemoria all'ospite (una volta sola).
+function promemoriaBonifici() {
+  const v = foglio().getDataRange().getValues(), adesso = Date.now(), prop = PropertiesService.getScriptProperties();
+  v.slice(1).forEach((row, i) => {
+    const r = leggi(row, i + 2), ricevuta = row[C['Ricevuta il'] - 1];
+    if (r.metodo !== 'Bonifico' || r.stato !== 'in attesa' || !(r.blocco instanceof Date) || r.blocco.getTime() <= adesso) return;
+    if (!(ricevuta instanceof Date) || adesso - ricevuta.getTime() < 24 * 3600e3 || prop.getProperty('prom_' + r.id)) return;
+    mailOspite(r.email, r.lingua, 'promemoria', Object.assign({}, r, { scadenza: Utilities.formatDate(r.blocco, 'Europe/Rome', 'dd/MM/yyyy HH:mm') }));
+    prop.setProperty('prom_' + r.id, '1');
+  });
+}
+
 // ---------- Configurazione (una volta) ----------
 const TAB = { portali: 'Portali', cal: 'Calendario', riep: 'Riepilogo', imp: 'Impostazioni' };
 const UNITA = [['fienile', 'Il Fienile'], ['nido', 'Il Nido'], ['gardenia', 'La Gardenia'], ['casale', 'Il Casale'], ['ulivo', "L'Ulivo"], ['quercia', 'La Quercia']];
@@ -290,6 +310,7 @@ const testoData = v => v instanceof Date ? ymd(v) : String(v || '').trim();
 // ---------- Portali (Booking, Airbnb) ----------
 function aggiornaTutto() {
   try { aggiornaPortali(); } catch (e) { console.error('portali', e); }
+  try { promemoriaBonifici(); } catch (e) { console.error('promemoria', e); }
   aggiornaVista();
 }
 function aggiornaVista() {
@@ -537,6 +558,10 @@ function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setM
 
 const TESTI = {
   it: {
+    bonifico: ['Dati per il bonifico: prenotazione {id}',
+      'Ciao {nome},\n\ngrazie! Abbiamo bloccato {alloggio} per te, dal {arrivo} al {partenza}.\nTotale: {totale} €{colTxt}.\n{cancTxt}{espTxt}\n\nPer confermare la prenotazione fai un bonifico per l\'acconto entro il {scadenza}:\n\nImporto: {acconto} €\nIntestatario: {intestatario}\nIBAN: {iban}\nCausale: {id}\n\nAppena riceviamo il bonifico ti mandiamo la conferma. Se entro quella data non arriva, le date tornano libere.\n\nA presto,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
+    promemoria: ['Promemoria: bonifico per la prenotazione {id}',
+      'Ciao {nome},\n\nnon abbiamo ancora ricevuto il bonifico per {alloggio}, dal {arrivo} al {partenza}. Se l\'hai già fatto, grazie: a volte serve un giorno lavorativo e ti confermiamo appena arriva.\n\nAltrimenti ecco i dati (le date restano bloccate fino al {scadenza}):\n\nImporto: {acconto} €\nIntestatario: {intestatario}\nIBAN: {iban}\nCausale: {id}\n\nA presto,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
     ricevuta: ['Abbiamo ricevuto la tua richiesta {id}',
       'Ciao {nome},\n\ngrazie! Abbiamo ricevuto la tua richiesta per {alloggio}, dal {arrivo} al {partenza}.\nTotale: {totale} €{colTxt}.\n{cancTxt}{espTxt}\n\nEntro 24 ore ti mandiamo un link di pagamento sicuro ({pagamento}) per l\'acconto di {acconto} €: con il pagamento la prenotazione è confermata.\n\nA presto,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
     link: ['Link di pagamento per la tua prenotazione {id}',
@@ -545,6 +570,10 @@ const TESTI = {
       'Ciao {nome},\n\nabbiamo ricevuto il pagamento: la tua prenotazione per {alloggio}, dal {arrivo} al {partenza}, è confermata.\nCheck-in dalle 15:00, check-out entro le 10:00. Il saldo e la tassa di soggiorno si pagano in struttura.\n{cancTxt}{espTxt}\n\nTi aspettiamo!\nLi Guira · Contrada Cannavali, 84075 Stio (SA)\nWhatsApp +39 320 146 4485'],
   },
   en: {
+    bonifico: ['Bank transfer details: booking {id}',
+      'Hi {nome},\n\nthank you! We are holding {alloggio} for you, from {arrivo} to {partenza}.\nTotal: €{totale}{colTxt}.\n{cancTxt}{espTxt}\n\nTo confirm your booking, please make a bank transfer for the deposit by {scadenza} (Italian time):\n\nAmount: €{acconto}\nAccount holder: {intestatario}\nIBAN: {iban}\nPayment reference: {id}\n\nAs soon as we receive it, we will send you the confirmation. If it has not arrived by then, the dates will be released.\n\nSee you soon,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
+    promemoria: ['Reminder: bank transfer for booking {id}',
+      'Hi {nome},\n\nwe have not received the bank transfer for {alloggio}, from {arrivo} to {partenza}, yet. If you have already sent it, thank you: it can take a working day and we will confirm as soon as it arrives.\n\nOtherwise, here are the details (we hold the dates until {scadenza}, Italian time):\n\nAmount: €{acconto}\nAccount holder: {intestatario}\nIBAN: {iban}\nPayment reference: {id}\n\nSee you soon,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
     ricevuta: ['We received your request {id}',
       'Hi {nome},\n\nthank you! We received your request for {alloggio}, from {arrivo} to {partenza}.\nTotal: €{totale}{colTxt}.\n{cancTxt}{espTxt}\n\nWithin 24 hours we will send you a secure payment link ({pagamento}) for the €{acconto} deposit: once paid, your booking is confirmed.\n\nSee you soon,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
     link: ['Payment link for your booking {id}',
@@ -553,6 +582,10 @@ const TESTI = {
       'Hi {nome},\n\nwe received your payment: your booking for {alloggio}, from {arrivo} to {partenza}, is confirmed.\nCheck-in from 3 pm, check-out by 10 am. The balance and the tourist tax are paid on site.\n{cancTxt}{espTxt}\n\nWe look forward to welcoming you!\nLi Guira · Contrada Cannavali, 84075 Stio (SA), Italy\nWhatsApp +39 320 146 4485'],
   },
   de: {
+    bonifico: ['Überweisungsdaten: Buchung {id}',
+      'Hallo {nome},\n\nvielen Dank! Wir halten {alloggio} vom {arrivo} bis {partenza} für Sie frei.\nGesamtpreis: {totale} €{colTxt}.\n{cancTxt}{espTxt}\n\nUm die Buchung zu bestätigen, überweisen Sie bitte die Anzahlung bis {scadenza} (italienische Zeit):\n\nBetrag: {acconto} €\nKontoinhaber: {intestatario}\nIBAN: {iban}\nVerwendungszweck: {id}\n\nSobald die Überweisung eingeht, senden wir Ihnen die Bestätigung. Geht sie bis dahin nicht ein, werden die Daten wieder freigegeben.\n\nBis bald,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
+    promemoria: ['Erinnerung: Überweisung für die Buchung {id}',
+      'Hallo {nome},\n\nwir haben die Überweisung für {alloggio} vom {arrivo} bis {partenza} noch nicht erhalten. Falls Sie sie schon getätigt haben, vielen Dank: Sie kann einen Werktag dauern, und wir bestätigen, sobald sie eingeht.\n\nAndernfalls hier die Daten (wir halten die Daten bis {scadenza}, italienische Zeit, frei):\n\nBetrag: {acconto} €\nKontoinhaber: {intestatario}\nIBAN: {iban}\nVerwendungszweck: {id}\n\nBis bald,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
     ricevuta: ['Wir haben Ihre Anfrage {id} erhalten',
       'Hallo {nome},\n\nvielen Dank! Wir haben Ihre Anfrage für {alloggio} vom {arrivo} bis {partenza} erhalten.\nGesamtpreis: {totale} €{colTxt}.\n{cancTxt}{espTxt}\n\nInnerhalb von 24 Stunden senden wir Ihnen einen sicheren Zahlungslink ({pagamento}) für die Anzahlung von {acconto} €. Mit der Zahlung ist Ihre Buchung bestätigt.\n\nBis bald,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
     link: ['Zahlungslink für Ihre Buchung {id}',
@@ -571,7 +604,7 @@ const EXTRA = {
 function mailOspite(email, lingua, tipo, d) {
   const T = (TESTI[lingua] || TESTI.it)[tipo], X = EXTRA[lingua] || EXTRA.it;
   const dati = Object.assign({}, d, { alloggio: d.alloggio && d.nomeAlloggio ? d.nomeAlloggio : d.alloggio, arrivo: it(d.arrivo), partenza: it(d.partenza),
-    colTxt: d.colazione ? X.col.replace('{colazione}', d.colazione) : '', comePagare: d.pagamento === 'PayPal' ? X.paypal : d.pagamento === 'Carta' ? X.carta : X.revolut, ore: d.ore || 48, cancTxt: X.canc(d.canc || 1), espTxt: d.esperienze ? '\n\n' + X.esp + ': ' + d.esperienze : '' });
+    colTxt: d.colazione ? X.col.replace('{colazione}', d.colazione) : '', comePagare: d.pagamento === 'PayPal' ? X.paypal : d.pagamento === 'Carta' ? X.carta : X.revolut, ore: d.ore || 48, iban: IBAN, intestatario: INTESTATARIO, cancTxt: X.canc(d.canc || 1), espTxt: d.esperienze ? '\n\n' + X.esp + ': ' + d.esperienze : '' });
   const f = s => s.replace(/\{(\w+)\}/g, (_, k) => dati[k] != null ? dati[k] : '');
   invia({ to: email, replyTo: DESTINATARIO, name: 'Li Guira', subject: f(T[0]), body: f(T[1]) });
 }

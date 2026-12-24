@@ -1,4 +1,4 @@
-// Li Guira — prenotazioni dirette: acconto con carta (Stripe) o PayPal subito, oppure "paga entro 24 ore" con link via email.
+// Li Guira — prenotazioni dirette: acconto con carta (Stripe) o PayPal subito, "paga entro 24 ore" con link via email, oppure bonifico entro 48 ore.
 //   GET  /api/prenota/paga?id=&a=&l=&f=  link dell'email: apre il pagamento Stripe dell'acconto se le date sono ancora bloccate
 //
 //   GET  /api/prenota/disponibilita?arrivo=AAAA-MM-GG&partenza=AAAA-MM-GG&ospiti=N
@@ -94,6 +94,8 @@ async function disponibilita(url, env, ctx) {
   return json(r, r.errore ? (r.errore === 'servizio' ? 503 : 400) : 200);
 }
 
+const BONIFICO_GIORNI = 7;
+
 // Usata anche dalle bozze WhatsApp (src/whatsapp.js).
 export async function calcolaDisponibilita(env, ctx, arrivo, partenza, ospitiTxt) {
   const ospiti = Math.max(1, Math.min(20, parseInt(ospitiTxt || '2', 10) || 2));
@@ -137,7 +139,9 @@ async function richiesta(request, env, ctx) {
   if (!libero(a.id, s('arrivo'), s('partenza'), occ)) return json({ errore: 'occupato' }, 409);
 
   const lingua = ['it', 'en', 'de'].includes(s('lingua')) ? s('lingua') : 'it';
-  const metodo = ['paypal', 'carta', 'dopo'].includes(s('pagamento')) ? s('pagamento') : 'revolut';
+  const metodo = ['paypal', 'carta', 'dopo', 'bonifico'].includes(s('pagamento')) ? s('pagamento') : 'revolut';
+  // Bonifico (48 ore per pagare l'acconto): solo per arrivi tra almeno 7 giorni.
+  if (metodo === 'bonifico' && t(s('arrivo')) - Date.now() < BONIFICO_GIORNI * DAY) return json({ errore: 'bonifico' }, 400);
   const auto = metodo === 'dopo' && !!env.STRIPE_SECRET; // "Prenota ora, paga entro 24 ore": link Stripe via email, in automatico
   const body = new URLSearchParams({
     token: env.PRENOTA_TOKEN, azione: 'richiesta', alloggio: a.id, nomeAlloggio: a.nome,

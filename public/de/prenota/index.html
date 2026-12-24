@@ -135,6 +135,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
       <label><input type="radio" name="pagamento" value="carta" checked> Karte, Apple Pay oder Google Pay</label>
       <label><input type="radio" name="pagamento" value="paypal"> PayPal</label>
       <label class="dopo"><input type="radio" name="pagamento" value="dopo"><span>Jetzt buchen, innerhalb von 24 Stunden bezahlen<small>Wir halten die Daten frei und senden Ihnen per E-Mail einen sicheren Link, um die Anzahlung per Karte zu bezahlen.</small></span></label>
+      <label class="dopo bon"><input type="radio" name="pagamento" value="bonifico"><span>Banküberweisung, innerhalb von 48 Stunden<small>Wir halten die Daten frei und senden Ihnen IBAN und Verwendungszweck für die Anzahlung per E-Mail. Für Anreisen in mindestens 7 Tagen.</small></span></label>
     </fieldset>
     <div class="full esp">
       <h3>Mehr aus Ihrem Aufenthalt machen</h3>
@@ -178,7 +179,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     chiuso:'Wir haben vom 3. April bis 8. November 2027 geöffnet (letzte Nacht am 7.).', lungo:'Für Aufenthalte über 30 Nächte schreiben Sie uns per WhatsApp.',
     servizio:'Der Kalender antwortet gerade nicht. Bitte versuchen Sie es gleich noch einmal oder schreiben Sie uns per WhatsApp.',
     occupato:'Diese Daten wurden gerade gebucht. Bitte wählen Sie andere.', contatti:'Bitte prüfen Sie Vorname, Nachname und E-Mail.',
-    'non configurato':'Die Online-Buchung ist gerade nicht verfügbar: Schreiben Sie uns per WhatsApp oder an info@liguira.it.'};
+    'non configurato':'Die Online-Buchung ist gerade nicht verfügbar: Schreiben Sie uns per WhatsApp oder an info@liguira.it.',
+    bonifico:'Überweisung ist nur für Anreisen in mindestens 7 Tagen möglich: Bitte wählen Sie Karte oder PayPal.'};
   var $ = function(id){return document.getElementById(id)};
   var DETTAGLI=['nido','casale','gardenia','fienile','ulivo','quercia'];
   var PRE=(location.search.match(/[?&]alloggio=([a-z]+)/)||[])[1]||'';
@@ -320,7 +322,9 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     scelto=a; $('risultati').hidden=true; $('passo2').hidden=false; $('colazione').checked=false;
     $('colPrezzo').textContent='9 \u20ac pro Person und Nacht: '+eur(stato.colazione)+' für '+stato.ospiti+(stato.ospiti==1?' Person':' Personen')+' und '+stato.notti+(stato.notti==1?' Nacht':' Nächte');
     var g=stato.cancellazioneGiorni;
-    $('condizioni').textContent='Per Karte oder PayPal zahlen Sie die Anzahlung von 30 % sofort, und Ihre Buchung ist bestätigt; wenn Sie später zahlen möchten, halten wir die Daten 24 Stunden frei und senden Ihnen den Link für die Anzahlung per E-Mail. Der Restbetrag und die Kurtaxe werden vor Ort bezahlt. Kostenlose Stornierung bis '+(g==1?'1 Tag':g+' Tage')+' vor der Anreise, mit Rückerstattung der Anzahlung'+(g>1?' (Regel für Aufenthalte im August)':'')+'; danach ist die Anzahlung nicht erstattungsfähig.';
+    $('condizioni').textContent='Per Karte oder PayPal zahlen Sie die Anzahlung von 30 % sofort, und Ihre Buchung ist bestätigt; wenn Sie später zahlen möchten, halten wir die Daten 24 Stunden frei (48 bei Überweisung) und senden Ihnen den Link oder die Daten für die Anzahlung per E-Mail. Der Restbetrag und die Kurtaxe werden vor Ort bezahlt. Kostenlose Stornierung bis '+(g==1?'1 Tag':g+' Tage')+' vor der Anreise, mit Rückerstattung der Anzahlung'+(g>1?' (Regel für Aufenthalte im August)':'')+'; danach ist die Anzahlung nicht erstattungsfähig.';
+    var bon=document.querySelector('.pag .bon'), vicino=(new Date(stato.arrivo+'T12:00:00')-Date.now())/864e5<7;
+    bon.style.display=vicino?'none':''; if(vicino&&bon.querySelector('input').checked) document.querySelector('.pag input[value=carta]').checked=true;
     esperienze(); riepilogo();
     $('passo2').scrollIntoView({behavior:'smooth',block:'start'});
   }
@@ -393,6 +397,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
         if(!d.ok){ msg(ERR[d.errore]||'Senden fehlgeschlagen. Bitte versuchen Sie es erneut oder schreiben Sie uns per WhatsApp.'); $('msg').scrollIntoView({block:'center'}); return }
         $('passo2').hidden=true; $('fatto').hidden=false;
         $('fattoTesto').textContent='Vielen Dank! Wir halten die Daten 24 Stunden frei. '+(d.linkInviato?'Wir haben Ihnen soeben per E-Mail':'Sie erhalten in Kürze per E-Mail')+' den Link für die Anzahlung von '+eur(d.acconto)+(d.linkInviato?' gesendet':'')+'. Mit der Zahlung ist Ihre Buchung bestätigt. Code: '+d.id+'.';
+        if(body.pagamento==='bonifico') $('fattoTesto').textContent='Vielen Dank! Wir halten die Daten 48 Stunden frei und haben Ihnen IBAN und Verwendungszweck für die Überweisung der Anzahlung von '+eur(d.acconto)+' per E-Mail gesendet. Sobald die Überweisung eingeht, bestätigen wir Ihre Buchung. Code: '+d.id+'.';
         if(d.stripe) return pagaConStripe(d, body.email);
         if(d.paypal) pagaConPayPal(d);
         $('fatto').scrollIntoView({behavior:'smooth'});

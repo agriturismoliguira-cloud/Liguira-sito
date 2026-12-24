@@ -135,6 +135,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
       <label><input type="radio" name="pagamento" value="carta" checked> Carta, Apple Pay o Google Pay</label>
       <label><input type="radio" name="pagamento" value="paypal"> PayPal</label>
       <label class="dopo"><input type="radio" name="pagamento" value="dopo"><span>Prenota ora, paga entro 24 ore<small>Blocchiamo le date e ti mandiamo via email un link sicuro per pagare l'acconto con carta.</small></span></label>
+      <label class="dopo bon"><input type="radio" name="pagamento" value="bonifico"><span>Bonifico bancario, entro 48 ore<small>Blocchiamo le date e ti mandiamo via email IBAN e causale per l'acconto. Per arrivi tra almeno 7 giorni.</small></span></label>
     </fieldset>
     <div class="full esp">
       <h3>Arricchisci il soggiorno</h3>
@@ -178,7 +179,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     chiuso:'Siamo aperti dal 3 aprile all\u20198 novembre 2027 (ultima notte il 7).', lungo:'Per soggiorni oltre 30 notti scrivici su WhatsApp.',
     servizio:'Il calendario non risponde in questo momento. Riprova tra poco o scrivici su WhatsApp.',
     occupato:'Nel frattempo queste date sono state prenotate. Scegline altre.', contatti:'Controlla nome, cognome ed email.',
-    'non configurato':'Le prenotazioni online non sono attive in questo momento: scrivici su WhatsApp o a info@liguira.it.'};
+    'non configurato':'Le prenotazioni online non sono attive in questo momento: scrivici su WhatsApp o a info@liguira.it.',
+    bonifico:'Il bonifico è disponibile solo per arrivi tra almeno 7 giorni: scegli la carta o PayPal.'};
   var $ = function(id){return document.getElementById(id)};
   var DETTAGLI=['nido','casale','gardenia','fienile','ulivo','quercia'];
   var PRE=(location.search.match(/[?&]alloggio=([a-z]+)/)||[])[1]||'';
@@ -320,7 +322,9 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     scelto=a; $('risultati').hidden=true; $('passo2').hidden=false; $('colazione').checked=false;
     $('colPrezzo').textContent='9 \u20ac a persona a notte: '+eur(stato.colazione)+' per '+stato.ospiti+(stato.ospiti==1?' persona':' persone')+' e '+stato.notti+(stato.notti==1?' notte':' notti');
     var g=stato.cancellazioneGiorni;
-    $('condizioni').textContent='Con carta o PayPal paghi subito l\u2019acconto del 30% e la prenotazione \u00e8 confermata; se scegli di pagare dopo, blocchiamo le date per 24 ore e ti mandiamo via email il link per l\u2019acconto. Il saldo e la tassa di soggiorno si pagano in struttura. Cancellazione gratuita fino a '+(g==1?'1 giorno':g+' giorni')+' prima dell\u2019arrivo, con rimborso dell\u2019acconto'+(g>1?' (regola per i soggiorni in agosto)':'')+'; dopo, l\u2019acconto non è rimborsabile.';
+    $('condizioni').textContent='Con carta o PayPal paghi subito l\u2019acconto del 30% e la prenotazione \u00e8 confermata; se scegli di pagare dopo, blocchiamo le date per 24 ore (48 con il bonifico) e ti mandiamo via email il link o i dati per l\u2019acconto. Il saldo e la tassa di soggiorno si pagano in struttura. Cancellazione gratuita fino a '+(g==1?'1 giorno':g+' giorni')+' prima dell\u2019arrivo, con rimborso dell\u2019acconto'+(g>1?' (regola per i soggiorni in agosto)':'')+'; dopo, l\u2019acconto non è rimborsabile.';
+    var bon=document.querySelector('.pag .bon'), vicino=(new Date(stato.arrivo+'T12:00:00')-Date.now())/864e5<7;
+    bon.style.display=vicino?'none':''; if(vicino&&bon.querySelector('input').checked) document.querySelector('.pag input[value=carta]').checked=true;
     esperienze(); riepilogo();
     $('passo2').scrollIntoView({behavior:'smooth',block:'start'});
   }
@@ -393,6 +397,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
         if(!d.ok){ msg(ERR[d.errore]||'Invio non riuscito. Riprova o scrivici su WhatsApp.'); $('msg').scrollIntoView({block:'center'}); return }
         $('passo2').hidden=true; $('fatto').hidden=false;
         $('fattoTesto').textContent='Grazie! Abbiamo bloccato le date per 24 ore. '+(d.linkInviato?'Ti abbiamo appena mandato via email':'A breve ricevi via email')+' il link per pagare l\u2019acconto di '+eur(d.acconto)+': con il pagamento la prenotazione è confermata. Codice: '+d.id+'.';
+        if(body.pagamento==='bonifico') $('fattoTesto').textContent='Grazie! Abbiamo bloccato le date per 48 ore e ti abbiamo mandato via email IBAN e causale per il bonifico dell\u2019acconto di '+eur(d.acconto)+'. Appena riceviamo il bonifico ti confermiamo la prenotazione. Codice: '+d.id+'.';
         if(d.stripe) return pagaConStripe(d, body.email);
         if(d.paypal) pagaConPayPal(d);
         $('fatto').scrollIntoView({behavior:'smooth'});
