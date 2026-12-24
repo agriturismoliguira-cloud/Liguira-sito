@@ -3,10 +3,10 @@
  *
  * Schede del file:
  *   Prenotazioni  richieste dal sito (una riga ciascuna). Colonna "Azione": Invia link / Conferma / Annulla, anche dal telefono.
- *   Portali       prenotazioni di Booking e Airbnb, lette ogni 15 minuti dai loro calendari (iCal). Nome, Importo e Note li puoi scrivere tu.
+ *   Portali       prenotazioni di Booking, Airbnb e Agriturismo.it, lette ogni 15 minuti dai loro calendari (iCal). Nome, Importo e Note li puoi scrivere tu.
  *   Calendario    alloggi × giorni, colorato per stato e provenienza.
  *   Riepilogo     incassi per mese e prossimi arrivi.
- *   Impostazioni  link iCal di Booking e Airbnb per ogni alloggio, periodo del calendario.
+ *   Impostazioni  link iCal di Booking, Airbnb e Agriturismo.it per ogni alloggio, periodo del calendario.
  * Prima volta: menu Li Guira → "Configura (prima volta)" e autorizza.
  *
  * Come funziona:
@@ -232,12 +232,13 @@ function setup() {
   let imp = ss.getSheetByName(TAB.imp);
   if (!imp) {
     imp = ss.insertSheet(TAB.imp);
-    imp.getRange(1, 1, 1, 4).setValues([['Alloggio', 'id', 'Link iCal di Booking (esporta calendario)', 'Link iCal di Airbnb (esporta calendario)']]).setFontWeight('bold');
+    imp.getRange(1, 1, 1, 5).setValues([['Alloggio', 'id', 'Link iCal di Booking (esporta calendario)', 'Link iCal di Airbnb (esporta calendario)', 'Link iCal di Agriturismo.it (Calendario → Esporta)']]).setFontWeight('bold');
     imp.getRange(2, 1, UNITA.length, 2).setValues(UNITA.map(u => [u[1], u[0]]));
     imp.getRange(9, 1, 2, 2).setNumberFormat('@').setValues([['Calendario dal', '2027-04-01'], ['Calendario al', '2027-11-10']]);
-    imp.getRange(12, 1).setValue('Incolla nelle colonne C e D i link "esporta calendario" di Booking e Airbnb. Lascia vuoto se l\'alloggio non è su quel portale.');
-    imp.setColumnWidth(1, 130); imp.setColumnWidths(3, 2, 420);
+    imp.getRange(12, 1).setValue('Incolla nelle colonne C, D ed E i link "esporta calendario" di Booking, Airbnb e Agriturismo.it. Lascia vuoto se l\'alloggio non è su quel portale.');
+    imp.setColumnWidth(1, 130); imp.setColumnWidths(3, 3, 380);
   }
+  if (!imp.getRange(1, 5).getValue()) imp.getRange(1, 5).setValue('Link iCal di Agriturismo.it (Calendario → Esporta)').setFontWeight('bold');
   tab(TAB.portali, COL_P);
   // Colori automatici delle righe secondo lo stato
   const area = sh.getRange('A2:' + colonna(COL.length) + '2000');
@@ -256,7 +257,7 @@ function setup() {
   ScriptApp.newTrigger('aggiornaTutto').timeBased().everyMinutes(15).create();
   ScriptApp.newTrigger('onEditAzione').forSpreadsheet(ss).onEdit().create();
   aggiornaTutto();
-  SpreadsheetApp.getUi().alert('Fatto. Ora incolla i link iCal di Booking e Airbnb nella scheda "Impostazioni": calendario e riepilogo si aggiornano ogni 15 minuti.');
+  SpreadsheetApp.getUi().alert('Fatto. Ora incolla i link iCal di Booking, Airbnb e Agriturismo.it nella scheda "Impostazioni": calendario e riepilogo si aggiornano ogni 15 minuti.');
 }
 
 function tab(nome, intestazioni) {
@@ -301,13 +302,13 @@ function leggiIcal(testo) {
 
 function aggiornaPortali() {
   const ss = SpreadsheetApp.getActiveSpreadsheet(), imp = ss.getSheetByName(TAB.imp); if (!imp) return;
-  const conf = imp.getRange(2, 1, UNITA.length, 4).getValues();
+  const conf = imp.getRange(2, 1, UNITA.length, 5).getValues();
   const sh = tab(TAB.portali, COL_P), oggi = ymd(new Date()), adesso = Utilities.formatDate(new Date(), 'Europe/Rome', 'dd/MM HH:mm');
   const vecchi = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, COL_P.length).getValues().map(r => r.map(testoData)) : [];
   const manuali = {}; vecchi.forEach(r => { manuali[r[6]] = r.slice(9, 12); });
   const nuove = [], viste = {};
-  conf.forEach(([nome, id, urlB, urlA]) => {
-    [['Booking', urlB], ['Airbnb', urlA]].forEach(([fonte, url]) => {
+  conf.forEach(([nome, id, urlB, urlA, urlT]) => {
+    [['Booking', urlB], ['Airbnb', urlA], ['Agriturismo.it', urlT]].forEach(([fonte, url]) => {
       url = String(url || '').trim(); if (!/^https:\/\//.test(url)) return;
       let eventi;
       try {
@@ -331,6 +332,11 @@ function aggiornaPortali() {
       });
     });
   });
+  // Agriturismo.it può riesportare le date che gli mandiamo noi: scartiamo i doppioni esatti.
+  const altre = {};
+  nuove.filter(r => r[0] !== 'Agriturismo.it').forEach(r => altre[r[8] + r[2] + r[3]] = 1);
+  attive().forEach(r => altre[r.alloggio + r.arrivo + r.partenza] = 1);
+  for (let i = nuove.length - 1; i >= 0; i--) if (nuove[i][0] === 'Agriturismo.it' && altre[nuove[i][8] + nuove[i][2] + nuove[i][3]]) nuove.splice(i, 1);
   // Teniamo lo storico: i soggiorni passati che i portali non esportano più restano nel foglio.
   vecchi.forEach(v => { if (!viste[v[6]] && v[3] < oggi) nuove.push(v); });
   nuove.sort((a, b) => a[2] < b[2] ? -1 : a[2] > b[2] ? 1 : 0);
@@ -349,7 +355,7 @@ function portaliAttivi() {
   const oggi = ymd(new Date());
   return sh.getRange(2, 1, sh.getLastRow() - 1, COL_P.length).getValues().map(r => r.map(testoData))
     .filter(r => r[8] && r[3] >= oggi)
-    .map(r => ({ id: r[6], alloggio: r[8], arrivo: r[2], partenza: r[3], fonte: r[0].toLowerCase() }));
+    .map(r => ({ id: r[6], alloggio: r[8], arrivo: r[2], partenza: r[3], fonte: r[0].toLowerCase().replace('.it', '') }));
 }
 function righePortali() {
   const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TAB.portali);
@@ -384,8 +390,8 @@ function aggiornaCalendario() {
   const adesso = Date.now();
   righePortali().forEach(p => {
     const chiuso = p.descr === 'chiusura';
-    metti(p.alloggio, p.arrivo, p.partenza, chiuso ? '#cccccc' : p.fonte === 'Airbnb' ? '#f4cccc' : '#cfe2f3',
-      chiuso ? 'chiuso' : (p.fonte === 'Airbnb' ? 'A' : 'B') + (p.nome ? ' ' + p.nome : ''));
+    const T = { Booking: ['#cfe2f3', 'B'], Airbnb: ['#f4cccc', 'A'], 'Agriturismo.it': ['#d9d2e9', 'T'] }[p.fonte] || ['#cfe2f3', '?'];
+    metti(p.alloggio, p.arrivo, p.partenza, chiuso ? '#cccccc' : T[0], chiuso ? 'chiuso' : T[1] + (p.nome ? ' ' + p.nome : ''));
   });
   tuttePrenotazioni().forEach(r => {
     const attesa = (r.stato === 'in attesa' || r.stato === 'link inviato') && r.blocco instanceof Date && r.blocco.getTime() > adesso;
@@ -410,10 +416,10 @@ function aggiornaCalendario() {
   sh.setColumnWidth(1, 95); sh.setColumnWidths(2, G, 24);
   sh.setFrozenColumns(1); sh.setFrozenRows(3);
   const L = 5 + RIGHE.length;
-  const leg = [['#b6d7a8', 'diretta confermata'], ['#ffe599', 'diretta in attesa di pagamento'], ['#cfe2f3', 'Booking (B)'], ['#f4cccc', 'Airbnb (A)'], ['#cccccc', 'chiuso']];
+  const leg = [['#b6d7a8', 'diretta confermata'], ['#ffe599', 'diretta in attesa di pagamento'], ['#cfe2f3', 'Booking (B)'], ['#f4cccc', 'Airbnb (A)'], ['#d9d2e9', 'Agriturismo.it (T)'], ['#cccccc', 'chiuso']];
   sh.getRange(L, 1).setValue('Legenda').setFontWeight('bold');
   leg.forEach((l, i) => { sh.getRange(L + 1 + i, 2).setBackground(l[0]); sh.getRange(L + 1 + i, 3).setValue(l[1]).setFontSize(9); });
-  sh.getRange(L + 7, 1).setValue('La Quercia occupa Nido e Ulivo (Q). Aggiornato ' + Utilities.formatDate(new Date(), 'Europe/Rome', 'dd/MM HH:mm')).setFontSize(9).setFontColor('#666666');
+  sh.getRange(L + 8, 1).setValue('La Quercia occupa Nido e Ulivo (Q). Aggiornato ' + Utilities.formatDate(new Date(), 'Europe/Rome', 'dd/MM HH:mm')).setFontSize(9).setFontColor('#666666');
 }
 
 // ---------- Riepilogo ----------
@@ -430,7 +436,7 @@ function aggiornaRiepilogo() {
   });
   port.forEach(p => { if (p.descr === 'chiusura' || !p.arrivo) return; const x = m(p.arrivo.slice(0, 7)); x.pn++; x.pnotti += p.notti; x.pimp += p.importo; });
   const chiavi = Object.keys(mesi).sort();
-  const tabella = [['Mese (di arrivo)', 'Dirette confermate', 'Notti', 'Totale €', 'Acconti incassati €', 'Saldo da incassare in struttura €', 'In attesa di pagamento', 'Booking/Airbnb soggiorni', 'Notti portali', 'Importi portali € (se scritti)']];
+  const tabella = [['Mese (di arrivo)', 'Dirette confermate', 'Notti', 'Totale €', 'Acconti incassati €', 'Saldo da incassare in struttura €', 'In attesa di pagamento', 'Portali: soggiorni', 'Notti portali', 'Importi portali € (se scritti)']];
   const somma = new Array(9).fill(0);
   chiavi.forEach(k => {
     const x = mesi[k], riga = [x.n, x.notti, x.tot, x.acc, x.tot - x.acc, x.att, x.pn, x.pnotti, x.pimp];
@@ -460,7 +466,7 @@ function aggiornaRiepilogo() {
   sh.getRange(r0 + 1, 1, 1, 8).setValues(intest).setFontWeight('bold').setBackground('#efefef');
   if (arrivi.length) sh.getRange(r0 + 2, 1, arrivi.length, 8).setValues(arrivi);
   else sh.getRange(r0 + 2, 1).setValue('Nessun arrivo nei prossimi 14 giorni.');
-  sh.getRange(r0 + 3 + Math.max(arrivi.length, 1), 1).setValue('Gli importi di Booking e Airbnb non arrivano dai calendari: se vuoi vederli qui, scrivili nella colonna "Importo €" della scheda Portali.').setFontSize(9).setFontColor('#666666');
+  sh.getRange(r0 + 3 + Math.max(arrivi.length, 1), 1).setValue('Gli importi dei portali non arrivano dai calendari: se vuoi vederli qui, scrivili nella colonna "Importo €" della scheda Portali.').setFontSize(9).setFontColor('#666666');
   sh.setColumnWidth(1, 140); sh.setColumnWidths(2, 9, 110);
 }
 

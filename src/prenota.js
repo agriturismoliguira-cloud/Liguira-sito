@@ -178,7 +178,7 @@ function calcolaEsperienze(sel, ospiti, notti) {
 
 // Calendario .ics per Booking.com: solo le prenotazioni del sito (in attesa e confermate).
 // La Quercia esporta anche Nido e Ulivo, e viceversa, così Booking chiude le camere giuste.
-// ?per=booking → esclude le prenotazioni arrivate da Booking (che le ha già); ?per=airbnb idem per Airbnb.
+// ?per=booking|airbnb|agriturismo → sito + gli altri portali (escluso quello che legge, che le ha già).
 // Senza parametro: solo le prenotazioni dirette del sito.
 async function ical(id, env, per) {
   if (!ALLOGGI.some(a => a.id === id)) return new Response('Not found', { status: 404 });
@@ -190,7 +190,8 @@ async function ical(id, env, per) {
   const coinvolti = [id].concat(COLLEGATI[id] || []);
   const ymd = s => s.replace(/-/g, '');
   const now = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
-  const tieni = p => { const f = p.fonte || 'sito'; return f === 'sito' || (per === 'booking' && f === 'airbnb') || (per === 'airbnb' && f === 'booking'); };
+  // Ogni portale riceve le prenotazioni del sito e degli altri portali, mai le sue.
+  const tieni = p => { const f = p.fonte || 'sito'; return f === 'sito' || (['booking', 'airbnb', 'agriturismo'].includes(per) && f !== per); };
   const ev = occ.filter(p => coinvolti.includes(p.alloggio) && tieni(p)).map((p, i) => [
     'BEGIN:VEVENT', `UID:liguira-${String(p.id || i).replace(/[^A-Za-z0-9-]/g, '')}-${id}@liguira.it`, `DTSTAMP:${now}`,
     `DTSTART;VALUE=DATE:${ymd(p.arrivo)}`, `DTEND;VALUE=DATE:${ymd(p.partenza)}`,
