@@ -11,7 +11,7 @@ const CANONICAL = 'liguira.it';
 
 // Percorsi serviti dal nuovo sito.
 const NEW_EXACT = new Set(['/', '/robots.txt', '/sitemap.xml', '/index.html', '/adotta', '/en', '/en/', '/en/index.html', '/de', '/de/', '/de/index.html']);
-const NEW_PREFIX = ['/img/', '/video/', '/pdf/', '/adotta/', '/prenota-prova/', '/alloggi/'];
+const NEW_PREFIX = ['/img/', '/video/', '/pdf/', '/adotta/', '/prenota/', '/alloggi/'];
 
 // Vecchie pagine del sito WordPress → sezioni del nuovo sito.
 const REDIRECTS = {
@@ -30,6 +30,8 @@ const REDIRECTS = {
   '/en/guest-reviews/': '/en/#ospiti',
   '/en/contact/': '/en/#contatti',
   '/home-2/esperienze/': '/#esperienze',
+  '/prenota-prova/': '/prenota/',
+  '/hotelier-appartamenti/': '/prenota/',
   '/de/erlebnisse/': '/de/#esperienze',
   '/de/unterkunfte/': '/de/#alloggi',
   '/de/olivenhof-cilento/': '/de/#storia',

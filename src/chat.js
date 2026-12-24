@@ -33,9 +33,9 @@ const LANG = {
   de: 'Antworte auf Deutsch und sieze den Gast (Sie).',
 };
 const BOOK = {
-  it: 'https://liguira.it/hotelier-appartamenti/',
-  en: 'https://liguira.it/en/hotelier-apartments/',
-  de: 'https://liguira.it/de/hotelier-hunterkunfte/',
+  it: 'https://liguira.it/prenota/',
+  en: 'https://liguira.it/prenota/',
+  de: 'https://liguira.it/prenota/',
 };
 
 const system = (lang) => `Sei l'assistente del sito dell'Agriturismo Li Guira. Tono caldo, semplice, breve (al massimo 4-5 frasi). ${LANG[lang] || LANG.it}

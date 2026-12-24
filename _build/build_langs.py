@@ -7,7 +7,7 @@ import re, sys, os
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'public')
 SRC = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 
-BOOK = {'en': 'https://liguira.it/en/hotelier-apartments/', 'de': 'https://liguira.it/de/hotelier-hunterkunfte/'}
+BOOK = {'en': '/prenota/', 'de': '/prenota/'}
 ADOTTA = {'en': '/adotta/en/', 'de': '/adotta/de/'}
 
 # (italiano, inglese, tedesco)
@@ -31,7 +31,7 @@ T = [
 ('<a href="#dintorni">Dintorni</a>', '<a href="#dintorni">Surroundings</a>', '<a href="#dintorni">Umgebung</a>'),
 ('rel="noopener">Adotta un ulivo</a>\n', 'rel="noopener">Adopt an olive tree</a>\n', 'rel="noopener">Olivenbaum adoptieren</a>\n'),
 ('<a href="#ospiti">Ospiti</a>', '<a href="#ospiti">Guests</a>', '<a href="#ospiti">Gäste</a>'),
-('rel="noopener">Prenota</a>', 'rel="noopener">Book</a>', 'rel="noopener">Buchen</a>'),
+('href="/prenota/">Prenota</a>', 'href="/prenota/">Book</a>', 'href="/prenota/">Buchen</a>'),
 # --- hero
 ('aria-label="Una giornata a Li Guira, dal mattino alla sera"', 'aria-label="A day at Li Guira, from morning to evening"', 'aria-label="Ein Tag in Li Guira, vom Morgen bis zum Abend"'),
 ('Stio · Parco Nazionale del Cilento · 500 m s.l.m.', 'Stio · Cilento National Park · 500 m above sea level', 'Stio · Nationalpark Cilento · 500 m ü. d. M.'),
@@ -39,7 +39,7 @@ T = [
 ('<p>Un rifugio rurale tra ulivi e natura. Pochi alloggi, molto spazio, il privilegio del silenzio.</p>',
  '<p>A rural retreat among olive trees and wild nature. Few apartments, lots of space, the luxury of silence.</p>',
  '<p>Ein ländlicher Rückzugsort zwischen Olivenbäumen und Natur. Wenige Unterkünfte, viel Raum, der Luxus der Stille.</p>'),
-('rel="noopener">Verifica disponibilità</a>', 'rel="noopener">Check availability</a>', 'rel="noopener">Verfügbarkeit prüfen</a>'),
+('href="/prenota/">Verifica disponibilità</a>', 'href="/prenota/">Check availability</a>', 'href="/prenota/">Verfügbarkeit prüfen</a>'),
 ('rel="noopener">Scrivici su WhatsApp</a>', 'rel="noopener">Message us on WhatsApp</a>', 'rel="noopener">Per WhatsApp schreiben</a>'),
 ('> E-bike</label>', '> E-bike</label>', '> E-Bike</label>'),
 ('5,0 su Google · 31 recensioni · Selezionato da Naturhäuschen', '5.0 on Google · 31 reviews · Selected by Naturhäuschen', '5,0 bei Google · 31 Bewertungen · Ausgewählt von Naturhäuschen'),
@@ -339,7 +339,7 @@ T = [
 ("Scegli le date e l'alloggio e prenota online, oppure scrivici: ti rispondiamo presto e troviamo insieme la soluzione giusta. Ai primi di novembre c'è la Festa della castagna, ed è il ponte che va via per primo.",
  'Choose your dates and apartment and book online, or write to us: we reply quickly and will find the right option together. The chestnut festival is in early November, and that weekend is always the first to fill up.',
  'Wählen Sie Reisedaten und Unterkunft und buchen Sie online, oder schreiben Sie uns: Wir antworten schnell und finden gemeinsam das Richtige. Anfang November ist das Kastanienfest, und dieses Wochenende ist immer als Erstes ausgebucht.'),
-('rel="noopener">Prenota online</a>', 'rel="noopener">Book online</a>', 'rel="noopener">Online buchen</a>'),
+('href="/prenota/">Prenota online</a>', 'href="/prenota/">Book online</a>', 'href="/prenota/">Online buchen</a>'),
 ('href="#richiesta">Richiedi un preventivo</a>', 'href="#richiesta">Request a quote</a>', 'href="#richiesta">Angebot anfragen</a>'),
 ('<dt>Indirizzo</dt>', '<dt>Address</dt>', '<dt>Adresse</dt>'),
 ('<dt>Telefono</dt>', '<dt>Phone</dt>', '<dt>Telefon</dt>'),
@@ -353,7 +353,7 @@ T = [
 ('target="_blank">italiano</a>', 'target="_blank">italiano</a>', 'target="_blank">Italiano</a>'),
 ('rel="noopener">Come arrivare</a>', 'rel="noopener">Directions</a>', 'rel="noopener">Anfahrt</a>'),
 ('rel="noopener">Olio Ostium e Adotta un ulivo</a>', 'rel="noopener">Ostium oil and Adopt an olive tree</a>', 'rel="noopener">Ostium-Öl und Olivenbaum-Adoption</a>'),
-('rel="noopener">Prenota il tuo soggiorno</a>', 'rel="noopener">Book your stay</a>', 'rel="noopener">Aufenthalt buchen</a>'),
+('href="/prenota/">Prenota il tuo soggiorno</a>', 'href="/prenota/">Book your stay</a>', 'href="/prenota/">Aufenthalt buchen</a>'),
 # --- pulsanti e chat
 ('?text=Ciao%2C%20vorrei%20informazioni%20su%20Li%20Guira', '?text=Hello%2C%20I%27d%20like%20some%20information%20about%20Li%20Guira', '?text=Hallo%2C%20ich%20h%C3%A4tte%20gerne%20Informationen%20zu%20Li%20Guira'),
 ('aria-label="Scrivici su WhatsApp"', 'aria-label="Message us on WhatsApp"', 'aria-label="Schreiben Sie uns per WhatsApp"'),
@@ -409,7 +409,7 @@ def build(lang):
     # prenotazione e Adotta nella lingua giusta
     s = s.replace('https://liguira.it/hotelier-appartamenti/', BOOK[lang])
     # le schede alloggi per ora sono solo in italiano: in EN/DE le card portano alla pagina di prenotazione
-    s = re.sub(r'href="/alloggi/[a-z]+/"', 'href="'+BOOK[lang]+'" target="_blank" rel="noopener"', s)
+    s = re.sub(r'href="/alloggi/[a-z]+/"', 'href="'+BOOK[lang]+'"', s)
     s = s.replace('/adotta/it/#prenota', ADOTTA[lang] + '#prenota').replace('/adotta/it/', ADOTTA[lang])
     # selettore lingua
     s = s.replace('<a class="lg" href="./" hreflang="it" aria-current="true">IT</a><a class="lg" href="en/" hreflang="en">EN</a><a class="lg" href="de/" hreflang="de">DE</a>',

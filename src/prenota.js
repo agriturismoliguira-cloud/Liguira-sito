@@ -290,7 +290,7 @@ async function stSessione(request, env) {
   let d; try { d = await request.json(); } catch (e) { return json({ errore: 'dati' }, 400); }
   const id = String(d.id || ''), acconto = parseInt(d.acconto, 10);
   if (!/^LG\d{6}-\d{4}$/.test(id) || !(acconto > 0) || d.firma !== await firma(env, id + '|' + acconto)) return json({ errore: 'firma' }, 400);
-  const base = new URL(request.url).origin + '/prenota-prova/';
+  const base = new URL(request.url).origin + '/prenota/';
   const email = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email || '') ? d.email : '';
   try {
     const p = {
