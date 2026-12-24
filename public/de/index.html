@@ -16,7 +16,7 @@
 <link rel="canonical" href="https://liguira.it/de/">
 <meta property="og:url" content="https://liguira.it/de/">
 <meta property="og:locale" content="de_DE">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Agriturismo Li Guira","url":"https://liguira.it/","image":"https://liguira.it/img/hero-poster.jpg","telephone":"+39 320 146 4485","email":"info@liguira.it","address":{"@type":"PostalAddress","streetAddress":"Contrada Cannavali s.n.c.","postalCode":"84075","addressLocality":"Stio","addressRegion":"SA","addressCountry":"IT"},"checkinTime":"15:00","checkoutTime":"10:00","petsAllowed":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Agriturismo Li Guira","url":"https://liguira.it/","image":"https://liguira.it/img/hero-poster.jpg","telephone":"+39 320 146 4485","email":"info@liguira.it","address":{"@type":"PostalAddress","streetAddress":"Contrada Cannavali s.n.c.","postalCode":"84075","addressLocality":"Stio","addressRegion":"SA","addressCountry":"IT"},"geo":{"@type":"GeoCoordinates","latitude":40.30229,"longitude":15.27073},"hasMap":"https://www.google.com/maps/place/?q=place_id:ChIJ74JvErpNORMRMhG416fkG_o","checkinTime":"15:00","checkoutTime":"10:00","petsAllowed":true}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Archivo:wght@400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
@@ -238,6 +238,11 @@ footer a:hover{color:var(--lino)}
 .contatti{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 48px;margin-top:50px;font-size:15px}
 .contatti dt{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--cenere)}
 .contatti dd{color:var(--lino)}.contatti a{text-decoration:none}
+.mappe{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:1000px;margin:46px auto 0;text-align:left}
+.mappe figure{margin:0;background:var(--pietra);border:1px solid rgba(207,196,179,.18);border-radius:6px;overflow:hidden}
+.mappe iframe,.mappe img{display:block;width:100%;aspect-ratio:760/587;height:auto;border:0}
+.mappe figcaption{padding:12px 16px;font-size:14px;color:var(--lino-2)}.mappe figcaption a{color:var(--brace-2)}
+@media(max-width:760px){.mappe{grid-template-columns:1fr}}
 .sticky{position:fixed;left:50%;bottom:18px;transform:translate(-50%,120px);z-index:60;transition:transform .4s;box-shadow:0 8px 30px rgba(0,0,0,.5);white-space:nowrap}
 .sticky.show{transform:translate(-50%,0)}
 @media(min-width:861px){.sticky{display:none}}
@@ -672,12 +677,16 @@ footer a:hover{color:var(--lino)}
       <a class="btn btn-ghost" href="https://wa.me/393201464485" target="_blank" rel="noopener">WhatsApp</a>
     </div>
     <dl class="contatti rv">
-      <div><dt>Adresse</dt><dd>Contrada Cannavali s.n.c., 84075 Stio (SA)</dd></div>
+      <div><dt>Adresse</dt><dd>Contrada Cannavali s.n.c., 84075 Stio (SA) · im Navi nach „Agriturismo Li Guira“ suchen</dd></div>
       <div><dt>Telefon</dt><dd><a href="tel:+393201464485">+39 320 146 4485</a></dd></div>
-      <div><dt>Anreise</dt><dd>90 Min. ab Neapel · 40 Min. ab der Ausfahrt Petina (A3) · das letzte Stück ist eine Bergstraße, ein tiefergelegtes Auto ist nicht ideal</dd></div>
+      <div><dt>Anreise</dt><dd>Etwa 2 Std. 15 Min. ab Neapel · A2-Ausfahrt Battipaglia oder Eboli · das letzte Stück ist eine Bergstraße, ein tiefergelegtes Auto ist nicht ideal</dd></div>
       <div><dt>Zeiten</dt><dd>Check-in ab 15:00 Uhr · Check-out bis 10:00 Uhr</dd></div>
       <div><dt>E-Mail</dt><dd><a href="mailto:info@liguira.it">info@liguira.it</a></dd></div>
     </dl>
+    <div class="mappe rv">
+      <figure><iframe src="https://maps.google.com/maps?q=Agriturismo%20Li%20Guira%2C%20Stio&amp;z=11&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Google-Karte von Agriturismo Li Guira"></iframe><figcaption><a href="https://www.google.com/maps/place/?q=place_id:ChIJ74JvErpNORMRMhG416fkG_o" target="_blank" rel="noopener">In Google Maps öffnen</a> und Navigation starten</figcaption></figure>
+      <figure><img src="/img/mappa-cilento.svg" alt="Karte des Cilento mit Stio, den A2-Ausfahrten Battipaglia und Eboli und der Küste von Paestum bis Palinuro" loading="lazy"><figcaption>Stio liegt mitten im Nationalpark Cilento, etwa 50 Minuten vom Meer</figcaption></figure>
+    </div>
   </div>
 </section>
 
