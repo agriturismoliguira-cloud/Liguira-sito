@@ -123,12 +123,29 @@ async function firmaValida(request, raw, env) {
   return diff === 0;
 }
 
+// Telnyx vuole il messaging_profile_id quando il numero WhatsApp non è anche un numero SMS:
+// lo prende da TELNYX_PROFILE_ID se impostato, altrimenti lo cerca una volta via API (profilo "Li Guira WhatsApp" o l'unico presente).
+let profiloTelnyx = '';
+async function idProfiloTelnyx(env) {
+  if (env.TELNYX_PROFILE_ID) return env.TELNYX_PROFILE_ID;
+  if (profiloTelnyx) return profiloTelnyx;
+  const r = await fetch('https://api.telnyx.com/v2/messaging_profiles?page[size]=50', { headers: { authorization: 'Bearer ' + env.TELNYX_API_KEY } });
+  const d = await r.json().catch(() => ({}));
+  const lista = d.data || [];
+  const p = lista.find(x => /li guira/i.test(x.name || '')) || (lista.length === 1 ? lista[0] : null);
+  profiloTelnyx = p ? p.id : '';
+  return profiloTelnyx;
+}
+
 async function inviaWhatsApp(env, waId, testo) {
   if (env.TELNYX_API_KEY) {
+    const corpo = { from: String(env.WA_NUMERO || '').replace(/[^\d+]/g, ''), to: '+' + cifre(waId), type: 'WHATSAPP', whatsapp_message: { type: 'text', text: { body: testo, preview_url: true } } };
+    const prof = await idProfiloTelnyx(env).catch(() => '');
+    if (prof) corpo.messaging_profile_id = prof;
     const r = await fetch('https://api.telnyx.com/v2/messages/whatsapp', {
       method: 'POST',
       headers: { 'content-type': 'application/json', authorization: 'Bearer ' + env.TELNYX_API_KEY },
-      body: JSON.stringify({ from: env.WA_NUMERO, to: '+' + cifre(waId), whatsapp_message: { type: 'text', text: { body: testo, preview_url: true } } }),
+      body: JSON.stringify(corpo),
     });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) {
