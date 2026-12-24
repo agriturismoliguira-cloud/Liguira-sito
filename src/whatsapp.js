@@ -12,6 +12,14 @@
 //   POST     /api/tg/webhook   webhook del bot Telegram
 //   GET      /api/tg/setup?k=… collega il bot Telegram a questo Worker (una volta sola; k = TG_SECRET)
 //
+// Due modi di collegare WhatsApp (il codice sceglie da solo):
+//   • Telnyx (in uso, con coexistence: il numero resta anche sull'app WhatsApp Business del telefono)
+//       TELNYX_API_KEY    (Secret) chiave API di Telnyx
+//       TELNYX_PUBLIC_KEY (testo)  "Public Key" dell'account Telnyx, per controllare la firma dei webhook
+//       WA_NUMERO         (testo)  il numero WhatsApp collegato, es. +393201464485
+//       Webhook del Messaging Profile su Telnyx: https://liguira.it/api/wa/webhook
+//   • Meta Cloud API diretta (alternativa, variabili WA_… qui sotto)
+//
 // Variabili su Cloudflare (Settings → Variables and Secrets):
 //   WA_TOKEN       (Secret) token permanente dell'utente di sistema Meta (permesso whatsapp_business_messaging)
 //   WA_PHONE_ID    (testo)  "Phone number ID" del numero WhatsApp, dal pannello WhatsApp di Meta
@@ -52,6 +60,55 @@ async function aggiungiStoria(waId, role, text) {
   await scrivi('storia/' + waId, s.slice(-STORIA_MAX), 3 * 86400);
 }
 
+// ---------- Telnyx ----------
+
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+async function firmaTelnyxValida(request, raw, env) {
+  const sig = request.headers.get('telnyx-signature-ed25519'), ts = request.headers.get('telnyx-timestamp');
+  if (!sig || !ts || !env.TELNYX_PUBLIC_KEY) return false;
+  if (Math.abs(Date.now() / 1000 - parseInt(ts, 10)) > 300) return false; // niente messaggi vecchi ripetuti
+  const dati = new Uint8Array([...new TextEncoder().encode(ts + '|'), ...new Uint8Array(raw)]);
+  for (const alg of [{ name: 'Ed25519' }, { name: 'NODE-ED25519', namedCurve: 'NODE-ED25519' }]) {
+    try {
+      const k = await crypto.subtle.importKey('raw', b64(env.TELNYX_PUBLIC_KEY.trim()), alg, false, ['verify']);
+      return await crypto.subtle.verify(alg, k, b64(sig), dati);
+    } catch (e) { /* prova l'altro nome dell'algoritmo */ }
+  }
+  return false;
+}
+
+const cifre = n => String(n || '').replace(/\D/g, '');
+
+// Legge i campi di un evento Telnyx WhatsApp (la struttura esatta può variare: si cerca in più posti).
+function leggiTelnyx(p) {
+  const b = p.body && typeof p.body === 'object' ? p.body : {};
+  const from = (p.from && (p.from.phone_number || p.from)) || b.from || '';
+  const to = (Array.isArray(p.to) ? (p.to[0] || {}).phone_number : (p.to && (p.to.phone_number || p.to))) || b.to || '';
+  const t = p.text != null ? p.text : b.text;
+  let testo = typeof t === 'string' ? t : (t && t.body) || (typeof b.body === 'string' ? b.body : '');
+  const tipo = (b.type || p.message_type || 'text').toLowerCase();
+  if (!testo) testo = descriviMessaggio({ type: tipo, [tipo]: b[tipo] || p[tipo] || {} }) || '';
+  const nome = (b.profile && b.profile.name) || (b.contact && b.contact.name) || (p.from && p.from.name) || '';
+  const ts = parseInt(b.timestamp || 0, 10) || (Date.parse(p.received_at || '') / 1000) || Math.floor(Date.now() / 1000);
+  return { from: cifre(typeof from === 'string' ? from : ''), to: cifre(typeof to === 'string' ? to : ''), testo, tipo, nome, id: b.foreign_id || b.id || p.id || '', ts };
+}
+
+async function webhookTelnyx(raw, env, ctx) {
+  let ev;
+  try { ev = JSON.parse(new TextDecoder().decode(raw)); } catch { return ok('json', 400); }
+  const d = ev.data || {}, p = d.payload || {}, tipo = d.event_type || '';
+  const m = leggiTelnyx(p);
+  let lavoro = null;
+  if (tipo === 'message.received' && p.direction !== 'outbound' && m.from && !['edit', 'revoke', 'reaction'].includes(m.tipo)) {
+    lavoro = nuovoMessaggio(env, ctx, { id: m.id || d.id, from: m.from, timestamp: String(m.ts), type: 'text', text: { body: m.testo || '[messaggio]' } }, m.nome);
+  } else if (tipo === 'message.echo' && m.to && m.testo) {
+    lavoro = aggiungiStoria(m.to, 'li guira', m.testo); // risposta data da Paul con l'app del telefono
+  }
+  if (lavoro) ctx.waitUntil(lavoro.catch(e => console.error('wa telnyx', String(e))));
+  return ok();
+}
+
 // ---------- WhatsApp ----------
 
 async function firmaValida(request, raw, env) {
@@ -67,6 +124,21 @@ async function firmaValida(request, raw, env) {
 }
 
 async function inviaWhatsApp(env, waId, testo) {
+  if (env.TELNYX_API_KEY) {
+    const r = await fetch('https://api.telnyx.com/v2/messages/whatsapp', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + env.TELNYX_API_KEY },
+      body: JSON.stringify({ from: env.WA_NUMERO, to: '+' + cifre(waId), whatsapp_message: { type: 'text', text: { body: testo, preview_url: true } } }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      const e = (d.errors || [])[0] || {};
+      const txt = (e.title || '') + ' ' + (e.detail || '');
+      const scaduta = /24|window|re-engagement|131047/i.test(txt);
+      return { ok: false, motivo: scaduta ? 'Sono passate più di 24 ore dall\'ultimo messaggio dell\'ospite: WhatsApp non accetta più risposte libere. Rispondi dall\'app WhatsApp Business.' : 'Errore Telnyx ' + (e.code || r.status) + ': ' + txt.trim() };
+    }
+    return { ok: true };
+  }
   const r = await fetch(`${GRAPH}/${env.WA_PHONE_ID}/messages`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: 'Bearer ' + env.WA_TOKEN },
@@ -124,6 +196,10 @@ async function webhookWhatsApp(request, env, ctx) {
   }
   if (request.method !== 'POST') return ok('metodo', 405);
   const raw = await request.arrayBuffer();
+  if (request.headers.get('telnyx-signature-ed25519')) {
+    if (!(await firmaTelnyxValida(request, raw, env))) return ok('firma', 401);
+    return webhookTelnyx(raw, env, ctx);
+  }
   if (!(await firmaValida(request, raw, env))) return ok('firma', 401);
   let body;
   try { body = JSON.parse(new TextDecoder().decode(raw)); } catch { return ok('json', 400); }
