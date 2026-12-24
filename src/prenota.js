@@ -214,10 +214,10 @@ async function firma(env, testo) {
 async function ppToken(env) {
   const r = await fetch(PP_API() + '/v1/oauth2/token', {
     method: 'POST', body: 'grant_type=client_credentials',
-    headers: { authorization: 'Basic ' + btoa(PAYPAL.clientId + ':' + env.PAYPAL_SECRET), 'content-type': 'application/x-www-form-urlencoded' },
+    headers: { authorization: 'Basic ' + btoa(PAYPAL.clientId + ':' + String(env.PAYPAL_SECRET).trim()), 'content-type': 'application/x-www-form-urlencoded' },
   });
   const d = await r.json();
-  if (!d.access_token) throw new Error('paypal token ' + r.status);
+  if (!d.access_token) throw new Error('paypal token ' + r.status + ' ' + (d.error || '') + ' ' + (d.error_description || '') + ' (ambiente ' + PAYPAL.ambiente + ', secret di ' + String(env.PAYPAL_SECRET).trim().length + ' caratteri)');
   return d.access_token;
 }
 
@@ -226,9 +226,10 @@ async function ppOrdine(request, env) {
   let d; try { d = await request.json(); } catch (e) { return json({ errore: 'dati' }, 400); }
   const id = String(d.id || ''), acconto = parseInt(d.acconto, 10);
   if (!/^LG\d{6}-\d{4}$/.test(id) || !(acconto > 0) || d.firma !== await firma(env, id + '|' + acconto)) return json({ errore: 'firma' }, 400);
+  let tok; try { tok = await ppToken(env); } catch (e) { console.error(String(e.message)); return json({ errore: 'paypal' }, 502); }
   const r = await fetch(PP_API() + '/v2/checkout/orders', {
     method: 'POST',
-    headers: { authorization: 'Bearer ' + await ppToken(env), 'content-type': 'application/json', 'paypal-request-id': 'ord-' + id },
+    headers: { authorization: 'Bearer ' + tok, 'content-type': 'application/json', 'paypal-request-id': 'ord-' + id },
     body: JSON.stringify({
       intent: 'CAPTURE',
       purchase_units: [{ reference_id: id, custom_id: id, invoice_id: id, description: 'Acconto prenotazione ' + id + ' - Agriturismo Li Guira',
