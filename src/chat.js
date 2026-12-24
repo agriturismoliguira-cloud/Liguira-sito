@@ -2,7 +2,7 @@
 // Il testo con le informazioni sta qui sul server: il browser manda solo la conversazione.
 // Serve il segreto ANTHROPIC_API_KEY nelle impostazioni del Worker su Cloudflare.
 
-const INFO = `
+export const INFO = `
 Agriturismo Li Guira, Contrada Cannavali s.n.c., 84075 Stio (SA), nel Parco Nazionale del Cilento, a 500 m s.l.m.
 Casale in pietra del Cinquecento della famiglia Guida ("Li Guira" è il dialetto per "I Guida"). Seguono l'agriturismo Francesco e Paolo con Fernando e Agustina, che vivono sul posto.
 40 ettari tra uliveto e bosco. Selezionato da Naturhäuschen. 5,0 su Google (31 recensioni).

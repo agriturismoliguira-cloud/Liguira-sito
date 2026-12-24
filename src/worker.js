@@ -1,11 +1,13 @@
 // Worker del sito Li Guira.
 // - /api/chat               → assistente (src/chat.js)
 // - /api/prenota/…, /ical/… → prenotazioni dirette (src/prenota.js)
+// - /api/wa/…, /api/tg/…     → bozze WhatsApp approvate su Telegram (src/whatsapp.js)
 // - pagine del nuovo sito   → file in public/
 // - vecchie pagine WordPress → reindirizzate alle sezioni nuove
 // - tutto il resto (prenotazione Hotelier, wp-admin, wp-content…) → passa al server WordPress
 import { handleChat } from './chat.js';
 import { handlePrenota } from './prenota.js';
+import { handleWhatsApp } from './whatsapp.js';
 
 const CANONICAL = 'liguira.it';
 
@@ -49,6 +51,7 @@ export default {
 
     if (path === '/api/chat') return handleChat(request, env);
     if (path.startsWith('/api/prenota/') || path.startsWith('/ical/')) return handlePrenota(request, env, ctx);
+    if (path.startsWith('/api/wa/') || path.startsWith('/api/tg/')) return handleWhatsApp(request, env, ctx);
 
     // Anteprima su *.workers.dev: solo il nuovo sito, niente WordPress dietro.
     if (url.hostname.endsWith('.workers.dev')) return env.ASSETS.fetch(request);

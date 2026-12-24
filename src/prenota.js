@@ -89,20 +89,25 @@ function controllaDate(arrivo, partenza) {
 }
 
 async function disponibilita(url, env, ctx) {
-  const arrivo = url.searchParams.get('arrivo'), partenza = url.searchParams.get('partenza');
-  const ospiti = Math.max(1, Math.min(20, parseInt(url.searchParams.get('ospiti') || '2', 10) || 2));
+  const r = await calcolaDisponibilita(env, ctx, url.searchParams.get('arrivo'), url.searchParams.get('partenza'), url.searchParams.get('ospiti'));
+  return json(r, r.errore ? (r.errore === 'servizio' ? 503 : 400) : 200);
+}
+
+// Usata anche dalle bozze WhatsApp (src/whatsapp.js).
+export async function calcolaDisponibilita(env, ctx, arrivo, partenza, ospitiTxt) {
+  const ospiti = Math.max(1, Math.min(20, parseInt(ospitiTxt || '2', 10) || 2));
   const errore = controllaDate(arrivo, partenza);
-  if (errore) return json({ errore, apertura: APERTURA }, 400);
+  if (errore) return { errore, apertura: APERTURA };
   let occ;
-  try { occ = await occupati(env, ctx); } catch (e) { return json({ errore: 'servizio' }, 503); }
+  try { occ = await occupati(env, ctx); } catch (e) { return { errore: 'servizio' }; }
   const notti = (t(partenza) - t(arrivo)) / DAY;
   const alloggi = ALLOGGI.map(a => {
     const { totale, minNotti } = preventivo(a, arrivo, partenza);
     const motivo = a.ospiti < ospiti ? 'ospiti' : notti < minNotti ? 'minimo' : !libero(a.id, arrivo, partenza, occ) ? 'occupato' : '';
     return { id: a.id, nome: a.nome, ospiti: a.ospiti, totale, acconto: Math.round(totale * ACCONTO), minNotti, disponibile: !motivo, motivo };
   });
-  return json({ arrivo, partenza, notti, ospiti, alloggi, colazione: COLAZIONE * ospiti * notti,
-                cancellazioneGiorni: arrivo.slice(5, 7) === '08' ? CANCELLAZIONE.giorniAgosto : CANCELLAZIONE.giorni, esperienze: ESPERIENZE });
+  return { arrivo, partenza, notti, ospiti, alloggi, colazione: COLAZIONE * ospiti * notti,
+           cancellazioneGiorni: arrivo.slice(5, 7) === '08' ? CANCELLAZIONE.giorniAgosto : CANCELLAZIONE.giorni, esperienze: ESPERIENZE };
 }
 
 async function richiesta(request, env, ctx) {
