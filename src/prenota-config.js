@@ -56,3 +56,11 @@ export const ESPERIENZE = [
   { id: 'asado', nome: 'Asado cilentano', tipo: 'richiesta', prezzo: 50, unita: 'persona', min: 2,
     desc: 'Accendiamo la brace in tenuta per una cena all\u2019aria aperta.' },
 ];
+
+// PayPal Checkout: pagamento immediato dell'acconto nella pagina di prenotazione.
+// Il Client ID è pubblico; il Secret sta solo su Cloudflare (variabile segreta PAYPAL_SECRET).
+// Per passare ai pagamenti veri: ambiente 'live' e Client ID dell'app Live.
+export const PAYPAL = {
+  ambiente: 'sandbox',
+  clientId: 'BAALb_kJf6KEX0_Ab47Xn_wKcLIL9pbWAXRjst3QrnhRH8ZjXqTxLL2-aciBdcmho3Hr3XYLmSXsDi1txU',
+};

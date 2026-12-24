@@ -77,6 +77,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .espGrid h3{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--lino)}
 .espGrid .pz{color:var(--brace-2);font-weight:600}
 .ex img{width:120px;height:90px}
+#ppBox{margin-top:18px;max-width:420px}#ppBottoni{background:#fff;padding:14px;border-radius:4px}
 .pag{border:0;padding:0;margin:0;display:flex;gap:22px;flex-wrap:wrap;align-items:center}.pag legend{width:100%;margin-bottom:8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--lino-2)}.pag legend{float:left;width:100%}.pag label{flex-direction:row;gap:10px;align-items:center;font-size:15px;letter-spacing:0;text-transform:none;color:var(--lino);cursor:pointer}.pag input{width:22px;height:22px;min-height:0;padding:0;margin:0;accent-color:var(--brace)}
 .det{font-size:14px;background:none;border:0;color:var(--brace-2);text-decoration:underline;cursor:pointer;padding:6px 0;text-align:left;width:max-content;font-family:inherit}
 #detDlg{border:0;padding:0;width:min(1000px,96vw);height:92vh;max-width:none;max-height:none;background:var(--notte)}
@@ -129,8 +130,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     <img class="full" src="/img/colazione-vassoio.jpg" alt="Il vassoio della colazione" style="width:100%;max-height:220px;object-fit:cover">
     <label class="full chk"><span><input type="checkbox" name="colazione" id="colazione"> Aggiungi la colazione con prodotti dell'azienda e del territorio</span><small id="colPrezzo"></small></label>
     <fieldset class="full pag"><legend>Come preferisci pagare l'acconto?</legend>
-      <label><input type="radio" name="pagamento" value="revolut" checked> Carta o Revolut</label>
-      <label><input type="radio" name="pagamento" value="paypal"> PayPal</label>
+      <label><input type="radio" name="pagamento" value="paypal" checked> Subito, con PayPal o carta</label>
+      <label><input type="radio" name="pagamento" value="revolut"> Con un link via email (carta o Revolut)</label>
     </fieldset>
     <div class="full esp">
       <h3>Arricchisci il soggiorno</h3>
@@ -148,8 +149,9 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 
 <section id="fatto" hidden>
   <div class="ok">
-    <h2>Richiesta inviata</h2>
+    <h2 id="fattoTitolo">Richiesta inviata</h2>
     <p id="fattoTesto"></p>
+    <div id="ppBox" hidden><div id="ppBottoni"></div><p id="ppMsg" class="nota" role="status"></p></div>
   </div>
 </section>
 </main>
@@ -321,6 +323,36 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
   document.querySelector('#detDlg .x').onclick=function(){$('detDlg').close()};
   $('indietro').onclick=function(){ $('passo2').hidden=true; $('risultati').hidden=false };
 
+  // Pagamento immediato dell'acconto con i pulsanti PayPal (anche carta senza conto PayPal).
+  function pagaConPayPal(d){
+    $('fattoTitolo').textContent='Ultimo passo: paga l\u2019acconto';
+    $('fattoTesto').textContent='Il codice della tua prenotazione è '+d.id+'. Paga ora l\u2019acconto di '+eur(d.acconto)+' con PayPal o con la tua carta: appena il pagamento va a buon fine la prenotazione è confermata e ricevi la conferma via email.';
+    $('ppBox').hidden=false;
+    var post=function(u,b){return fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})};
+    var avvia=function(){
+      paypal.Buttons({
+        style:{layout:'vertical',color:'gold',shape:'rect',label:'pay'},
+        createOrder:function(){ return post('/api/prenota/paypal/ordine',{id:d.id,acconto:d.acconto,firma:d.paypal.firma}).then(function(o){ if(!o.ordine) throw new Error(o.errore); return o.ordine }) },
+        onApprove:function(data,actions){
+          $('ppMsg').textContent='Pagamento in corso\u2026';
+          return post('/api/prenota/paypal/cattura',{ordine:data.orderID}).then(function(c){
+            if(c.errore==='rifiutata') { $('ppMsg').textContent='Il pagamento è stato rifiutato: prova con un altro metodo.'; return actions.restart() }
+            if(!c.ok) throw new Error(c.errore);
+            $('ppBox').hidden=true; $('fattoTitolo').textContent='Prenotazione confermata';
+            $('fattoTesto').textContent='Grazie! Abbiamo ricevuto l\u2019acconto di '+eur(d.acconto)+'. La tua prenotazione '+d.id+' è confermata: trovi il riepilogo nella tua email. A presto a Li Guira!';
+          });
+        },
+        onCancel:function(){ $('ppMsg').textContent='Pagamento annullato. Le date restano bloccate per 24 ore: puoi riprovare qui, oppure ti mandiamo un link via email.' },
+        onError:function(){ $('ppMsg').textContent='Il pagamento non è riuscito. Riprova, oppure scrivici su WhatsApp: le date restano bloccate per 24 ore.' }
+      }).render('#ppBottoni');
+    };
+    if(window.paypal) return avvia();
+    var s=document.createElement('script');
+    s.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(d.paypal.clientId)+'&currency=EUR&intent=capture&components=buttons&locale=it_IT&enable-funding=card&disable-funding=paylater';
+    s.onload=avvia; s.onerror=function(){ $('ppMsg').textContent='PayPal non si è caricato: ti mandiamo il link di pagamento via email entro 24 ore.' };
+    document.head.appendChild(s);
+  }
+
   $('dati').addEventListener('submit',function(e){
     e.preventDefault(); msg('');
     var f=new FormData($('dati')), body={alloggio:scelto.id, arrivo:stato.arrivo, partenza:stato.partenza, ospiti:stato.ospiti, lingua:'it'};
@@ -332,6 +364,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
         if(!d.ok){ msg(ERR[d.errore]||'Invio non riuscito. Riprova o scrivici su WhatsApp.'); $('msg').scrollIntoView({block:'center'}); return }
         $('passo2').hidden=true; $('fatto').hidden=false;
         $('fattoTesto').textContent='Grazie! Il codice della tua richiesta è '+d.id+'. Abbiamo bloccato le date per 24 ore: a breve ricevi via email il link di pagamento'+(document.querySelector('input[name=pagamento]:checked').value==='paypal'?' PayPal':'')+' per l\u2019acconto di '+eur(d.acconto)+'. Con il pagamento la prenotazione è confermata.';
+        if(d.paypal) pagaConPayPal(d);
         $('fatto').scrollIntoView({behavior:'smooth'});
       }).catch(function(){ $('invia').disabled=false; $('invia').textContent='Invia la richiesta'; msg(ERR.servizio) });
   });

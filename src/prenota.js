@@ -1,4 +1,4 @@
-// Li Guira — prenotazioni dirette (versione Revolut Pro, semi-automatica).
+// Li Guira — prenotazioni dirette: acconto con PayPal (immediato) o con link Revolut Pro (semi-automatico).
 //
 //   GET  /api/prenota/disponibilita?arrivo=AAAA-MM-GG&partenza=AAAA-MM-GG&ospiti=N
 //   POST /api/prenota/richiesta     (JSON: alloggio, arrivo, partenza, ospiti, nome, cognome, email, telefono, note, lingua)
@@ -9,7 +9,11 @@
 //   PRENOTA_SCRIPT_URL  (testo)   URL /exec dell'app web Apps Script
 //   PRENOTA_TOKEN       (Secret)  parola segreta uguale a TOKEN nello script
 //   BOOKING_ICAL        (testo)   JSON {"nido":"https://...ics", ...} con i calendari esportati da Booking.com
-import { APERTURA, STAGIONI, ALLOGGI, COLLEGATI, ACCONTO, SCONTO_DIRETTO, COLAZIONE, CANCELLAZIONE, ESPERIENZE } from './prenota-config.js';
+//   PAYPAL_SECRET       (Secret)  Secret dell'app PayPal (Client ID e ambiente in prenota-config.js)
+//
+//   POST /api/prenota/paypal/ordine   {id, acconto, firma}  crea l'ordine PayPal per l'acconto
+//   POST /api/prenota/paypal/cattura  {ordine}              incassa e conferma la prenotazione nel foglio
+import { APERTURA, STAGIONI, ALLOGGI, COLLEGATI, ACCONTO, SCONTO_DIRETTO, COLAZIONE, CANCELLAZIONE, ESPERIENZE, PAYPAL } from './prenota-config.js';
 
 const DAY = 864e5;
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
@@ -130,13 +134,18 @@ async function richiesta(request, env, ctx) {
     arrivo: s('arrivo'), partenza: s('partenza'), notti: String(notti), ospiti: String(ospiti),
     totale: String(totale), acconto: String(Math.round(totale * ACCONTO)), colazione: String(colazione), cancGiorni: String(cancGiorni),
     esperienze: ex.testo, extraFissi: String(ex.fissi), extraRichiesta: String(ex.richiesta),
-    nome: s('nome'), cognome: s('cognome'), email: s('email'), telefono: s('telefono'), note: s('note'), lingua, pagamento: s('pagamento') === 'paypal' ? 'paypal' : 'revolut',
+    nome: s('nome'), cognome: s('cognome'), email: s('email'), telefono: s('telefono'), note: s('note'), lingua, pagamento: s('pagamento') === 'paypal' ? 'paypal' : 'revolut', pagaOra: s('pagamento') === 'paypal' && env.PAYPAL_SECRET ? 'si' : 'no',
   });
   try {
     const r = await fetch(env.PRENOTA_SCRIPT_URL, { method: 'POST', body, redirect: 'follow' });
     const out = await r.json();
     if (!out.ok) return json({ errore: out.errore || 'foglio' }, out.errore === 'occupato' ? 409 : 502);
-    return json({ ok: true, id: out.id, totale, acconto: Math.round(totale * ACCONTO) });
+    const acconto = Math.round(totale * ACCONTO);
+    const risp = { ok: true, id: out.id, totale, acconto };
+    if (s('pagamento') === 'paypal' && env.PAYPAL_SECRET) {
+      risp.paypal = { clientId: PAYPAL.clientId, firma: await firma(env, out.id + '|' + acconto) };
+    }
+    return json(risp);
   } catch (e) {
     console.error('invio richiesta', e);
     return json({ errore: 'servizio' }, 502);
@@ -192,11 +201,79 @@ function elenco() {
     headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300' } });
 }
 
+// ---------- PayPal ----------
+const PP_API = () => PAYPAL.ambiente === 'live' ? 'https://api-m.paypal.com' : 'https://api-m.sandbox.paypal.com';
+
+// Firma HMAC che lega codice e importo dell'acconto: chi paga non può cambiare la cifra.
+async function firma(env, testo) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.PRENOTA_TOKEN + '|paypal'), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(testo));
+  return btoa(String.fromCharCode(...new Uint8Array(sig))).replace(/[+/=]/g, c => ({ '+': '-', '/': '_', '=': '' })[c]);
+}
+
+async function ppToken(env) {
+  const r = await fetch(PP_API() + '/v1/oauth2/token', {
+    method: 'POST', body: 'grant_type=client_credentials',
+    headers: { authorization: 'Basic ' + btoa(PAYPAL.clientId + ':' + env.PAYPAL_SECRET), 'content-type': 'application/x-www-form-urlencoded' },
+  });
+  const d = await r.json();
+  if (!d.access_token) throw new Error('paypal token ' + r.status);
+  return d.access_token;
+}
+
+async function ppOrdine(request, env) {
+  if (request.method !== 'POST' || !env.PAYPAL_SECRET) return json({ errore: 'non configurato' }, 503);
+  let d; try { d = await request.json(); } catch (e) { return json({ errore: 'dati' }, 400); }
+  const id = String(d.id || ''), acconto = parseInt(d.acconto, 10);
+  if (!/^LG\d{6}-\d{4}$/.test(id) || !(acconto > 0) || d.firma !== await firma(env, id + '|' + acconto)) return json({ errore: 'firma' }, 400);
+  const r = await fetch(PP_API() + '/v2/checkout/orders', {
+    method: 'POST',
+    headers: { authorization: 'Bearer ' + await ppToken(env), 'content-type': 'application/json', 'paypal-request-id': 'ord-' + id },
+    body: JSON.stringify({
+      intent: 'CAPTURE',
+      purchase_units: [{ reference_id: id, custom_id: id, invoice_id: id, description: 'Acconto prenotazione ' + id + ' - Agriturismo Li Guira',
+        amount: { currency_code: 'EUR', value: acconto.toFixed(2) } }],
+      payment_source: { paypal: { experience_context: { brand_name: 'Agriturismo Li Guira', shipping_preference: 'NO_SHIPPING', user_action: 'PAY_NOW' } } },
+    }),
+  });
+  const o = await r.json();
+  if (!o.id) { console.error('paypal ordine', JSON.stringify(o)); return json({ errore: 'paypal' }, 502); }
+  return json({ ordine: o.id });
+}
+
+async function ppCattura(request, env) {
+  if (request.method !== 'POST' || !env.PAYPAL_SECRET) return json({ errore: 'non configurato' }, 503);
+  let d; try { d = await request.json(); } catch (e) { return json({ errore: 'dati' }, 400); }
+  const ordine = String(d.ordine || '');
+  if (!/^[A-Z0-9]{10,25}$/.test(ordine)) return json({ errore: 'dati' }, 400);
+  const r = await fetch(PP_API() + '/v2/checkout/orders/' + ordine + '/capture', {
+    method: 'POST', headers: { authorization: 'Bearer ' + await ppToken(env), 'content-type': 'application/json', 'paypal-request-id': 'cap-' + ordine },
+  });
+  const o = await r.json();
+  const cap = o.purchase_units && o.purchase_units[0] && o.purchase_units[0].payments && o.purchase_units[0].payments.captures && o.purchase_units[0].payments.captures[0];
+  if (!cap || cap.status !== 'COMPLETED') {
+    const rifiutata = o.details && o.details[0] && o.details[0].issue === 'INSTRUMENT_DECLINED';
+    console.error('paypal cattura', JSON.stringify(o));
+    return json({ errore: rifiutata ? 'rifiutata' : 'paypal' }, 402);
+  }
+  const id = cap.custom_id || (o.purchase_units[0].reference_id);
+  // Il pagamento è avvenuto: segniamo la prenotazione come confermata nel foglio (che manda le email).
+  let foglio = false;
+  try {
+    const body = new URLSearchParams({ token: env.PRENOTA_TOKEN, azione: 'pagato', id, importo: cap.amount.value, riferimento: 'PayPal ' + cap.id });
+    const f = await fetch(env.PRENOTA_SCRIPT_URL, { method: 'POST', body, redirect: 'follow' });
+    foglio = !!(await f.json()).ok;
+  } catch (e) { console.error('foglio pagato', e); }
+  return json({ ok: true, id, importo: cap.amount.value, foglio });
+}
+
 export async function handlePrenota(request, env, ctx) {
   const url = new URL(request.url);
   if (url.pathname === '/api/prenota/alloggi') return elenco();
   if (url.pathname === '/api/prenota/disponibilita') return disponibilita(url, env, ctx);
   if (url.pathname === '/api/prenota/richiesta') return richiesta(request, env, ctx);
+  if (url.pathname === '/api/prenota/paypal/ordine') return ppOrdine(request, env);
+  if (url.pathname === '/api/prenota/paypal/cattura') return ppCattura(request, env);
   const m = /^\/ical\/([a-z]+)\.ics$/.exec(url.pathname);
   if (m) return ical(m[1], env);
   return json({ errore: 'non trovato' }, 404);

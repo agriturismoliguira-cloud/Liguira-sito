@@ -36,7 +36,8 @@ function doGet(e) {
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
-  if (p.token !== TOKEN || p.azione !== 'richiesta') return out({ ok: false, errore: 'non autorizzato' });
+  if (p.token !== TOKEN || !['richiesta', 'pagato'].includes(p.azione)) return out({ ok: false, errore: 'non autorizzato' });
+  if (p.azione === 'pagato') return pagato(p);
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -56,6 +57,7 @@ function doPost(e) {
     set('Nome', p.nome); set('Cognome', p.cognome); set('Email', p.email); set('Telefono', p.telefono);
     set('Lingua', p.lingua); set('Note', p.note); set('id alloggio', p.alloggio);
     const paypal = p.pagamento === 'paypal';
+    const pagaOra = paypal && p.pagaOra === 'si'; // paga subito sul sito con i pulsanti PayPal
     set('Pagamento', paypal ? 'PayPal' : 'Revolut');
     sh.appendRow(riga);
     sh.getRange(sh.getLastRow(), C['Arrivo'], 1, 2).setNumberFormat('@').setValues([[p.arrivo, p.partenza]]);
@@ -79,7 +81,7 @@ function doPost(e) {
         'Email: ' + p.email + '  ·  Telefono: ' + (p.telefono || '—'),
         'Note: ' + (p.note || '—'),
         '',
-        'Cosa fare:',
+        (pagaOra ? 'L\'ospite sta pagando l\'acconto con PayPal direttamente sul sito: se il pagamento va a buon fine la prenotazione si conferma da sola e ti arriva un\'altra email. Se entro qualche ora non arriva, segui i passi qui sotto.\n' : '') + 'Cosa fare:',
         (paypal
           ? '1. App PayPal Business → Richiedi pagamento (o Fattura) → ' + p.acconto + ' € a ' + p.email + ' (descrizione: ' + id + '), poi copia il link.'
           : '1. App Revolut → conto Pro → Richiedi pagamento / Link di pagamento → ' + p.acconto + ' € (descrizione: ' + id + ').'),
@@ -89,7 +91,7 @@ function doPost(e) {
         'Se non puoi accettarla: menu Li Guira → Annulla (libera le date).'
       ].join('\n')
     });
-    mailOspite(p.email, p.lingua, 'ricevuta', { id: id, alloggio: p.nomeAlloggio, arrivo: p.arrivo, partenza: p.partenza, totale: p.totale, acconto: p.acconto, nome: p.nome, colazione: +p.colazione, canc: +p.cancGiorni, esperienze: p.esperienze || '', pagamento: paypal ? 'PayPal' : 'Revolut' });
+    if (!pagaOra) mailOspite(p.email, p.lingua, 'ricevuta', { id: id, alloggio: p.nomeAlloggio, arrivo: p.arrivo, partenza: p.partenza, totale: p.totale, acconto: p.acconto, nome: p.nome, colazione: +p.colazione, canc: +p.cancGiorni, esperienze: p.esperienze || '', pagamento: paypal ? 'PayPal' : 'Revolut' });
     return out({ ok: true, id: id });
   } finally {
     lock.releaseLock();
@@ -104,6 +106,36 @@ function onOpen() {
     .addItem('Conferma (pagato)', 'menuConferma')
     .addItem('Annulla', 'menuAnnulla')
     .addToUi();
+}
+
+// Pagamento PayPal completato sul sito: conferma la riga e manda le email (una volta sola).
+function pagato(p) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = foglio(), v = sh.getDataRange().getValues();
+    const i = v.findIndex((row, k) => k > 0 && row[C['ID'] - 1] === p.id);
+    if (i < 1) return out({ ok: false, errore: 'non trovata' });
+    const r = leggi(v[i], i + 1);
+    if (r.stato === 'confermata') return out({ ok: true, gia: true });
+    if (r.stato === 'annullata') {
+      invia({ to: DESTINATARIO, subject: 'ATTENZIONE ' + r.id + ': pagata una prenotazione annullata',
+        body: 'La riga ' + r.id + ' era annullata ma l\'ospite ' + r.nome + ' (' + r.email + ') ha pagato ' + p.importo + ' € con PayPal (' + p.riferimento + ').\nControlla la disponibilità: se le date sono libere rimetti la riga in attesa e confermala dal menu, altrimenti rimborsa da PayPal.' });
+      return out({ ok: true, annullata: true });
+    }
+    sh.getRange(r.n, C['Stato']).setValue('confermata');
+    sh.getRange(r.n, C['Blocco fino al']).setValue('');
+    sh.getRange(r.n, C['Link pagamento']).setValue(p.riferimento + ' · ' + p.importo + ' €');
+    sh.getRange(r.n, C['Pagamento']).setValue('PayPal');
+    mailOspite(r.email, r.lingua, 'confermata', r);
+    invia({ to: DESTINATARIO, replyTo: r.email,
+      subject: 'Pagata e confermata ' + r.id + ': ' + r.nomeAlloggio + ', ' + it(r.arrivo) + ' → ' + it(r.partenza),
+      body: 'L\'ospite ' + r.nome + ' (' + r.email + ') ha pagato l\'acconto di ' + p.importo + ' € con PayPal sul sito (' + p.riferimento + ').\n\n' +
+            'La prenotazione è confermata nel foglio e l\'ospite ha ricevuto la conferma. Non devi fare nulla.' });
+    return out({ ok: true });
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function menuLink() {
