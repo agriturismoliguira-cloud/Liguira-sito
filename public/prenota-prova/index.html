@@ -207,7 +207,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
       bt.onclick=function(){ PRE=a.id; $('arrivo').focus(); window.scrollTo({top:0,behavior:'smooth'}) }; riga.appendChild(bt);
       $('listaBase').appendChild(scheda(a,riga));
     });
-    var FE={aperitivo:'terrazza',zainetto:'esp-zainetto',ebike:'esp-ebike',pasta:'pasta',asado:'griglia'};
+    var FE={aperitivo:'aperitivo-prato',zainetto:'esp-zainetto',ebike:'esp-ebike',pasta:'pasta',asado:'asado-ospiti',bosco:'tenda-dentro'};
     d.esperienze=[{id:'colazione',nome:'Colazione',tipo:'fisso',prezzo:9,unita:'persona a notte',desc:'Croissant, pane tostato, marmellate fatte in casa, frutta fresca, frutta secca e succo. Si aggiunge con una spunta.'}].concat(d.esperienze);
     FE.colazione='colazione-vassoio';
     d.esperienze.forEach(function(e){
@@ -259,7 +259,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     if(!d.alloggi.some(function(a){return a.disponibile})) msg('Nessun alloggio libero per queste date. Prova altre date o scrivici su WhatsApp.');
   }
 
-  var FOTOESP={aperitivo:'terrazza',zainetto:'esp-zainetto',ebike:'esp-ebike',pasta:'pasta',asado:'griglia'};
+  var FOTOESP={aperitivo:'aperitivo-prato',zainetto:'esp-zainetto',ebike:'esp-ebike',pasta:'pasta',asado:'asado-ospiti',bosco:'tenda-dentro'};
   function opzioni(sel,da,a,suff1,suffN,def){sel.innerHTML='';for(var i=da;i<=a;i++){var o=document.createElement('option');o.value=i;o.textContent=i+' '+(i===1?suff1:suffN);if(i===def)o.selected=true;sel.appendChild(o)}}
   function esperienze(){
     var L=$('espLista'); L.innerHTML='';

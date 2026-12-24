@@ -55,6 +55,8 @@ export const ESPERIENZE = [
     desc: "Pasta fatta a mano con prodotti locali e degustazione dell'olio Ostium dei nostri ulivi." },
   { id: 'asado', nome: 'Asado cilentano', tipo: 'richiesta', prezzo: 50, unita: 'persona', min: 2,
     desc: 'Accendiamo la brace in tenuta per una cena all\u2019aria aperta.' },
+  { id: 'bosco', nome: 'Aperitivo privato nel bosco', tipo: 'richiesta', prezzo: 35, unita: 'persona', min: 2,
+    desc: 'La nostra tenda tra gli alberi tutta per voi, dal pomeriggio al tramonto: tagliere di prodotti locali, vino cilentano e lanterna.' },
 ];
 
 // PayPal Checkout: pagamento immediato dell'acconto nella pagina di prenotazione.

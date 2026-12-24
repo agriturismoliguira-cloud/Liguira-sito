@@ -194,6 +194,10 @@ footer a:hover{color:var(--lino)}
 .serv-grid div{border-top:1px solid rgba(210,115,58,.45);padding-top:20px}
 .serv-grid h3{font-size:25px;margin-bottom:8px}
 .serv-grid p{color:var(--cenere);font-size:15px}
+.serv-bar{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:center;margin-top:50px;border-top:1px solid rgba(210,115,58,.45);padding-top:26px}
+.serv-bar img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:2px}.serv-bar h3{font-size:25px;margin-bottom:8px}.serv-bar p{color:var(--cenere);font-size:15px}
+@media(max-width:760px){.serv-bar{grid-template-columns:1fr}}
+.foto-larga{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:2px;margin:40px 0 0}.stio .foto-larga{margin:0 0 28px}
 @media(max-width:860px){.serv-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.serv-grid{grid-template-columns:1fr}}
 .exp{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -382,6 +386,7 @@ footer a:hover{color:var(--lino)}
       </div>
     </div>
     <p class="punto rv">Wir liegen nicht am Meer. <em>Und genau darum geht es.</em></p>
+    <img class="rv foto-larga" src="../img/drone-liguira.jpg" alt="Li Guira von oben, zwischen Wiese und Wald" loading="lazy">
   </div>
 </section>
 
@@ -400,6 +405,7 @@ footer a:hover{color:var(--lino)}
     <img class="rv" src="../img/casale.jpg" alt="Das Casale aus Stein aus dem 16. Jahrhundert" loading="lazy">
   </div>
   <div class="wrap stio rv">
+    <img class="foto-larga" src="../img/stio-drone.jpg" alt="Stio von oben, mit der Kirche und den Bergen" loading="lazy">
     <h3>Stio – ein Ort, älter als sein Name</h3>
     <p>Das Dorf auf 675 Metern im Herzen des Parks war schon zur Zeit der Önotrer bewohnt, lange vor den römischen Straßen. Sein Name kommt vielleicht vom lateinischen <em>ostium</em>, „Eingang“: das Tor zum inneren Cilento und der Name unseres Öls. Vom 15. bis zum 17. Jahrhundert war die Fiera della Croce der wichtigste Markt des Cilento, und sie findet bis heute jedes Jahr Anfang September statt. Hier entspringt der Fluss Alento, und zu Fuß erreicht man das Valle dei Mulini, wo der Wald die alten Wassermühlen überwachsen hat.</p>
   </div>
@@ -443,6 +449,7 @@ footer a:hover{color:var(--lino)}
       <div class="rv"><h3>Eigenständige Unterkünfte</h3><p>Private Räume, schlicht und gepflegt. Nichts wird geteilt.</p></div>
       <div class="rv"><h3>Schnelles WLAN</h3><p>Es ist da, und es ist hervorragend. Aber deswegen kommt man nicht hierher.</p></div>
     </div>
+    <div class="serv-bar rv"><img src="../img/bar.jpg" alt="Die Vorratskammer mit Tresen und Getränkekühlschrank" loading="lazy"><div><h3>Vorratskammer und Bar</h3><p>Im Gemeinschaftsbereich gibt es eine Vorratskammer mit Tresen: Wein aus der Gegend, Bier und kalte Getränke, jederzeit für unsere Gäste.</p></div></div>
   </div>
 </section>
 
@@ -454,8 +461,8 @@ footer a:hover{color:var(--lino)}
     <div class="exp">
       <article class="rv"><img src="../img/fiume-pozza.jpg" alt="Der Fluss im Wald unterhalb von Li Guira" loading="lazy"><div class="txt"><span class="tag">Alte Pfade</span><h3>Hinunter zum Fluss</h3><p>Durch Olivenhaine und Wald hinunter zum Fluss, in Ruhe und ohne Eile. Mit dem Müller-Rucksack, unserem Wanderset.</p></div></article>
       <article class="rv"><img src="../img/pasta.jpg" alt="Kochkurs in Li Guira" loading="lazy"><div class="txt"><span class="tag">Handgemachte Pasta</span><h3>Hände in den Teig</h3><p>Mehl, Eier und überlieferte Handgriffe. Sie machen frische Pasta, wie man sie hier schon immer macht, und genießen sie danach in aller Ruhe.</p></div></article>
-      <article class="rv"><img src="../img/griglia.jpg" alt="Feuerstelle und Tische zwischen den Bäumen mit Lichterketten" loading="lazy"><div class="txt"><span class="tag">Feuer unter den Sternen</span><h3>Cilento-Grill &amp; Asado</h3><p>Zwischen den Bäumen wird das Feuer entfacht, das Fleisch gart langsam, die Lichter gehen an. Wir kochen, Sie genießen den Moment.</p></div></article>
-      <article class="rv"><img src="../img/terrazza.jpg" alt="Gedeckter Tisch im Freien mit Aussicht" loading="lazy"><div class="txt"><span class="tag">Goldene Stunde auf dem Land</span><h3>Aperitivo bei Sonnenuntergang</h3><p>Ein Tisch auf der Wiese, ein Glas in der Hand und die Sonne, die hinter den Hügeln versinkt. Nichts zu tun. Und genau das ist perfekt.</p></div></article>
+      <article class="rv"><img src="../img/asado-ospiti.jpg" alt="Feuerstelle und Tische zwischen den Bäumen mit Lichterketten" loading="lazy"><div class="txt"><span class="tag">Feuer unter den Sternen</span><h3>Cilento-Grill &amp; Asado</h3><p>Zwischen den Bäumen wird das Feuer entfacht, das Fleisch gart langsam, die Lichter gehen an. Wir kochen, Sie genießen den Moment.</p></div></article>
+      <article class="rv"><img src="../img/aperitivo-prato.jpg" alt="Gedeckter Tisch im Freien mit Aussicht" loading="lazy"><div class="txt"><span class="tag">Goldene Stunde auf dem Land</span><h3>Aperitivo bei Sonnenuntergang</h3><p>Ein Tisch auf der Wiese, ein Glas in der Hand und die Sonne, die hinter den Hügeln versinkt. Nichts zu tun. Und genau das ist perfekt.</p></div></article>
       <article class="rv"><img src="../img/cane.jpg" alt="Der Hofhund auf der Wiese" loading="lazy"><div class="txt"><span class="tag">Hunde willkommen</span><h3>Wirklich hundefreundlich</h3><p>Ihr Hund läuft frei über die Wiese, zwischen Olivenbäumen und Wald. Genau wie Sie.</p></div></article>
       <article class="rv"><img src="../img/ebike-borgo.jpg" alt="Hügel und Wälder im Nationalpark Cilento" loading="lazy"><div class="txt"><span class="tag">Mit dem E-Bike</span><h3>Wild Forest Ride</h3><p>Radeln Sie durch Wälder und Dörfer, über die Wege des Parks. Ohne Eile, ohne Mühe bergauf.</p></div></article>
     </div>
@@ -559,9 +566,15 @@ footer a:hover{color:var(--lino)}
       <figure class="rv"><img src="../img/cartello.jpg" alt="Das Holzschild von Li Guira" loading="lazy"><figcaption>angekommen</figcaption></figure>
       <figure class="rv"><img src="../img/mucche.jpg" alt="Weidende Kühe" loading="lazy"><figcaption>die Nachbarinnen</figcaption></figure>
       <figure class="rv"><img src="../img/ulivi.jpg" alt="Ein Olivenbaum vor dem Himmel" loading="lazy"><figcaption>Olivenbäume vor dem Himmel</figcaption></figure>
-      <figure class="rv"><img src="../img/luci.jpg" alt="Der Garten am Abend mit Lichterketten" loading="lazy"><figcaption>wenn die Lichter angehen</figcaption></figure>
+      <figure class="rv"><img src="../img/volpe.jpg" alt="Ein Fuchs zwischen den Olivenbäumen" loading="lazy"><figcaption>ein Fuchs zwischen den Oliven</figcaption></figure>
+      <figure class="rv"><img src="../img/casale-montagne.jpg" alt="Das Casale vor den Bergen" loading="lazy"><figcaption>das Casale am Morgen</figcaption></figure>
+      <figure class="rv"><img src="../img/cena-lucine.jpg" alt="Abendessen auf der Wiese unter der Lichterkette" loading="lazy"><figcaption>wenn die Lichter angehen</figcaption></figure>
+      <figure class="rv"><img src="../img/vela-luna.jpg" alt="Das Sonnensegel mit Lichtern und dem Mond" loading="lazy"><figcaption>das Segel und der Mond</figcaption></figure>
       <figure class="rv"><img src="../img/cascata.jpg" alt="Der Fluss im Wald" loading="lazy"><figcaption>unten am Fluss</figcaption></figure>
+      <figure class="rv"><img src="../img/panchina-bosco.jpg" alt="Eine Bank im Wald am Fluss" loading="lazy"><figcaption>eine Rast im Wald</figcaption></figure>
+      <figure class="rv"><img src="../img/cinghiali.jpg" alt="Wildschweine mit Frischlingen im Olivenhain" loading="lazy"><figcaption>Besuch im Morgengrauen</figcaption></figure>
       <figure class="rv"><img src="../img/orto.jpg" alt="Ein Korb Zucchini im Gemüsegarten" loading="lazy"><figcaption>vom Garten auf den Tisch</figcaption></figure>
+      <figure class="rv"><img src="../img/pesche.jpg" alt="Pfirsichspalten und Tonkrüge" loading="lazy"><figcaption>Pfirsiche für unsere Marmeladen</figcaption></figure>
     </div>
   </div>
 </section>
