@@ -18,7 +18,7 @@ EN = f'''<div class="draft">DRAFT TO BE CHECKED BY THE ACCOUNTANT · highlighted
 <tr><th>Business</th><td>Emma Cioffi — Agriturismo Li Guira</td></tr>
 <tr><th>Address</th><td>Contrada Cannavali SNC, 84075 Stio (SA), Italy</td></tr>
 <tr><th>VAT number</th><td>IT09487501216</td></tr>
-<tr><th>Registration</th><td>{T('[Salerno Chamber of Commerce, REA no.]')}</td></tr>
+<tr><th>Registration</th><td>Salerno Chamber of Commerce, REA SA 483282</td></tr>
 <tr><th>Certified email (PEC)</th><td>emmacioffi@lamiapec.it</td></tr>
 <tr><th>Contact</th><td>WhatsApp +39 320 146 4485 · email info@liguira.it</td></tr>
 </table>
@@ -109,7 +109,7 @@ DE = f'''<div class="draft">ENTWURF, VOM STEUERBERATER ZU PRÜFEN · markierte S
 <tr><th>Betrieb</th><td>Emma Cioffi — Agriturismo Li Guira</td></tr>
 <tr><th>Sitz</th><td>Contrada Cannavali SNC, 84075 Stio (SA), Italien</td></tr>
 <tr><th>USt-IdNr.</th><td>IT09487501216</td></tr>
-<tr><th>Registrierung</th><td>{T('[Handelskammer Salerno, REA-Nr.]')}</td></tr>
+<tr><th>Registrierung</th><td>Handelskammer Salerno, REA SA 483282</td></tr>
 <tr><th>Zertifizierte E-Mail (PEC)</th><td>emmacioffi@lamiapec.it</td></tr>
 <tr><th>Kontakt</th><td>WhatsApp +39 320 146 4485 · E-Mail info@liguira.it</td></tr>
 </table>
