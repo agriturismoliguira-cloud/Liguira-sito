@@ -712,7 +712,7 @@ footer a:hover{color:var(--lino)}
 
 <footer>
   <div class="wrap">
-    <div><span class="logo">Li <span>Guira</span></span><br>Agriturismo · Contrada Cannavali, 84075 Stio (SA)</div>
+    <div><span class="logo">Li <span>Guira</span></span><br>Agriturismo · Contrada Cannavali, 84075 Stio (SA)<br><small>Emma Cioffi · P.IVA IT09487501216</small></div>
     <div><a href="https://www.google.com/maps/place/?q=place_id:ChIJ74JvErpNORMRMhG416fkG_o" target="_blank" rel="noopener">Come arrivare</a> · <a href="https://wa.me/393201464485" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:info@liguira.it">Email</a> · <a href="/adotta/it/" target="_blank" rel="noopener">Olio Ostium e Adotta un ulivo</a></div>
   </div>
 </footer>
@@ -768,9 +768,9 @@ const fab=document.getElementById('chatFab'),box=document.getElementById('chat')
 const lang=(document.documentElement.lang||'it').slice(0,2);
 const WA='https://wa.me/393201464485';
 const T={
- it:{hi:"Ciao! Sono l'assistente di Li Guira. Chiedimi degli alloggi, delle esperienze o di come arrivare.",err:"In questo momento non riesco a rispondere. Scrivici su WhatsApp: ",wait:"…"},
- en:{hi:"Hi! I'm the Li Guira assistant. Ask me about our rooms, experiences or how to get here.",err:"I can't answer right now. Message us on WhatsApp: ",wait:"…"},
- de:{hi:"Hallo! Ich bin der Assistent von Li Guira. Fragen Sie mich zu Unterkünften, Erlebnissen oder der Anreise.",err:"Ich kann gerade nicht antworten. Schreiben Sie uns per WhatsApp: ",wait:"…"}
+ it:{hi:"Ciao! Sono l'assistente virtuale di Li Guira, basato sull'intelligenza artificiale: chiedimi degli alloggi, delle esperienze o di come arrivare. Posso sbagliare: per prezzi e disponibilità fa fede la conferma che ricevi da noi.",err:"In questo momento non riesco a rispondere. Scrivici su WhatsApp: ",wait:"…"},
+ en:{hi:"Hi! I'm Li Guira's virtual assistant, powered by artificial intelligence: ask me about our rooms, experiences or how to get here. I can make mistakes: for prices and availability, the confirmation you receive from us is what counts.",err:"I can't answer right now. Message us on WhatsApp: ",wait:"…"},
+ de:{hi:"Hallo! Ich bin der virtuelle Assistent von Li Guira und arbeite mit künstlicher Intelligenz: Fragen Sie mich zu Unterkünften, Erlebnissen oder der Anreise. Ich kann mich irren: Für Preise und Verfügbarkeit gilt unsere Bestätigung.",err:"Ich kann gerade nicht antworten. Schreiben Sie uns per WhatsApp: ",wait:"…"}
 }[lang]||null;
 const history=[];
 function add(text,who,link){

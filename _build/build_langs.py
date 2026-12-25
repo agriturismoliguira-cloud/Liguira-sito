@@ -23,6 +23,7 @@ T = [
 ('<link rel="canonical" href="https://liguira.it/">', '<link rel="canonical" href="https://liguira.it/en/">', '<link rel="canonical" href="https://liguira.it/de/">'),
 ('<meta property="og:url" content="https://liguira.it/">', '<meta property="og:url" content="https://liguira.it/en/">', '<meta property="og:url" content="https://liguira.it/de/">'),
 ('<meta property="og:locale" content="it_IT">', '<meta property="og:locale" content="en_GB">', '<meta property="og:locale" content="de_DE">'),
+('<small>Emma Cioffi · P.IVA IT09487501216</small>', '<small>Emma Cioffi · VAT IT09487501216</small>', '<small>Emma Cioffi · USt-IdNr. IT09487501216</small>'),
 # --- nav
 ('<a href="#luogo">Il luogo</a>', '<a href="#luogo">The place</a>', '<a href="#luogo">Der Ort</a>'),
 ('<a href="#storia">Storia</a>', '<a href="#storia">Story</a>', '<a href="#storia">Geschichte</a>'),
