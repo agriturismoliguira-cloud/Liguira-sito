@@ -23,7 +23,7 @@ T = [
 ('<link rel="canonical" href="https://liguira.it/">', '<link rel="canonical" href="https://liguira.it/en/">', '<link rel="canonical" href="https://liguira.it/de/">'),
 ('<meta property="og:url" content="https://liguira.it/">', '<meta property="og:url" content="https://liguira.it/en/">', '<meta property="og:url" content="https://liguira.it/de/">'),
 ('<meta property="og:locale" content="it_IT">', '<meta property="og:locale" content="en_GB">', '<meta property="og:locale" content="de_DE">'),
-('<small>Agriturismo Li Guira di Emma Cioffi · P.IVA IT09487501216 · REA SA 483282 · PEC emmacioffi@lamiapec.it</small>', '<small>Agriturismo Li Guira, owned by Emma Cioffi · VAT IT09487501216 · REA SA 483282 · PEC emmacioffi@lamiapec.it</small>', '<small>Agriturismo Li Guira, Inhaberin Emma Cioffi · USt-IdNr. IT09487501216 · REA SA 483282 · PEC emmacioffi@lamiapec.it</small>'),
+('<small>Agriturismo Li Guira di Emma Cioffi, impresa individuale · P.IVA IT09487501216 · REA SA 483282 · PEC emmacioffi@lamiapec.it · CIN IT065145B5ZWXXJ8OE</small>', '<small>Agriturismo Li Guira, Emma Cioffi, sole proprietorship · VAT IT09487501216 · REA SA 483282 · PEC emmacioffi@lamiapec.it · CIN IT065145B5ZWXXJ8OE</small>', '<small>Agriturismo Li Guira, Emma Cioffi, Einzelunternehmen · USt-IdNr. IT09487501216 · REA SA 483282 · PEC emmacioffi@lamiapec.it · CIN IT065145B5ZWXXJ8OE</small>'),
 # --- nav
 ('<a href="#luogo">Il luogo</a>', '<a href="#luogo">The place</a>', '<a href="#luogo">Der Ort</a>'),
 ('<a href="#storia">Storia</a>', '<a href="#storia">Story</a>', '<a href="#storia">Geschichte</a>'),
