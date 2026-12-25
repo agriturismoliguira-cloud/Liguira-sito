@@ -14,7 +14,7 @@ const CANONICAL = 'liguira.it';
 
 // Percorsi serviti dal nuovo sito.
 const NEW_EXACT = new Set(['/', '/robots.txt', '/sitemap.xml', '/index.html', '/adotta', '/en', '/en/', '/en/index.html', '/de', '/de/', '/de/index.html']);
-const NEW_PREFIX = ['/privacy/', '/en/privacy/', '/de/privacy/', '/img/', '/video/', '/pdf/', '/adotta/', '/prenota/', '/alloggi/', '/en/prenota/', '/en/alloggi/', '/de/prenota/', '/de/alloggi/'];
+const NEW_PREFIX = ['/privacy/', '/en/privacy/', '/de/privacy/', '/img/', '/video/', '/pdf/', '/ulivo/', '/adotta/', '/prenota/', '/alloggi/', '/en/prenota/', '/en/alloggi/', '/de/prenota/', '/de/alloggi/'];
 
 // Vecchie pagine del sito WordPress → sezioni del nuovo sito.
 const REDIRECTS = {
@@ -93,6 +93,15 @@ export default {
 
     // /prenota, /en/prenota, /alloggi… senza slash finale → stessa pagina con lo slash (altrimenti finirebbero a WordPress).
     if (NEW_PREFIX.includes(path + '/')) return Response.redirect('https://' + CANONICAL + path + '/' + url.search, 301);
+
+    // Ultima foto dell'uliveto, caricata dalla telecamera sul server stream.liguira.it.
+    if (path === '/ulivo/ultima.jpg' || path === '/ulivo/ora.txt') {
+      const r = await fetch('https://stream.liguira.it' + path, { cf: { cacheTtl: 120, cacheEverything: true } });
+      if (!r.ok) return new Response('Foto non disponibile', { status: 404 });
+      const h = new Headers(r.headers);
+      h.set('Cache-Control', 'public, max-age=120');
+      return new Response(r.body, { status: 200, headers: h });
+    }
 
     const wpQuery = [...url.searchParams.keys()].some(k => !TRACKING.test(k));
     const isNew = (NEW_EXACT.has(path) && !(path === '/' && wpQuery)) || NEW_PREFIX.some(p => path.startsWith(p));
