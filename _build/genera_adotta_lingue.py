@@ -24,6 +24,8 @@ for L, (title, desc) in META.items():
     s = re.sub(r'(src|poster|href|data-src)="(media/|condizioni\.html|privacy\.html|legal\.css)', r'\1="../\2', s)
     # link dentro i testi tradotti (stringhe JavaScript con virgolette escape)
     s = re.sub(r'href=\\"(condizioni\.html|privacy\.html)\\"', r'href=\\"../\1\\"', s)
+    # condizioni di vendita tradotte (adotta/en/condizioni.html, adotta/de/condizioni.html): link del piè di pagina
+    s = s.replace('href="../condizioni.html" data-t="ft_cond"', 'href="condizioni.html" data-t="ft_cond"')
     # pulsanti lingua: aprono la pagina della lingua invece di tradurre sul posto
     s = s.replace('<button data-l="de" class="on">DE</button><button data-l="en">EN</button>',
                   '<button data-l="it">IT</button><button data-l="de">DE</button><button data-l="en">EN</button>')
