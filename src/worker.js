@@ -37,6 +37,8 @@ const REDIRECTS = {
   '/prenota-prova/': '/prenota/',
   '/adotta/privacy.html/': '/privacy/',
   '/privacy-policy/': '/privacy/',
+  '/en/privacy-policy-english/': '/en/privacy/',
+  '/de/de-datenschutzerklaerung/': '/de/privacy/',
   '/de/erlebnisse/': '/de/#esperienze',
   '/de/unterkunfte/': '/de/#alloggi',
   '/de/olivenhof-cilento/': '/de/#storia',
