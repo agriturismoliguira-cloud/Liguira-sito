@@ -9,7 +9,7 @@ var T={
  it:['Usiamo cookie di Meta (Facebook/Instagram) per misurare le nostre pubblicità. Le statistiche del sito non usano cookie.','Accetta','Rifiuta','Informativa','Cookie'],
  en:['We use Meta (Facebook/Instagram) cookies to measure our ads. Our site statistics use no cookies.','Accept','Decline','Privacy notice','Cookies'],
  de:['Wir verwenden Cookies von Meta (Facebook/Instagram), um unsere Werbung zu messen. Unsere Website-Statistik verwendet keine Cookies.','Akzeptieren','Ablehnen','Datenschutz','Cookies']
-};T=T[L]||T.it;
+};T=T[L]||T.it; var PRIV=L==='en'?'/en/privacy/':L==='de'?'/de/privacy/':'/privacy/';
 function get(){ try{return localStorage.getItem(K)}catch(e){return null} }
 function set(v){ try{localStorage.setItem(K,v)}catch(e){} }
 var avviato=false, coda=[];
@@ -25,7 +25,7 @@ function banner(){
  if(document.getElementById('lgck')) return;
  var d=document.createElement('div'); d.id='lgck';
  d.setAttribute('style','position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;max-width:560px;margin:0 auto;background:#1f1a14;color:#f3ede2;border-radius:12px;padding:14px 16px;font:14px/1.45 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35)');
- d.innerHTML='<div></div><div style="display:flex;gap:10px;margin-top:10px;align-items:center;flex-wrap:wrap"><button data-v="si" style="background:#c8692e;color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer"></button><button data-v="no" style="background:transparent;color:#f3ede2;border:1px solid #6b5f50;border-radius:8px;padding:9px 16px;font:inherit;cursor:pointer"></button><a href="/adotta/privacy.html#cookie" style="color:#d9c7a8;margin-left:auto"></a></div>';
+ d.innerHTML='<div></div><div style="display:flex;gap:10px;margin-top:10px;align-items:center;flex-wrap:wrap"><button data-v="si" style="background:#c8692e;color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer"></button><button data-v="no" style="background:transparent;color:#f3ede2;border:1px solid #6b5f50;border-radius:8px;padding:9px 16px;font:inherit;cursor:pointer"></button><a href="'+PRIV+'#cookie" style="color:#d9c7a8;margin-left:auto"></a></div>';
  d.firstChild.textContent=T[0]; var b=d.querySelectorAll('button'); b[0].textContent=T[1]; b[1].textContent=T[2]; d.querySelector('a').textContent=T[3];
  d.addEventListener('click',function(e){ var v=e.target.getAttribute&&e.target.getAttribute('data-v'); if(!v) return; set(v); d.remove(); if(v==='si') avvia(); });
  document.body.appendChild(d);
@@ -33,7 +33,13 @@ function banner(){
 window.lgCookie=banner;
 var c=get(); if(c==='si') avvia(); else if(c!=='no') banner();
 // Link "Cookie" nel piè di pagina, per cambiare scelta.
-var ft=document.querySelector('footer'); if(ft){ var a=document.createElement('a'); a.href='#'; a.textContent=' · '+T[4]; a.style.color='inherit'; a.onclick=function(e){e.preventDefault();banner()}; (ft.querySelector('div')||ft).appendChild(a); }
+var a=document.createElement('a'); a.href='#'; a.textContent=T[4]; a.style.color='inherit'; a.onclick=function(e){e.preventDefault();banner()};
+var pv=document.createElement('a'); pv.href=PRIV; pv.textContent=L==='de'?'Datenschutz':'Privacy'; pv.style.color='inherit';
+var ft=document.querySelector('footer');
+if(location.pathname.indexOf('/privacy/')<0){
+ if(ft){ var box=ft.querySelector('.wrap > div:last-child')||ft.querySelector('div')||ft; if(!ft.querySelector('a[href*="privacy"]')){ box.appendChild(document.createTextNode(' · ')); box.appendChild(pv); } box.appendChild(document.createTextNode(' · ')); box.appendChild(a); }
+ else { var q=document.createElement('p'); q.setAttribute('style','text-align:center;font-size:13px;opacity:.7;margin:28px 0 36px'); q.appendChild(pv); q.appendChild(document.createTextNode(' · ')); q.appendChild(a); document.body.appendChild(q); }
+} else if(ft){ (ft.querySelector('div')||ft).appendChild(document.createTextNode(' · ')); (ft.querySelector('div')||ft).appendChild(a); }
 
 // Eventi
 var p=location.pathname;
