@@ -7,6 +7,7 @@
 // - tutto il resto (prenotazione Hotelier, wp-admin, wp-content…) → passa al server WordPress
 import { handleChat } from './chat.js';
 import { handlePrenota } from './prenota.js';
+import { scheduledUliveto } from './uliveto.js';
 import { CONSENSO } from './consenso.js';
 import { handleWhatsApp } from './whatsapp.js';
 
@@ -58,6 +59,10 @@ function conStatistiche(r) {
 }
 
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(scheduledUliveto(event, env));
+  },
+
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;

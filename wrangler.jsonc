@@ -18,5 +18,7 @@
   "workers_dev": true,
   "observability": { "enabled": true },
   // Non cancellare le variabili impostate dal pannello di Cloudflare a ogni pubblicazione.
-  "keep_vars": true
+  "keep_vars": true,
+  // Controllo telecamera uliveto ogni 15 minuti; time-lapse su Telegram il lunedì alle 8 (7:05 UTC).
+  "triggers": { "crons": ["*/15 * * * *", "5 7 * * 1"] }
 }
