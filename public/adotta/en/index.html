@@ -81,6 +81,8 @@ section{padding:92px 0}
 
 /* filiera video */
 .filiera{background:var(--notte2)}
+.ora{margin:28px 0 0}.ora img{width:100%;border-radius:12px;display:block;background:var(--cenere)}.ora figcaption{font-size:13px;color:var(--crema2);margin-top:10px}
+
 .clips{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
 .clip{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:9/14;background:var(--cenere)}
 .clip video{width:100%;height:100%;object-fit:cover}
@@ -218,6 +220,15 @@ footer .logo{font-size:26px;color:var(--crema);display:block;margin-bottom:8px}
       <div class="clip"><video data-src="../media/molitura.mp4" poster="../media/molitura.jpg" muted loop playsinline></video><span data-t="c2">La molitura</span></div>
       <div class="clip"><video data-src="../media/olio.mp4" poster="../media/olio.jpg" muted loop playsinline></video><span data-t="c3">L'olio nuovo</span></div>
     </div>
+  </div>
+</section>
+
+<section class="adesso" id="adesso" style="padding-top:0">
+  <div class="wrap fade">
+    <div class="eyebrow" data-t="now_eye">Dalla telecamera tra gli ulivi</div>
+    <h2 data-t="now_h">L'uliveto, adesso.</h2>
+    <p class="lead" data-t="now_p">Una foto nuova ogni dieci minuti dai nostri ulivi a Stio. Di notte la telecamera vede con gli infrarossi.</p>
+    <figure class="ora"><img src="/ulivo/ultima.jpg" alt="L'uliveto dell'Agriturismo Li Guira visto dalla telecamera" loading="lazy" onerror="document.getElementById('adesso').hidden=true"><figcaption><span data-t="now_upd">Ultimo scatto</span> <span id="ora-quando"></span></figcaption></figure>
   </div>
 </section>
 
@@ -379,6 +390,10 @@ const T = {
 "os_eye": "The label",
 "os_h": "Ostium, the oil of Stio.",
 "os_p": "Agriturismo Li Guira's oil is called Ostium, a name inspired by the original name of Stio: the village where our olive trees grow and where the farm stands.",
+"now_eye": "From the camera among the olive trees",
+"now_h": "The olive grove, right now.",
+"now_p": "A new photo every ten minutes from our olive trees in Stio. At night the camera sees in infrared.",
+"now_upd": "Last shot",
 "fil_eye": "2026 harvest",
 "fil_h": "From the grove to the mill, the same night.",
 "fil_p": "Olives picked by day reach the mill in the evening. The oil you receive is this one, no other.",
@@ -480,6 +495,10 @@ const T = {
 "os_eye": "Das Etikett",
 "os_h": "Ostium, das Öl von Stio.",
 "os_p": "Das Öl des Agriturismo Li Guira heißt Ostium – ein Name, der auf den alten Namen von Stio zurückgeht: das Dorf, in dem unsere Olivenbäume wachsen und in dem der Agriturismo liegt.",
+"now_eye": "Von der Kamera zwischen den Olivenbäumen",
+"now_h": "Der Olivenhain, jetzt.",
+"now_p": "Alle zehn Minuten ein neues Foto von unseren Olivenbäumen in Stio. Nachts sieht die Kamera mit Infrarot.",
+"now_upd": "Letzte Aufnahme",
 "fil_eye": "Ernte 2026",
 "fil_h": "Vom Olivenhain in die Ölmühle, noch am selben Abend.",
 "fil_p": "Die tagsüber geernteten Oliven kommen am Abend in die Mühle. Sie erhalten genau dieses Öl, kein anderes.",
@@ -626,6 +645,11 @@ f.addEventListener('submit', async ev=>{
 });
 setLang('en');
 calc();
+</script>
+<script>
+fetch('/ulivo/ora.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const d=new Date(t.trim());if(isNaN(d))return;
+const l=document.documentElement.lang||'it';const f=new Intl.DateTimeFormat(l==='de'?'de-DE':l==='en'?'en-GB':'it-IT',{timeZone:'Europe/Rome',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+document.getElementById('ora-quando').textContent='· '+f.format(d)+(l==='it'?' (ora italiana)':l==='de'?' (italienische Zeit)':' (Italian time)');}).catch(()=>{});
 </script>
 </body>
 </html>
