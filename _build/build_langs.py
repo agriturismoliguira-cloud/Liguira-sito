@@ -169,7 +169,7 @@ T = [
 ('<h3>Yoga tra gli ulivi</h3><p>Respira, rallenta, ritrova il tuo ritmo. Sessioni immerse nella natura.</p>',
  '<h3>Yoga among the olive trees</h3><p>Breathe, slow down, find your own rhythm. Sessions surrounded by nature.</p>',
  '<h3>Yoga zwischen Olivenbäumen</h3><p>Atmen, langsamer werden, den eigenen Rhythmus finden. Yogastunden mitten in der Natur.</p>'),
-('alt="Il prato comune con i tavoli, le sdraio e il braciere"', 'alt="The shared lawn with tables, deckchairs and the fire pit"', 'alt="Die gemeinsame Wiese mit Tischen, Liegestühlen und Feuerschale"'),
+('alt="Il braciere acceso sul prato al tramonto, con le lucine tra gli alberi"', 'alt="The fire pit lit on the lawn at dusk, with string lights in the trees"', 'alt="Die brennende Feuerschale auf der Wiese in der Dämmerung, mit Lichterketten in den Bäumen"'),
 ('<h3>Braciere sotto le stelle</h3><p>Il prato è di tutti: tavoli, sdraio, lucine tra gli alberi e il braciere con la legna pronta. Lo accendete quando volete e sopra avete un cielo senza inquinamento luminoso.</p>',
  '<h3>Fire under the stars</h3><p>The lawn is for everyone: tables, deckchairs, lights among the trees and the fire pit with the wood ready. Light it whenever you like, under a sky with no light pollution.</p>',
  '<h3>Feuer unter den Sternen</h3><p>Die Wiese gehört allen: Tische, Liegestühle, Lichter zwischen den Bäumen und die Feuerschale mit bereitliegendem Holz. Zünden Sie sie an, wann Sie wollen, unter einem Himmel ohne Lichtverschmutzung.</p>'),
