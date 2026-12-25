@@ -49,7 +49,10 @@ const TRACKING = /^(utm_\w+|fbclid|gclid|msclkid|ref|lang)$/;
 const WEB_ANALYTICS = '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "e474d49dd8784c179c8234a4399ee4d1"}\'></script>';
 function conStatistiche(r) {
   if (!(r.headers.get('content-type') || '').includes('text/html')) return r;
-  return new HTMLRewriter().on('body', { element(e) { e.append(WEB_ANALYTICS + CONSENSO, { html: true }); } }).transform(r);
+  return new HTMLRewriter()
+    .on('head', { element(e) { e.append('<meta name="facebook-domain-verification" content="rx202l34oislrbmi2xwll99bvpjllj">', { html: true }); } })
+    .on('body', { element(e) { e.append(WEB_ANALYTICS + CONSENSO, { html: true }); } })
+    .transform(r);
 }
 
 export default {
