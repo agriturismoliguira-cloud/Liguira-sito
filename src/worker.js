@@ -7,6 +7,7 @@
 // - tutto il resto (prenotazione Hotelier, wp-admin, wp-content…) → passa al server WordPress
 import { handleChat } from './chat.js';
 import { handlePrenota } from './prenota.js';
+import { CONSENSO } from './consenso.js';
 import { handleWhatsApp } from './whatsapp.js';
 
 const CANONICAL = 'liguira.it';
@@ -44,11 +45,11 @@ const REDIRECTS = {
 // Parametri che non riguardano WordPress (campagne, social): la home resta quella nuova.
 const TRACKING = /^(utm_\w+|fbclid|gclid|msclkid|ref|lang)$/;
 
-// Cloudflare Web Analytics (senza cookie): aggiunge lo script di misura alle pagine HTML del nuovo sito.
+// Cloudflare Web Analytics (senza cookie) + banner cookie con Meta Pixel (src/consenso.js) su tutte le pagine HTML del nuovo sito.
 const WEB_ANALYTICS = '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "e474d49dd8784c179c8234a4399ee4d1"}\'></script>';
 function conStatistiche(r) {
   if (!(r.headers.get('content-type') || '').includes('text/html')) return r;
-  return new HTMLRewriter().on('body', { element(e) { e.append(WEB_ANALYTICS, { html: true }); } }).transform(r);
+  return new HTMLRewriter().on('body', { element(e) { e.append(WEB_ANALYTICS + CONSENSO, { html: true }); } }).transform(r);
 }
 
 export default {
