@@ -421,8 +421,8 @@ T = [
 # --- foto aggiunte (dicembre 2026)
 ("alt=\"Li Guira dall'alto, tra il prato e il bosco\"", 'alt="Li Guira from above, between the meadow and the woods"', 'alt="Li Guira von oben, zwischen Wiese und Wald"'),
 ("alt=\"Stio dall'alto, con la chiesa e le montagne\"", 'alt="Stio from above, with its church and the mountains"', 'alt="Stio von oben, mit der Kirche und den Bergen"'),
-('alt="La dispensa con il bancone e il frigo delle bevande"', 'alt="The pantry bar with its counter and drinks fridge"', 'alt="Die Vorratskammer mit Tresen und Getränkekühlschrank"'),
-('<h3>Dispensa e bar</h3>', '<h3>Pantry and bar</h3>', '<h3>Vorratskammer und Bar</h3>'),
+('alt="La dispensa con il bancone in legno e il vino del territorio"', 'alt="The pantry with its wooden counter and local wine"', 'alt="Die Vorratskammer mit Holztresen und Wein aus der Region"'),
+('<h3>La dispensa</h3>', '<h3>The pantry</h3>', '<h3>Die Vorratskammer</h3>'),
 ("<p>Nell'area comune c'è la dispensa con il bancone: vino del territorio, birra e bibite fresche, a disposizione degli ospiti a qualsiasi ora.</p>",
  '<p>In the shared area there is a pantry with a bar counter: local wine, beer and cold drinks, available to guests at any time.</p>',
  '<p>Im Gemeinschaftsbereich gibt es eine Vorratskammer mit Tresen: Wein aus der Gegend, Bier und kalte Getränke, jederzeit für unsere Gäste.</p>'),
