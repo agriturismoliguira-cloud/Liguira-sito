@@ -259,6 +259,7 @@ footer a:hover{color:var(--lino)}
 .exp-more{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:700px){.exp-more{grid-template-columns:1fr}}
 .dintorni{background:var(--pietra)}
+.sent-foto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:40px 0 10px}.sent-foto img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px}.sent-foto figcaption{font-family:'Caveat',cursive;font-size:26px;color:var(--brace-2);text-align:center;margin-top:8px}@media(max-width:620px){.sent-foto{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-22px;padding-right:22px}.sent-foto figure{scroll-snap-align:start}}
 .dint-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:40px}
 @media(max-width:800px){.dint-grid{grid-template-columns:1fr}}
 .feste{margin-top:70px}
@@ -497,6 +498,11 @@ footer a:hover{color:var(--lino)}
   <div class="wrap">
     <div class="eyebrow rv">Sentieri e dintorni</div>
     <h2 class="rv">Si parte <em>a piedi dalla porta.</em></h2>
+    <div class="sent-foto">
+      <figure class="rv"><img src="img/sentiero-pozza.jpg" alt="Una pozza d'acqua turchese tra le rocce lungo il sentiero" loading="lazy"><figcaption>l'acqua delle gole</figcaption></figure>
+      <figure class="rv"><img src="img/sentiero-ponticello.jpg" alt="Un ponticello di legno sul sentiero nel bosco" loading="lazy"><figcaption>il ponticello</figcaption></figure>
+      <figure class="rv"><img src="img/sentiero-gole.jpg" alt="Le gole e le montagne del Parco viste dall'alto" loading="lazy"><figcaption>le gole, dall'alto</figcaption></figure>
+    </div>
     <div class="dint-grid">
       <div class="rv">
         <h3 class="col-h">Sentieri</h3>
