@@ -90,7 +90,7 @@ function prova() {
 
 // ---------- Rubrica ospiti (foglio "Ospiti Li Guira" in Drive) ----------
 // Ogni nuova richiesta aggiunge o aggiorna l'ospite. "Consenso novità" = sì solo se l'ospite ha spuntato la casella.
-const OSPITI_ID = '1WxuARy_TokqIcaStZqAYLJteORJKtO31IaO9ARW7cmU';
+const OSPITI_ID = '1AV5dCF1jYQRThRb2NvdZh9YIGnqcy4fcIkIJBT2W0aM';
 const OSPITI_COL = ['Nome', 'Cognome', 'Telefono / WhatsApp', 'Email', 'Lingua', 'Paese', 'Alloggio', 'Soggiorni (date)',
                     'Provenienza', 'Consenso novità', 'Data consenso', 'Ultimo contatto', 'Fonte del dato', 'Note'];
 
