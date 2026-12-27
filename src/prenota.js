@@ -148,7 +148,7 @@ async function richiesta(request, env, ctx) {
     arrivo: s('arrivo'), partenza: s('partenza'), notti: String(notti), ospiti: String(ospiti),
     totale: String(totale), acconto: String(Math.round(totale * ACCONTO)), colazione: String(colazione), cancGiorni: String(cancGiorni),
     esperienze: ex.testo, extraFissi: String(ex.fissi), extraRichiesta: String(ex.richiesta),
-    nome: s('nome'), cognome: s('cognome'), email: s('email'), telefono: s('telefono'), note: s('note'), lingua, pagamento: metodo, pagaOra: (metodo === 'paypal' && env.PAYPAL_SECRET) || (metodo === 'carta' && env.STRIPE_SECRET) ? 'si' : 'no',
+    nome: s('nome'), cognome: s('cognome'), email: s('email'), telefono: s('telefono'), note: s('note'), novita: s('novita') ? 'sì' : '', lingua, pagamento: metodo, pagaOra: (metodo === 'paypal' && env.PAYPAL_SECRET) || (metodo === 'carta' && env.STRIPE_SECRET) ? 'si' : 'no',
     auto: auto ? 'si' : 'no',
   });
   try {

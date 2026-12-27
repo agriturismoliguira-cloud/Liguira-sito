@@ -19,10 +19,12 @@ T = {
   '<tr><td>Rispondere alle richieste, gestire prenotazioni, pagamenti, consegne, soggiorni, sconti e promozioni che hai scelto</td><td>Misure precontrattuali ed esecuzione del contratto (art. 6.1.b)</td></tr>'
   '<tr><td>Registrazione degli ospiti (Alloggiati Web), statistiche ISTAT, adempimenti fiscali e contabili</td><td>Obbligo di legge (art. 6.1.c)</td></tr>'
   '<tr><td>Sicurezza del sito e prevenzione di abusi</td><td>Legittimo interesse (art. 6.1.f)</td></tr>'
-  '<tr><td>Misurare le nostre inserzioni su Facebook e Instagram (Meta Pixel)</td><td>Il tuo consenso (art. 6.1.a), revocabile in ogni momento</td></tr></table>'
+  '<tr><td>Misurare le nostre inserzioni su Facebook e Instagram (Meta Pixel)</td><td>Il tuo consenso (art. 6.1.a), revocabile in ogni momento</td></tr>'
+  '<tr><td>Mandarti ogni tanto novità e offerte di Li Guira, via email o WhatsApp, se hai spuntato la casella apposita</td><td>Il tuo consenso (art. 6.1.a), revocabile in ogni momento: basta rispondere STOP o scriverci</td></tr></table>'
   '<p>Non vendiamo i tuoi dati e non ti mandiamo promozioni senza il tuo consenso.</p>']),
  ('Per quanto tempo li conserviamo', ['<ul>'
   '<li>Richieste e prenotazioni non concluse: 12 mesi.</li>'
+  '<li>Nome e contatti per le novità: finché non revochi il consenso, e comunque non oltre 3 anni dall\'ultimo contatto.</li>'
   '<li>Prenotazioni, vendite e dati per la fattura: 10 anni, come previsto dalle norme fiscali.</li>'
   '<li>Dati comunicati alla Questura: non li conserviamo oltre quanto previsto dalla legge.</li>'
   '<li>Conversazioni con l\'assistente del sito: non le archiviamo. Messaggi WhatsApp: la cronologia usata per preparare le risposte resta nei nostri sistemi per circa 3 giorni; la chat resta poi nell\'app WhatsApp.</li></ul>']),
@@ -57,10 +59,12 @@ T = {
   '<tr><td>Answering requests, handling bookings, payments, deliveries, stays, and the discounts and offers you chose</td><td>Pre-contractual steps and performance of a contract (Art. 6(1)(b))</td></tr>'
   '<tr><td>Guest registration (Alloggiati Web), ISTAT statistics, tax and accounting obligations</td><td>Legal obligation (Art. 6(1)(c))</td></tr>'
   '<tr><td>Website security and abuse prevention</td><td>Legitimate interest (Art. 6(1)(f))</td></tr>'
-  '<tr><td>Measuring our ads on Facebook and Instagram (Meta Pixel)</td><td>Your consent (Art. 6(1)(a)), which you can withdraw at any time</td></tr></table>'
+  '<tr><td>Measuring our ads on Facebook and Instagram (Meta Pixel)</td><td>Your consent (Art. 6(1)(a)), which you can withdraw at any time</td></tr>'
+  '<tr><td>Sending you occasional news and offers from Li Guira by email or WhatsApp, if you ticked the box for it</td><td>Your consent (Art. 6(1)(a)), which you can withdraw at any time: just reply STOP or write to us</td></tr></table>'
   '<p>We do not sell your data and we do not send you promotions without your consent.</p>']),
  ('How long we keep it', ['<ul>'
   '<li>Requests and bookings that are not completed: 12 months.</li>'
+  '<li>Name and contact details for news and offers: until you withdraw your consent, and no longer than 3 years after our last contact.</li>'
   '<li>Bookings, sales and invoicing data: 10 years, as required by Italian tax law.</li>'
   '<li>Data reported to the police: not kept longer than the law requires.</li>'
   '<li>Conversations with the website assistant: not archived. WhatsApp messages: the history used to prepare replies stays in our systems for about 3 days; the chat itself then remains in the WhatsApp app.</li></ul>']),
@@ -95,10 +99,12 @@ T = {
   '<tr><td>Anfragen beantworten, Buchungen, Zahlungen, Lieferungen, Aufenthalte sowie gewählte Rabatte und Angebote abwickeln</td><td>Vorvertragliche Maßnahmen und Vertragserfüllung (Art. 6 Abs. 1 lit. b)</td></tr>'
   '<tr><td>Gästemeldung (Alloggiati Web), ISTAT-Statistik, steuerliche und buchhalterische Pflichten</td><td>Rechtliche Verpflichtung (Art. 6 Abs. 1 lit. c)</td></tr>'
   '<tr><td>Sicherheit der Website und Missbrauchsschutz</td><td>Berechtigtes Interesse (Art. 6 Abs. 1 lit. f)</td></tr>'
-  '<tr><td>Messung unserer Werbung auf Facebook und Instagram (Meta Pixel)</td><td>Ihre Einwilligung (Art. 6 Abs. 1 lit. a), jederzeit widerrufbar</td></tr></table>'
+  '<tr><td>Messung unserer Werbung auf Facebook und Instagram (Meta Pixel)</td><td>Ihre Einwilligung (Art. 6 Abs. 1 lit. a), jederzeit widerrufbar</td></tr>'
+  '<tr><td>Gelegentliche Neuigkeiten und Angebote von Li Guira per E-Mail oder WhatsApp, wenn Sie das entsprechende Kästchen angekreuzt haben</td><td>Ihre Einwilligung (Art. 6 Abs. 1 lit. a), jederzeit widerrufbar: einfach mit STOP antworten oder uns schreiben</td></tr></table>'
   '<p>Wir verkaufen Ihre Daten nicht und senden Ihnen ohne Ihre Einwilligung keine Werbung.</p>']),
  ('Speicherdauer', ['<ul>'
   '<li>Nicht abgeschlossene Anfragen und Buchungen: 12 Monate.</li>'
+  '<li>Name und Kontaktdaten für Neuigkeiten: bis zum Widerruf Ihrer Einwilligung, höchstens 3 Jahre nach dem letzten Kontakt.</li>'
   '<li>Buchungen, Verkäufe und Rechnungsdaten: 10 Jahre, wie im italienischen Steuerrecht vorgesehen.</li>'
   '<li>Der Polizei gemeldete Daten: nicht länger als gesetzlich vorgesehen.</li>'
   '<li>Gespräche mit dem Assistenten der Website: werden nicht archiviert. WhatsApp-Nachrichten: der Verlauf zur Vorbereitung der Antworten bleibt etwa 3 Tage in unseren Systemen; der Chat selbst bleibt danach in der WhatsApp-App.</li></ul>']),

@@ -88,6 +88,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 #detDlg .x{position:absolute;top:10px;right:10px;width:44px;height:44px;background:rgba(22,18,15,.85);color:var(--lino);border:1px solid rgba(236,227,212,.3);font-size:22px;cursor:pointer;z-index:2}
 .card.evid{border-color:var(--brace)}
 .hd{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.lingue{display:flex;gap:10px;font-size:13px;letter-spacing:.1em}.lingue a{color:var(--cenere);text-decoration:none}.lingue a[aria-current]{color:var(--brace-2)}
+.novita{display:flex!important;gap:10px;align-items:flex-start;font-size:13px!important;color:var(--cenere)}.novita input{width:auto!important;min-height:0!important;margin-top:3px;flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -142,6 +143,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
       <div id="espLista"></div>
     </div>
     <label class="full">Note (orario di arrivo, cani, richieste)<textarea name="note" rows="3"></textarea></label>
+    <label class="full novita"><input type="checkbox" name="novita" value="sì"> Facoltativo: mandatemi ogni tanto novità e offerte di Li Guira, via email o WhatsApp. Posso dire basta quando voglio.</label>
     <label class="trap" aria-hidden="true">Sito<input name="sito" tabindex="-1" autocomplete="off"></label>
     <div class="full" style="display:flex;gap:12px;flex-wrap:wrap">
       <button class="btn" type="submit" id="invia">Invia la richiesta</button>
