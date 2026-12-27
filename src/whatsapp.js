@@ -33,6 +33,7 @@
 
 import { INFO } from './chat.js';
 import { calcolaDisponibilita } from './prenota.js';
+import { callbackRichiesta, rispostaRichiesta } from './richieste.js';
 
 const GRAPH = 'https://graph.facebook.com/v21.0';
 const TZ = 'Europe/Rome';
@@ -41,17 +42,17 @@ const RISERVA = 'claude-haiku-4-5-20251001';
 const STORIA_MAX = 14;
 
 const ok = (body = 'ok', status = 200) => new Response(body, { status, headers: { 'content-type': 'text/plain; charset=utf-8' } });
-const ora = (ms, conGiorno) => new Intl.DateTimeFormat('it-IT', { timeZone: TZ, hour: '2-digit', minute: '2-digit', ...(conGiorno ? { day: '2-digit', month: '2-digit' } : {}) }).format(new Date(ms));
-const oggi = () => new Intl.DateTimeFormat('sv-SE', { timeZone: TZ }).format(new Date());
+export const ora = (ms, conGiorno) => new Intl.DateTimeFormat('it-IT', { timeZone: TZ, hour: '2-digit', minute: '2-digit', ...(conGiorno ? { day: '2-digit', month: '2-digit' } : {}) }).format(new Date(ms));
+export const oggi = () => new Intl.DateTimeFormat('sv-SE', { timeZone: TZ }).format(new Date());
 
 // ---------- memoria breve (cache di Cloudflare, qualche giorno) ----------
 
 const chiave = k => new Request('https://cache.liguira.it/wa/' + encodeURIComponent(k));
-async function leggi(k) {
+export async function leggi(k) {
   const r = await caches.default.match(chiave(k));
   return r ? r.json() : null;
 }
-async function scrivi(k, v, secondi) {
+export async function scrivi(k, v, secondi) {
   await caches.default.put(chiave(k), new Response(JSON.stringify(v), { headers: { 'cache-control': 'max-age=' + secondi } }));
 }
 async function aggiungiStoria(waId, role, text) {
@@ -265,7 +266,7 @@ async function claude(env, modello, system, messages) {
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: modello, max_tokens: 700, system, tools: STRUMENTI, messages }),
+    body: JSON.stringify({ model: modello, max_tokens: 1000, system, tools: STRUMENTI, messages }),
   });
   const d = await r.json();
   if (!r.ok) throw new Error('anthropic ' + r.status + ' ' + JSON.stringify(d.error || {}));
@@ -284,7 +285,11 @@ async function preparaBozza(env, ctx, waId, nome) {
   while (messages.length && messages[0].role !== 'user') messages.shift();
   if (!messages.length) return '';
 
-  const system = ISTRUZIONI(nome);
+  return bozzaClaude(env, ctx, ISTRUZIONI(nome), messages);
+}
+
+// Conversazione con Claude, con lo strumento di disponibilità; restituisce il testo finale.
+export async function bozzaClaude(env, ctx, system, messages) {
   let modello = env.WA_MODEL || MODELLO;
   for (let giro = 0; giro < 4; giro++) {
     let d;
@@ -314,7 +319,7 @@ async function preparaBozza(env, ctx, waId, nome) {
 
 // ---------- Telegram ----------
 
-async function tg(env, metodo, dati) {
+export async function tg(env, metodo, dati) {
   const r = await fetch(`https://api.telegram.org/bot${env.TG_TOKEN}/${metodo}`, {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(dati),
   });
@@ -328,7 +333,7 @@ const PULSANTI = { inline_keyboard: [[
   { text: '✏️ Modifica', callback_data: 'e' },
   { text: '🗑 Scarta', callback_data: 'x' },
 ]] };
-const SEP = '— Bozza —';
+export const SEP = '— Bozza —';
 
 async function mandaBozza(env, { waId, nome, testo, bozza, scade }) {
   if (!env.TG_TOKEN || !env.TG_CHAT_ID) { console.error('wa: Telegram non configurato'); return; }
@@ -349,7 +354,7 @@ function leggiBozza(testo) {
   return { waId: w && w[1], bozza: i >= 0 ? testo.slice(i + SEP.length + 1, f > i ? f : undefined).trim() : '' };
 }
 
-async function chiudi(env, msg, esito) {
+export async function chiudi(env, msg, esito) {
   const base = (msg.text || '').replace(/\n\n⏳[^\n]*$/, '');
   await tg(env, 'editMessageText', { chat_id: msg.chat.id, message_id: msg.message_id, text: base + '\n\n' + esito, link_preview_options: { is_disabled: true } });
 }
@@ -368,6 +373,7 @@ async function webhookTelegram(request, env) {
   if (u.callback_query) {
     const q = u.callback_query, msg = q.message || {};
     if (String(msg.chat && msg.chat.id) !== String(env.TG_CHAT_ID)) return ok();
+    if (/^rq:\w+$/m.test(msg.text || '')) { await callbackRichiesta(env, q); return ok(); }
     const { waId, bozza } = leggiBozza(msg.text);
     if (q.data === 's' && waId && bozza) {
       const r = await invia(env, waId, bozza);
@@ -400,6 +406,7 @@ async function webhookTelegram(request, env) {
 
   // Testo modificato da Paul (risposta al messaggio "✏️ Rispondi a questo messaggio…"): l'ha scritto lui, si invia.
   const rif = m.reply_to_message && m.reply_to_message.text || '';
+  if (/^rq:\w+$/m.test(rif) && m.text) { await rispostaRichiesta(env, m, rif); return ok(); }
   const w = /^wa:(\d+)$/m.exec(rif), o = /^rif:(\d+)$/m.exec(rif);
   if (w && m.text) {
     const r = await invia(env, w[1], m.text);

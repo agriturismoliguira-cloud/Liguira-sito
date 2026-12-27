@@ -52,8 +52,9 @@ function doGet(e) {
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
-  if (p.token !== TOKEN || !['richiesta', 'pagato', 'linkauto'].includes(p.azione)) return out({ ok: false, errore: 'non autorizzato' });
+  if (p.token !== TOKEN || !['richiesta', 'pagato', 'linkauto', 'email'].includes(p.azione)) return out({ ok: false, errore: 'non autorizzato' });
   if (p.azione === 'pagato') return pagato(p);
+  if (p.azione === 'email') return emailOspite(p);
   if (p.azione === 'linkauto') return linkAuto(p);
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -549,7 +550,7 @@ function invia(m) {
   let alias = [];
   try { alias = GmailApp.getAliases(); } catch (e) {}
   if (alias.indexOf(MITTENTE) >= 0) {
-    GmailApp.sendEmail(m.to, m.subject, m.body, { from: MITTENTE, name: m.name || 'Li Guira', replyTo: m.replyTo });
+    GmailApp.sendEmail(m.to, m.subject, m.body, { from: MITTENTE, name: m.name || 'Li Guira', replyTo: m.replyTo, bcc: m.bcc });
   } else {
     MailApp.sendEmail(m);
   }
@@ -666,4 +667,12 @@ function importaOspitiPassati() {
                      alloggio: g('Alloggio'), soggiorno: d(g('Arrivo')) + '→' + d(g('Partenza')), provenienza: 'sito',
                      novita: '', fonte: 'Prenotazione ' + g('ID') + ' (' + g('Stato') + ')', quando: g('Ricevuta il') instanceof Date ? g('Ricevuta il') : new Date() });
   }
+}
+
+// Risposta a una richiesta dal sito, approvata da Paul su Telegram (azione 'email' dal Worker).
+// Parte da info@liguira.it se Gmail ha l'alias, altrimenti dalla Gmail con "rispondi a" info@; copia nascosta a info@.
+function emailOspite(p) {
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.to || '') || !p.body) return out({ ok: false, errore: 'dati mancanti' });
+  invia({ to: p.to, subject: p.subject || 'Agriturismo Li Guira', body: p.body, name: 'Agriturismo Li Guira', replyTo: MITTENTE, bcc: DESTINATARIO });
+  return out({ ok: true });
 }
