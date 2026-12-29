@@ -570,7 +570,7 @@ const TESTI = {
     link: ['Link di pagamento per la tua prenotazione {id}',
       'Ciao {nome},\n\necco il link per pagare l\'acconto di {acconto} € per {alloggio}, dal {arrivo} al {partenza}:\n\n{link}\n\n{comePagare} Teniamo le date per te per {ore} ore.\n\nA presto,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
     confermata: ['Prenotazione confermata {id}',
-      'Ciao {nome},\n\nabbiamo ricevuto il pagamento: la tua prenotazione per {alloggio}, dal {arrivo} al {partenza}, è confermata.\nCheck-in dalle 15:00, check-out entro le 10:00. Il saldo e la tassa di soggiorno si pagano in struttura.\n{cancTxt}{espTxt}\n\nTi aspettiamo!\nLi Guira · Contrada Cannavali, 84075 Stio (SA)\nWhatsApp +39 320 146 4485'],
+      'Ciao {nome},\n\nabbiamo ricevuto il pagamento: la tua prenotazione per {alloggio}, dal {arrivo} al {partenza}, è confermata.\nCheck-in dalle 15:00, check-out entro le 10:00. Il saldo si paga in struttura.\n{cancTxt}{espTxt}\n\nTi aspettiamo!\nLi Guira · Contrada Cannavali, 84075 Stio (SA)\nWhatsApp +39 320 146 4485'],
   },
   en: {
     bonifico: ['Bank transfer details: booking {id}',
@@ -582,7 +582,7 @@ const TESTI = {
     link: ['Payment link for your booking {id}',
       'Hi {nome},\n\nhere is the link to pay the €{acconto} deposit for {alloggio}, from {arrivo} to {partenza}:\n\n{link}\n\n{comePagare} We hold the dates for you for {ore} hours.\n\nSee you soon,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
     confermata: ['Booking confirmed {id}',
-      'Hi {nome},\n\nwe received your payment: your booking for {alloggio}, from {arrivo} to {partenza}, is confirmed.\nCheck-in from 3 pm, check-out by 10 am. The balance and the tourist tax are paid on site.\n{cancTxt}{espTxt}\n\nWe look forward to welcoming you!\nLi Guira · Contrada Cannavali, 84075 Stio (SA), Italy\nWhatsApp +39 320 146 4485'],
+      'Hi {nome},\n\nwe received your payment: your booking for {alloggio}, from {arrivo} to {partenza}, is confirmed.\nCheck-in from 3 pm, check-out by 10 am. The balance is paid on site.\n{cancTxt}{espTxt}\n\nWe look forward to welcoming you!\nLi Guira · Contrada Cannavali, 84075 Stio (SA), Italy\nWhatsApp +39 320 146 4485'],
   },
   de: {
     bonifico: ['Überweisungsdaten: Buchung {id}',
@@ -594,7 +594,7 @@ const TESTI = {
     link: ['Zahlungslink für Ihre Buchung {id}',
       'Hallo {nome},\n\nhier ist der Link für die Anzahlung von {acconto} € für {alloggio} vom {arrivo} bis {partenza}:\n\n{link}\n\n{comePagare} Wir halten die Daten {ore} Stunden für Sie frei.\n\nBis bald,\nLi Guira · Stio, Cilento\nWhatsApp +39 320 146 4485'],
     confermata: ['Buchung bestätigt {id}',
-      'Hallo {nome},\n\nwir haben Ihre Zahlung erhalten: Ihre Buchung für {alloggio} vom {arrivo} bis {partenza} ist bestätigt.\nCheck-in ab 15 Uhr, Check-out bis 10 Uhr. Restbetrag und Kurtaxe zahlen Sie vor Ort.\n{cancTxt}{espTxt}\n\nWir freuen uns auf Sie!\nLi Guira · Contrada Cannavali, 84075 Stio (SA), Italien\nWhatsApp +39 320 146 4485'],
+      'Hallo {nome},\n\nwir haben Ihre Zahlung erhalten: Ihre Buchung für {alloggio} vom {arrivo} bis {partenza} ist bestätigt.\nCheck-in ab 15 Uhr, Check-out bis 10 Uhr. Den Restbetrag zahlen Sie vor Ort.\n{cancTxt}{espTxt}\n\nWir freuen uns auf Sie!\nLi Guira · Contrada Cannavali, 84075 Stio (SA), Italien\nWhatsApp +39 320 146 4485'],
   },
 };
 

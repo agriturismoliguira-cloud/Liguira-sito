@@ -324,7 +324,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     scelto=a; $('risultati').hidden=true; $('passo2').hidden=false; $('colazione').checked=false;
     $('colPrezzo').textContent='\u20ac9 per person per night: '+eur(stato.colazione)+' for '+stato.ospiti+(stato.ospiti==1?' person':' people')+' and '+stato.notti+(stato.notti==1?' night':' nights');
     var g=stato.cancellazioneGiorni;
-    $('condizioni').textContent='By card or PayPal you pay the 30% deposit now and your booking is confirmed; if you choose to pay later, we hold the dates for 24 hours (48 for a bank transfer) and email you the link or the details for the deposit. The balance and the local tourist tax are paid on site. Free cancellation until '+(g==1?'1 day':g+' days')+' before arrival, with a refund of the deposit'+(g>1?' (rule for stays in August)':'')+'; after that the deposit is non-refundable.';
+    $('condizioni').textContent='By card or PayPal you pay the 30% deposit now and your booking is confirmed; if you choose to pay later, we hold the dates for 24 hours (48 for a bank transfer) and email you the link or the details for the deposit. The balance is paid on site. Free cancellation until '+(g==1?'1 day':g+' days')+' before arrival, with a refund of the deposit'+(g>1?' (rule for stays in August)':'')+'; after that the deposit is non-refundable.';
     var bon=document.querySelector('.pag .bon'), vicino=(new Date(stato.arrivo+'T12:00:00')-Date.now())/864e5<7;
     bon.style.display=vicino?'none':''; if(vicino&&bon.querySelector('input').checked) document.querySelector('.pag input[value=carta]').checked=true;
     esperienze(); riepilogo();
