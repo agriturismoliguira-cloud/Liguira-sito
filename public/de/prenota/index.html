@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Buchen Sie Ihren Aufenthalt in Li Guira, Stio (Cilento, Italien) direkt: bester Preis, 10 % Rabatt und Aperitivo bei Sonnenuntergang inklusive.">
+<meta name="description" content="Buchen Sie Ihren Aufenthalt in Li Guira, Stio (Cilento, Italien) direkt: bester Preis, 10 % Rabatt und ein Willkommensgeschenk mit regionalen Produkten.">
 <link rel="canonical" href="https://liguira.it/de/prenota/">
 <link rel="alternate" hreflang="it" href="https://liguira.it/prenota/"><link rel="alternate" hreflang="en" href="https://liguira.it/en/prenota/"><link rel="alternate" hreflang="de" href="https://liguira.it/de/prenota/">
 <title>Buchen – Agriturismo Li Guira</title>
@@ -113,7 +113,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
   <p class="lead" style="margin:-6px 0 16px;font-size:15px">Wählen Sie oben Ihre Daten, um Verfügbarkeit und genauen Preis zu sehen.</p>
   <div class="lista" id="listaBase"></div>
   <h2>Erlebnisse</h2>
-  <p class="lead" style="margin:-6px 0 16px;font-size:15px">Sie werden bei der Buchung hinzugefügt. Der Aperitivo bei Sonnenuntergang ist bei Buchung über unsere Website inklusive.</p>
+  <p class="lead" style="margin:-6px 0 16px;font-size:15px">Sie werden bei der Buchung hinzugefügt. Bei Buchung über unsere Website wartet außerdem ein Willkommensgeschenk mit regionalen Produkten auf Sie.</p>
   <div class="espGrid" id="espBase"></div>
 </section>
 
@@ -165,7 +165,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 
 <script>
 (function(){
-  var LANG='de', PRE_L='/de', ESPT={"colazione": ["Frühstück", "Croissants, Toast, hausgemachte Marmeladen, frisches Obst, Nüsse und Saft. Einfach mit einem Häkchen dazubuchen."], "aperitivo": ["Aperitivo bei Sonnenuntergang", "Eine Platte mit regionalen Produkten und Wein aus dem Cilento unter dem Sonnensegel, an einem Abend Ihres Aufenthalts. Inklusive bei Buchung über unsere Website."], "zainetto": ["Müller-Rucksack", "Karte der alten Mühlenwege von Stio und ein bäuerliches Lunchpaket."], "ebike": ["E-Bike", "Für die Wege und Dörfer des Nationalparks. Halber Tag 20 €, vor Ort anfragen."], "pasta": ["Pasta-Kurs", "Handgemachte Pasta mit regionalen Zutaten und eine Verkostung von Ostium, dem Olivenöl unserer eigenen Bäume."], "asado": ["Asado aus dem Cilento", "Wir entzünden die Feuerstelle auf dem Gelände für ein Abendessen unter freiem Himmel."], "bosco": ["Privater Aperitivo im Wald", "Unser Glockenzelt zwischen den Bäumen ganz für Sie allein, vom Nachmittag bis zum Sonnenuntergang: eine Platte mit regionalen Produkten, Wein aus dem Cilento und eine Laterne."]}, UNITA={"persona": "Person", "bici al giorno": "Rad pro Tag", "persona a notte": "Person pro Nacht"};
+  var LANG='de', PRE_L='/de', ESPT={"colazione": ["Frühstück", "Croissants, Toast, hausgemachte Marmeladen, frisches Obst, Nüsse und Saft. Einfach mit einem Häkchen dazubuchen."], "benvenuto": ["Willkommensgeschenk mit regionalen Produkten", "Bei Ihrer Ankunft erwartet Sie ein kleines Willkommensgeschenk mit Produkten aus der Region. Inklusive bei Buchung über unsere Website."], "aperitivo": ["Aperitivo bei Sonnenuntergang", "Eine Platte mit regionalen Produkten und Wein aus dem Cilento unter dem Sonnensegel, an einem Abend Ihres Aufenthalts."], "zainetto": ["Müller-Rucksack", "Karte der alten Mühlenwege von Stio und ein bäuerliches Lunchpaket."], "ebike": ["E-Bike", "Für die Wege und Dörfer des Nationalparks. Halber Tag 20 €, vor Ort anfragen."], "pasta": ["Pasta-Kurs", "Handgemachte Pasta mit regionalen Zutaten und eine Verkostung von Ostium, dem Olivenöl unserer eigenen Bäume."], "asado": ["Asado aus dem Cilento", "Wir entzünden die Feuerstelle auf dem Gelände für ein Abendessen unter freiem Himmel."], "bosco": ["Privater Aperitivo im Wald", "Unser Glockenzelt zwischen den Bäumen ganz für Sie allein, vom Nachmittag bis zum Sonnenuntergang: eine Platte mit regionalen Produkten, Wein aus dem Cilento und eine Laterne."]}, UNITA={"persona": "Person", "bici al giorno": "Rad pro Tag", "persona a notte": "Person pro Nacht"};
   function tE(e){var x=ESPT[e.id]; if(x){e.nome=x[0]; e.desc=x[1]} if(UNITA[e.unita]) e.unita=UNITA[e.unita]; return e}
   var FOTO = {casale:'casale',nido:'nido',ulivo:'ulivo',gardenia:'gardenia',fienile:'fienile',quercia:'quercia'};
   var DESC = {
@@ -215,7 +215,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
       bt.onclick=function(){ PRE=a.id; $('arrivo').focus(); window.scrollTo({top:0,behavior:'smooth'}) }; riga.appendChild(bt);
       $('listaBase').appendChild(scheda(a,riga));
     });
-    var FE={aperitivo:'aperitivo-prato',zainetto:'esp-zainetto',ebike:'esp-ebike',pasta:'pasta',asado:'asado-ospiti',bosco:'tenda-dentro'};
+    var FE={benvenuto:'degustazioni',aperitivo:'aperitivo-prato',zainetto:'esp-zainetto',ebike:'esp-ebike',pasta:'pasta',asado:'asado-ospiti',bosco:'tenda-dentro'};
     d.esperienze=[{id:'colazione',nome:'Frühstück',tipo:'fisso',prezzo:9,unita:'persona a notte',desc:'Croissant, pane tostato, marmellate fatte in casa, frutta fresca, frutta secca e succo. Si aggiunge con una spunta.'}].concat(d.esperienze);
     FE.colazione='colazione-vassoio';
     d.esperienze.forEach(function(e){ tE(e);
@@ -267,7 +267,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     if(!d.alloggi.some(function(a){return a.disponibile})) msg('An diesen Daten ist nichts frei. Versuchen Sie andere Daten oder schreiben Sie uns per WhatsApp.');
   }
 
-  var FOTOESP={aperitivo:'aperitivo-prato',zainetto:'esp-zainetto',ebike:'esp-ebike',pasta:'pasta',asado:'asado-ospiti',bosco:'tenda-dentro'};
+  var FOTOESP={benvenuto:'degustazioni',aperitivo:'aperitivo-prato',zainetto:'esp-zainetto',ebike:'esp-ebike',pasta:'pasta',asado:'asado-ospiti',bosco:'tenda-dentro'};
   function opzioni(sel,da,a,suff1,suffN,def){sel.innerHTML='';for(var i=da;i<=a;i++){var o=document.createElement('option');o.value=i;o.textContent=i+' '+(i===1?suff1:suffN);if(i===def)o.selected=true;sel.appendChild(o)}}
   function esperienze(){
     var L=$('espLista'); L.innerHTML='';

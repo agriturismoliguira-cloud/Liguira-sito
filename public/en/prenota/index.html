@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Book your stay at Li Guira, Stio (Cilento, Italy) directly: best price guaranteed, 10% off and a sunset aperitivo included.">
+<meta name="description" content="Book your stay at Li Guira, Stio (Cilento, Italy) directly: best price guaranteed, 10% off and a welcome gift of local produce.">
 <link rel="canonical" href="https://liguira.it/en/prenota/">
 <link rel="alternate" hreflang="it" href="https://liguira.it/prenota/"><link rel="alternate" hreflang="en" href="https://liguira.it/en/prenota/"><link rel="alternate" hreflang="de" href="https://liguira.it/de/prenota/">
 <title>Book — Agriturismo Li Guira</title>
@@ -113,7 +113,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
   <p class="lead" style="margin:-6px 0 16px;font-size:15px">Choose your dates above to see availability and the exact price.</p>
   <div class="lista" id="listaBase"></div>
   <h2>Experiences</h2>
-  <p class="lead" style="margin:-6px 0 16px;font-size:15px">Add them when you book. The sunset aperitivo is included when you book on our website.</p>
+  <p class="lead" style="margin:-6px 0 16px;font-size:15px">Add them when you book. Book on our website and you'll also find a welcome gift of local produce.</p>
   <div class="espGrid" id="espBase"></div>
 </section>
 
@@ -165,7 +165,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 
 <script>
 (function(){
-  var LANG='en', PRE_L='/en', ESPT={"colazione": ["Breakfast", "Croissants, toast, homemade jams, fresh fruit, nuts and juice. Add it with a tick."], "aperitivo": ["Sunset aperitivo", "A board of local produce and Cilento wine under the shade sail, one evening of your stay. Included when you book on our website."], "zainetto": ["The Miller's Backpack", "Map of the old mill trails of Stio and a farmhouse packed lunch."], "ebike": ["E-bike", "For the trails and villages of the National Park. Half day €20, ask on site."], "pasta": ["Fresh pasta class", "Handmade pasta with local produce, and a tasting of Ostium, the olive oil from our own trees."], "asado": ["Cilento asado", "We light the fire pit on the estate for an open-air dinner."], "bosco": ["Private aperitivo in the woods", "Our bell tent among the trees all to yourselves, from the afternoon until sunset: a board of local produce, Cilento wine and a lantern."]}, UNITA={"persona": "person", "bici al giorno": "bike per day", "persona a notte": "person per night"};
+  var LANG='en', PRE_L='/en', ESPT={"colazione": ["Breakfast", "Croissants, toast, homemade jams, fresh fruit, nuts and juice. Add it with a tick."], "benvenuto": ["Welcome gift of local produce", "When you arrive you will find a small welcome gift of local produce. Included when you book on our website."], "aperitivo": ["Sunset aperitivo", "A board of local produce and Cilento wine under the shade sail, one evening of your stay."], "zainetto": ["The Miller's Backpack", "Map of the old mill trails of Stio and a farmhouse packed lunch."], "ebike": ["E-bike", "For the trails and villages of the National Park. Half day €20, ask on site."], "pasta": ["Fresh pasta class", "Handmade pasta with local produce, and a tasting of Ostium, the olive oil from our own trees."], "asado": ["Cilento asado", "We light the fire pit on the estate for an open-air dinner."], "bosco": ["Private aperitivo in the woods", "Our bell tent among the trees all to yourselves, from the afternoon until sunset: a board of local produce, Cilento wine and a lantern."]}, UNITA={"persona": "person", "bici al giorno": "bike per day", "persona a notte": "person per night"};
   function tE(e){var x=ESPT[e.id]; if(x){e.nome=x[0]; e.desc=x[1]} if(UNITA[e.unita]) e.unita=UNITA[e.unita]; return e}
   var FOTO = {casale:'casale',nido:'nido',ulivo:'ulivo',gardenia:'gardenia',fienile:'fienile',quercia:'quercia'};
   var DESC = {
@@ -215,7 +215,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
       bt.onclick=function(){ PRE=a.id; $('arrivo').focus(); window.scrollTo({top:0,behavior:'smooth'}) }; riga.appendChild(bt);
       $('listaBase').appendChild(scheda(a,riga));
     });
-    var FE={aperitivo:'aperitivo-prato',zainetto:'esp-zainetto',ebike:'esp-ebike',pasta:'pasta',asado:'asado-ospiti',bosco:'tenda-dentro'};
+    var FE={benvenuto:'degustazioni',aperitivo:'aperitivo-prato',zainetto:'esp-zainetto',ebike:'esp-ebike',pasta:'pasta',asado:'asado-ospiti',bosco:'tenda-dentro'};
     d.esperienze=[{id:'colazione',nome:'Breakfast',tipo:'fisso',prezzo:9,unita:'persona a notte',desc:'Croissant, pane tostato, marmellate fatte in casa, frutta fresca, frutta secca e succo. Si aggiunge con una spunta.'}].concat(d.esperienze);
     FE.colazione='colazione-vassoio';
     d.esperienze.forEach(function(e){ tE(e);
@@ -267,7 +267,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     if(!d.alloggi.some(function(a){return a.disponibile})) msg('Nothing is free on these dates. Try other dates or message us on WhatsApp.');
   }
 
-  var FOTOESP={aperitivo:'aperitivo-prato',zainetto:'esp-zainetto',ebike:'esp-ebike',pasta:'pasta',asado:'asado-ospiti',bosco:'tenda-dentro'};
+  var FOTOESP={benvenuto:'degustazioni',aperitivo:'aperitivo-prato',zainetto:'esp-zainetto',ebike:'esp-ebike',pasta:'pasta',asado:'asado-ospiti',bosco:'tenda-dentro'};
   function opzioni(sel,da,a,suff1,suffN,def){sel.innerHTML='';for(var i=da;i<=a;i++){var o=document.createElement('option');o.value=i;o.textContent=i+' '+(i===1?suff1:suffN);if(i===def)o.selected=true;sel.appendChild(o)}}
   function esperienze(){
     var L=$('espLista'); L.innerHTML='';

@@ -11,7 +11,8 @@ SRC = open(os.path.join(ROOT, 'prenota', 'index.html'), encoding='utf-8').read()
 ESPT = {
  'en': {
   'colazione': ['Breakfast', 'Croissants, toast, homemade jams, fresh fruit, nuts and juice. Add it with a tick.'],
-  'aperitivo': ['Sunset aperitivo', 'A board of local produce and Cilento wine under the shade sail, one evening of your stay. Included when you book on our website.'],
+  'benvenuto': ['Welcome gift of local produce', 'When you arrive you will find a small welcome gift of local produce. Included when you book on our website.'],
+  'aperitivo': ['Sunset aperitivo', 'A board of local produce and Cilento wine under the shade sail, one evening of your stay.'],
   'zainetto': ["The Miller's Backpack", "Map of the old mill trails of Stio and a farmhouse packed lunch."],
   'ebike': ['E-bike', 'For the trails and villages of the National Park. Half day €20, ask on site.'],
   'pasta': ['Fresh pasta class', 'Handmade pasta with local produce, and a tasting of Ostium, the olive oil from our own trees.'],
@@ -20,7 +21,8 @@ ESPT = {
  },
  'de': {
   'colazione': ['Frühstück', 'Croissants, Toast, hausgemachte Marmeladen, frisches Obst, Nüsse und Saft. Einfach mit einem Häkchen dazubuchen.'],
-  'aperitivo': ['Aperitivo bei Sonnenuntergang', 'Eine Platte mit regionalen Produkten und Wein aus dem Cilento unter dem Sonnensegel, an einem Abend Ihres Aufenthalts. Inklusive bei Buchung über unsere Website.'],
+  'benvenuto': ['Willkommensgeschenk mit regionalen Produkten', 'Bei Ihrer Ankunft erwartet Sie ein kleines Willkommensgeschenk mit Produkten aus der Region. Inklusive bei Buchung über unsere Website.'],
+  'aperitivo': ['Aperitivo bei Sonnenuntergang', 'Eine Platte mit regionalen Produkten und Wein aus dem Cilento unter dem Sonnensegel, an einem Abend Ihres Aufenthalts.'],
   'zainetto': ['Müller-Rucksack', 'Karte der alten Mühlenwege von Stio und ein bäuerliches Lunchpaket.'],
   'ebike': ['E-Bike', 'Für die Wege und Dörfer des Nationalparks. Halber Tag 20 €, vor Ort anfragen.'],
   'pasta': ['Pasta-Kurs', 'Handgemachte Pasta mit regionalen Zutaten und eine Verkostung von Ostium, dem Olivenöl unserer eigenen Bäume.'],
@@ -36,9 +38,9 @@ UNITA = {
 # (italiano, inglese, tedesco)
 T = [
 ('<html lang="it">', '<html lang="en">', '<html lang="de">'),
-('content="Prenota direttamente il tuo soggiorno a Li Guira, Stio (Cilento): miglior prezzo garantito, 10% di sconto e aperitivo al tramonto incluso."',
- 'content="Book your stay at Li Guira, Stio (Cilento, Italy) directly: best price guaranteed, 10% off and a sunset aperitivo included."',
- 'content="Buchen Sie Ihren Aufenthalt in Li Guira, Stio (Cilento, Italien) direkt: bester Preis, 10 % Rabatt und Aperitivo bei Sonnenuntergang inklusive."'),
+('content="Prenota direttamente il tuo soggiorno a Li Guira, Stio (Cilento): miglior prezzo garantito, 10% di sconto e un benvenuto con prodotti locali."',
+ 'content="Book your stay at Li Guira, Stio (Cilento, Italy) directly: best price guaranteed, 10% off and a welcome gift of local produce."',
+ 'content="Buchen Sie Ihren Aufenthalt in Li Guira, Stio (Cilento, Italien) direkt: bester Preis, 10 % Rabatt und ein Willkommensgeschenk mit regionalen Produkten."'),
 ('<link rel="canonical" href="https://liguira.it/prenota/">', '<link rel="canonical" href="https://liguira.it/en/prenota/">', '<link rel="canonical" href="https://liguira.it/de/prenota/">'),
 ('<title>Prenota — Agriturismo Li Guira</title>', '<title>Book — Agriturismo Li Guira</title>', '<title>Buchen – Agriturismo Li Guira</title>'),
 ('<a class="logo" href="/">Li Guira</a>', '<a class="logo" href="/en/">Li Guira</a>', '<a class="logo" href="/de/">Li Guira</a>'),
@@ -57,9 +59,9 @@ T = [
 ('<h2>I nostri alloggi</h2>', '<h2>Our apartments</h2>', '<h2>Unsere Unterkünfte</h2>'),
 ('>Scegli le date qui sopra per vedere disponibilità e prezzo esatto.</p>', '>Choose your dates above to see availability and the exact price.</p>', '>Wählen Sie oben Ihre Daten, um Verfügbarkeit und genauen Preis zu sehen.</p>'),
 ('<h2>Le esperienze</h2>', '<h2>Experiences</h2>', '<h2>Erlebnisse</h2>'),
-(">Si aggiungono al momento della prenotazione. L'aperitivo al tramonto è incluso per chi prenota sul sito.</p>",
- ">Add them when you book. The sunset aperitivo is included when you book on our website.</p>",
- ">Sie werden bei der Buchung hinzugefügt. Der Aperitivo bei Sonnenuntergang ist bei Buchung über unsere Website inklusive.</p>"),
+(">Si aggiungono al momento della prenotazione. Per chi prenota sul sito c'è anche un benvenuto con prodotti locali.</p>",
+ ">Add them when you book. Book on our website and you'll also find a welcome gift of local produce.</p>",
+ ">Sie werden bei der Buchung hinzugefügt. Bei Buchung über unsere Website wartet außerdem ein Willkommensgeschenk mit regionalen Produkten auf Sie.</p>"),
 ('<h2 id="titoloRis">Alloggi per le tue date</h2>', '<h2 id="titoloRis">Apartments for your dates</h2>', '<h2 id="titoloRis">Unterkünfte für Ihre Daten</h2>'),
 ('<h2>I tuoi dati</h2>', '<h2>Your details</h2>', '<h2>Ihre Daten</h2>'),
 ('<label>Nome<input name="nome"', '<label>First name<input name="nome"', '<label>Vorname<input name="nome"'),

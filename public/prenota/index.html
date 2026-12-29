@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Prenota direttamente il tuo soggiorno a Li Guira, Stio (Cilento): miglior prezzo garantito, 10% di sconto e aperitivo al tramonto incluso.">
+<meta name="description" content="Prenota direttamente il tuo soggiorno a Li Guira, Stio (Cilento): miglior prezzo garantito, 10% di sconto e un benvenuto con prodotti locali.">
 <link rel="canonical" href="https://liguira.it/prenota/">
 <link rel="alternate" hreflang="it" href="https://liguira.it/prenota/"><link rel="alternate" hreflang="en" href="https://liguira.it/en/prenota/"><link rel="alternate" hreflang="de" href="https://liguira.it/de/prenota/">
 <title>Prenota — Agriturismo Li Guira</title>
@@ -113,7 +113,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
   <p class="lead" style="margin:-6px 0 16px;font-size:15px">Scegli le date qui sopra per vedere disponibilità e prezzo esatto.</p>
   <div class="lista" id="listaBase"></div>
   <h2>Le esperienze</h2>
-  <p class="lead" style="margin:-6px 0 16px;font-size:15px">Si aggiungono al momento della prenotazione. L'aperitivo al tramonto è incluso per chi prenota sul sito.</p>
+  <p class="lead" style="margin:-6px 0 16px;font-size:15px">Si aggiungono al momento della prenotazione. Per chi prenota sul sito c'è anche un benvenuto con prodotti locali.</p>
   <div class="espGrid" id="espBase"></div>
 </section>
 
@@ -215,7 +215,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
       bt.onclick=function(){ PRE=a.id; $('arrivo').focus(); window.scrollTo({top:0,behavior:'smooth'}) }; riga.appendChild(bt);
       $('listaBase').appendChild(scheda(a,riga));
     });
-    var FE={aperitivo:'aperitivo-prato',zainetto:'esp-zainetto',ebike:'esp-ebike',pasta:'pasta',asado:'asado-ospiti',bosco:'tenda-dentro'};
+    var FE={benvenuto:'degustazioni',aperitivo:'aperitivo-prato',zainetto:'esp-zainetto',ebike:'esp-ebike',pasta:'pasta',asado:'asado-ospiti',bosco:'tenda-dentro'};
     d.esperienze=[{id:'colazione',nome:'Colazione',tipo:'fisso',prezzo:9,unita:'persona a notte',desc:'Croissant, pane tostato, marmellate fatte in casa, frutta fresca, frutta secca e succo. Si aggiunge con una spunta.'}].concat(d.esperienze);
     FE.colazione='colazione-vassoio';
     d.esperienze.forEach(function(e){ tE(e);
@@ -267,7 +267,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
     if(!d.alloggi.some(function(a){return a.disponibile})) msg('Nessun alloggio libero per queste date. Prova altre date o scrivici su WhatsApp.');
   }
 
-  var FOTOESP={aperitivo:'aperitivo-prato',zainetto:'esp-zainetto',ebike:'esp-ebike',pasta:'pasta',asado:'asado-ospiti',bosco:'tenda-dentro'};
+  var FOTOESP={benvenuto:'degustazioni',aperitivo:'aperitivo-prato',zainetto:'esp-zainetto',ebike:'esp-ebike',pasta:'pasta',asado:'asado-ospiti',bosco:'tenda-dentro'};
   function opzioni(sel,da,a,suff1,suffN,def){sel.innerHTML='';for(var i=da;i<=a;i++){var o=document.createElement('option');o.value=i;o.textContent=i+' '+(i===1?suff1:suffN);if(i===def)o.selected=true;sel.appendChild(o)}}
   function esperienze(){
     var L=$('espLista'); L.innerHTML='';

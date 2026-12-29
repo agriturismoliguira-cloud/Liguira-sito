@@ -163,15 +163,15 @@ TR = {
 
 UI = {
  'it': dict(PAESE='', L_TUTTI='← Tutti gli alloggi', L_ALTRE='Altre foto', L_COSA='Cosa trovi', L_DIRETTA='Prenotazione diretta',
-            L_BOX="Sul sito paghi il 10% in meno che sui portali, e l'aperitivo al tramonto è incluso.", L_VERIFICA='Verifica disponibilità',
+            L_BOX="Sul sito paghi il 10% in meno che sui portali, e trovi un benvenuto con prodotti locali.", L_VERIFICA='Verifica disponibilità',
             L_WA='Scrivici su WhatsApp', L_FOTO='Foto', L_CHIUDI='Chiudi', L_PREC='Foto precedente', L_SUCC='Foto successiva', L_APRI='Apri foto',
             L_SCEGLI='Scegli questo alloggio', COLAZ='Colazione su richiesta, 9 € a persona', ORARI='Check-in dalle 15:00, check-out entro le 10:00.'),
  'en': dict(PAESE=', Italy', L_TUTTI='← All apartments', L_ALTRE='More photos', L_COSA="What you'll find", L_DIRETTA='Book direct',
-            L_BOX='On our website you pay 10% less than on booking sites, and the sunset aperitivo is included.', L_VERIFICA='Check availability',
+            L_BOX='On our website you pay 10% less than on booking sites, and a welcome gift of local produce awaits you.', L_VERIFICA='Check availability',
             L_WA='Message us on WhatsApp', L_FOTO='Photos', L_CHIUDI='Close', L_PREC='Previous photo', L_SUCC='Next photo', L_APRI='Open photo',
             L_SCEGLI='Choose this apartment', COLAZ='Breakfast on request, €9 per person', ORARI='Check-in from 3 pm, check-out by 10 am.'),
  'de': dict(PAESE=', Italien', L_TUTTI='← Alle Unterkünfte', L_ALTRE='Weitere Fotos', L_COSA='Was Sie erwartet', L_DIRETTA='Direkt buchen',
-            L_BOX='Auf unserer Website zahlen Sie 10 % weniger als auf Buchungsportalen, und der Aperitivo bei Sonnenuntergang ist inklusive.', L_VERIFICA='Verfügbarkeit prüfen',
+            L_BOX='Auf unserer Website zahlen Sie 10 % weniger als auf Buchungsportalen, und es erwartet Sie ein Willkommensgeschenk mit regionalen Produkten.', L_VERIFICA='Verfügbarkeit prüfen',
             L_WA='Per WhatsApp schreiben', L_FOTO='Fotos', L_CHIUDI='Schließen', L_PREC='Vorheriges Foto', L_SUCC='Nächstes Foto', L_APRI='Foto öffnen',
             L_SCEGLI='Diese Unterkunft wählen', COLAZ='Frühstück auf Anfrage, 9 € pro Person', ORARI='Check-in ab 15 Uhr, Check-out bis 10 Uhr.'),
 }

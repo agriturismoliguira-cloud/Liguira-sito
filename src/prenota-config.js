@@ -45,8 +45,8 @@ export const ORE_BLOCCO = 24;     // per quante ore una richiesta tiene ferme le
 //   tipo 'fisso'    → si somma al totale e all'acconto
 //   tipo 'richiesta'→ da confermare: non entra nel totale, si paga in struttura o con il link
 export const ESPERIENZE = [
-  { id: 'aperitivo', nome: 'Aperitivo al tramonto', tipo: 'incluso',
-    desc: 'Tagliere di prodotti del territorio e vino cilentano sotto la vela, una sera del soggiorno. Incluso per chi prenota sul sito.' },
+  { id: 'benvenuto', nome: 'Benvenuto con prodotti locali', tipo: 'incluso',
+    desc: 'Al vostro arrivo trovate un piccolo benvenuto con prodotti del territorio. Incluso per chi prenota sul sito.' },
   { id: 'zainetto', nome: 'Zainetto del Mugnaio', tipo: 'fisso', prezzo: 15, unita: 'persona',
     desc: 'Mappa dei sentieri dei mulini di Stio e pranzo al sacco contadino.' },
   { id: 'ebike', nome: 'E-bike', tipo: 'fisso', prezzo: 30, unita: 'bici al giorno', max: 2,
