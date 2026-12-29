@@ -47,6 +47,8 @@ export const ORE_BLOCCO = 24;     // per quante ore una richiesta tiene ferme le
 export const ESPERIENZE = [
   { id: 'benvenuto', nome: 'Benvenuto con prodotti locali', tipo: 'incluso',
     desc: 'Al vostro arrivo trovate un piccolo benvenuto con prodotti del territorio. Incluso per chi prenota sul sito.' },
+  { id: 'aperitivo', nome: 'La Marenna, aperitivo al tramonto', tipo: 'fisso', prezzo: 18, unita: 'persona',
+    desc: 'Lo spuntino dei contadini cilentani, sul prato al tramonto: tagliere di prodotti del territorio e un calice di vino paesano.' },
   { id: 'zainetto', nome: 'Zainetto del Mugnaio', tipo: 'fisso', prezzo: 15, unita: 'persona',
     desc: 'Mappa dei sentieri dei mulini di Stio e pranzo al sacco contadino.' },
   { id: 'ebike', nome: 'E-bike', tipo: 'fisso', prezzo: 30, unita: 'bici al giorno', max: 2,

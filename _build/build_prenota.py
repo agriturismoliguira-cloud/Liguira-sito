@@ -12,7 +12,7 @@ ESPT = {
  'en': {
   'colazione': ['Breakfast', 'Croissants, toast, homemade jams, fresh fruit, nuts and juice. Add it with a tick.'],
   'benvenuto': ['Welcome gift of local produce', 'When you arrive you will find a small welcome gift of local produce. Included when you book on our website.'],
-  'aperitivo': ['Sunset aperitivo', 'A board of local produce and Cilento wine under the shade sail, one evening of your stay.'],
+  'aperitivo': ['La Marenna, sunset aperitivo', 'The Cilento farmers\' snack, on the lawn at sunset: a board of local produce and a glass of village wine.'],
   'zainetto': ["The Miller's Backpack", "Map of the old mill trails of Stio and a farmhouse packed lunch."],
   'ebike': ['E-bike', 'For the trails and villages of the National Park. Half day €20, ask on site.'],
   'pasta': ['Fresh pasta class', 'Handmade pasta with local produce, and a tasting of Ostium, the olive oil from our own trees.'],
@@ -22,7 +22,7 @@ ESPT = {
  'de': {
   'colazione': ['Frühstück', 'Croissants, Toast, hausgemachte Marmeladen, frisches Obst, Nüsse und Saft. Einfach mit einem Häkchen dazubuchen.'],
   'benvenuto': ['Willkommensgeschenk mit regionalen Produkten', 'Bei Ihrer Ankunft erwartet Sie ein kleines Willkommensgeschenk mit Produkten aus der Region. Inklusive bei Buchung über unsere Website.'],
-  'aperitivo': ['Aperitivo bei Sonnenuntergang', 'Eine Platte mit regionalen Produkten und Wein aus dem Cilento unter dem Sonnensegel, an einem Abend Ihres Aufenthalts.'],
+  'aperitivo': ['La Marenna, Aperitivo bei Sonnenuntergang', 'Die Brotzeit der Bauern im Cilento, bei Sonnenuntergang auf der Wiese: eine Platte mit regionalen Produkten und ein Glas Landwein.'],
   'zainetto': ['Müller-Rucksack', 'Karte der alten Mühlenwege von Stio und ein bäuerliches Lunchpaket.'],
   'ebike': ['E-Bike', 'Für die Wege und Dörfer des Nationalparks. Halber Tag 20 €, vor Ort anfragen.'],
   'pasta': ['Pasta-Kurs', 'Handgemachte Pasta mit regionalen Zutaten und eine Verkostung von Ostium, dem Olivenöl unserer eigenen Bäume.'],
