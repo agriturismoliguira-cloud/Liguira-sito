@@ -61,12 +61,12 @@ diurne() {  # elenca in $2 le foto di giorno (a colori, non troppo scure) della 
 }
 T=$(mktemp -d); n=$(diurne /srv/ulivo/fotogrammi $T)
 if [ "$n" -lt 24 ]; then echo "Troppe poche foto di giorno ($n)"; rm -rf $T; exit 0; fi
-ffmpeg -loglevel error -y -framerate 24 -i $T/%05d.jpg -vf "scale=1920:-2,deflicker=size=5" -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -movflags +faststart $OUT/$NOME.mp4
-ffmpeg -loglevel error -y -framerate 24 -i $T/%05d.jpg -vf "crop=ih:ih,scale=1080:1080,deflicker=size=5" -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -movflags +faststart $OUT/$NOME-quadrato.mp4
+ffmpeg -loglevel error -y -framerate 24 -i $T/%05d.jpg -vf "scale=1920:-2,deflicker=size=5" -c:v libx264 -preset veryfast -crf 27 -maxrate 6M -bufsize 12M -pix_fmt yuv420p -movflags +faststart $OUT/$NOME.mp4
+ffmpeg -loglevel error -y -framerate 24 -i $T/%05d.jpg -vf "crop=ih:ih,scale=1080:1080,deflicker=size=5" -c:v libx264 -preset veryfast -crf 27 -maxrate 6M -bufsize 12M -pix_fmt yuv420p -movflags +faststart $OUT/$NOME-quadrato.mp4
 rm -rf $T
 V=$(mktemp -d); nv=$(diurne /srv/ulivo/verticali $V)
 if [ "$nv" -ge 24 ]; then
-  ffmpeg -loglevel error -y -framerate 24 -i $V/%05d.jpg -vf "scale=1080:1920,deflicker=size=5" -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -movflags +faststart $OUT/$NOME-verticale.mp4
+  ffmpeg -loglevel error -y -framerate 24 -i $V/%05d.jpg -vf "scale=1080:1920,deflicker=size=5" -c:v libx264 -preset veryfast -crf 27 -maxrate 6M -bufsize 12M -pix_fmt yuv420p -movflags +faststart $OUT/$NOME-verticale.mp4
 fi
 rm -rf $V
 if [ "${2:-}" = "" ]; then
