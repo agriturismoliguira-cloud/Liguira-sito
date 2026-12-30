@@ -94,6 +94,18 @@ function waLink(tel, testo) {
 }
 
 const idDa = testo => (/^rq:(\w+)$/m.exec(testo || '') || [])[1];
+// La cache di Cloudflare è per data center: il clic su Telegram può arrivare da un altro data center e non trovarla.
+// Per questo email e lingua si leggono anche dal testo del messaggio Telegram.
+const datiDa = testo => {
+  const t = testo || '';
+  const email = (/✉️\s*([^\s·]+@[^\s·]+)/.exec(t) || [])[1] || (/^email:([^\s]+@[^\s]+)$/m.exec(t) || [])[1];
+  const lingua = (/^🌐[^\n]*\((IT|EN|DE)\)/m.exec(t) || [])[1] || (/^lingua:(IT|EN|DE)$/m.exec(t) || [])[1] || 'IT';
+  return email ? { email, lingua } : null;
+};
+async function richiestaDa(testo) {
+  const id = idDa(testo);
+  return (id && await leggi('rq/' + id)) || datiDa(testo);
+}
 const bozzaDa = testo => { const i = (testo || '').indexOf(SEP + '\n'); return i >= 0 ? testo.slice(i + SEP.length + 1).trim() : ''; };
 
 async function inviaEmail(env, r, testo) {
@@ -108,7 +120,7 @@ async function inviaEmail(env, r, testo) {
 }
 
 export async function callbackRichiesta(env, q) {
-  const msg = q.message || {}, id = idDa(msg.text), r = id && await leggi('rq/' + id);
+  const msg = q.message || {}, id = idDa(msg.text), r = await richiestaDa(msg.text);
   const risp = t => tg(env, 'answerCallbackQuery', { callback_query_id: q.id, ...(t ? { text: t } : {}) });
   if (q.data === 'rm') {
     const out = await inviaEmail(env, r, bozzaDa(msg.text));
@@ -118,7 +130,7 @@ export async function callbackRichiesta(env, q) {
     await risp();
     const bozza = bozzaDa(msg.text);
     await tg(env, 'sendMessage', { chat_id: env.TG_CHAT_ID,
-      text: `✏️ Rispondi a questo messaggio con il testo dell'email${r && r.email ? ' per ' + r.email : ''}.\nrq:${id}\nrif:${msg.message_id}` + (bozza ? `\n\nBozza da copiare e correggere:\n${bozza}` : ''),
+      text: `✏️ Rispondi a questo messaggio con il testo dell'email${r && r.email ? ' per ' + r.email : ''}.\nrq:${id}\nrif:${msg.message_id}` + (r && r.email ? `\nemail:${r.email}\nlingua:${r.lingua || 'IT'}` : '') + (bozza ? `\n\nBozza da copiare e correggere:\n${bozza}` : ''),
       reply_markup: { force_reply: true, input_field_placeholder: 'Testo dell\'email' } });
   } else if (q.data === 'rx') {
     await risp('Scartata');
@@ -127,7 +139,7 @@ export async function callbackRichiesta(env, q) {
 }
 
 export async function rispostaRichiesta(env, m, rif) {
-  const id = idDa(rif), r = id && await leggi('rq/' + id);
+  const r = await richiestaDa(rif);
   const out = await inviaEmail(env, r, m.text);
   await tg(env, 'sendMessage', { chat_id: m.chat.id, reply_to_message_id: m.message_id, text: out.ok ? `📧 Email inviata a ${r.email}` : '⚠️ ' + out.motivo });
   const o = /^rif:(\d+)$/m.exec(rif);
