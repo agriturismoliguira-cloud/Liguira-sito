@@ -262,11 +262,12 @@ const STRUMENTI = [{
   }, required: ['arrivo', 'partenza'] },
 }];
 
-async function claude(env, modello, system, messages) {
+async function claude(env, modello, system, messages, senzaStrumenti = false) {
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: modello, max_tokens: 1000, system, tools: STRUMENTI, messages }),
+    body: JSON.stringify({ model: modello, max_tokens: 1000, system, tools: STRUMENTI, messages,
+      ...(senzaStrumenti ? { tool_choice: { type: 'none' } } : {}) }),
   });
   const d = await r.json();
   if (!r.ok) throw new Error('anthropic ' + r.status + ' ' + JSON.stringify(d.error || {}));
@@ -291,15 +292,19 @@ async function preparaBozza(env, ctx, waId, nome) {
 // Conversazione con Claude, con lo strumento di disponibilità; restituisce il testo finale.
 export async function bozzaClaude(env, ctx, system, messages) {
   let modello = env.WA_MODEL || MODELLO;
-  for (let giro = 0; giro < 4; giro++) {
+  for (let giro = 0; giro < 5; giro++) {
     let d;
-    try { d = await claude(env, modello, system, messages); }
+    try { d = await claude(env, modello, system, messages, giro === 4); }
     catch (e) {
       if (modello === RISERVA) throw e;
       console.error('wa: modello principale non disponibile, uso la riserva', String(e));
       modello = RISERVA; giro--; continue;
     }
-    if (d.stop_reason !== 'tool_use') return (d.content || []).filter(c => c.type === 'text').map(c => c.text).join('\n').trim();
+    if (d.stop_reason !== 'tool_use') {
+      const t = (d.content || []).filter(c => c.type === 'text').map(c => c.text).join('\n').trim();
+      if (!t) throw new Error('risposta vuota (' + d.stop_reason + ')');
+      return t;
+    }
     messages.push({ role: 'assistant', content: d.content });
     const risultati = [];
     for (const c of d.content) if (c.type === 'tool_use') {
@@ -314,7 +319,7 @@ export async function bozzaClaude(env, ctx, system, messages) {
     }
     messages.push({ role: 'user', content: risultati });
   }
-  return '';
+  throw new Error('troppi controlli di disponibilità');
 }
 
 // ---------- Telegram ----------

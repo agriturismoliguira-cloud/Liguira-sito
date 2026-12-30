@@ -62,9 +62,9 @@ function riassunto(r) {
 }
 
 async function elabora(env, ctx, id, r) {
-  let bozza = '';
+  let bozza = '', errore = '';
   try { bozza = await bozzaClaude(env, ctx, ISTRUZIONI(r.lingua), [{ role: 'user', content: 'Richiesta arrivata dal sito:\n' + riassunto(r) }]); }
-  catch (e) { console.error('richiesta: bozza', String(e)); }
+  catch (e) { errore = String(e && e.message || e).slice(0, 300); console.error('richiesta: bozza', errore); }
   if (!env.TG_TOKEN || !env.TG_CHAT_ID) return;
 
   const notti = r.arrivo && r.partenza ? Math.round((Date.parse(r.partenza) - Date.parse(r.arrivo)) / 864e5) : '';
@@ -81,7 +81,7 @@ async function elabora(env, ctx, id, r) {
   const wa = waLink(r.telefono, bozza);
   if (wa) tastiera[0].push({ text: '💬 WhatsApp', url: wa });
   tastiera.push([{ text: bozza ? '✏️ Modifica' : '✏️ Scrivo io', callback_data: 're' }, { text: '🗑 Scarta', callback_data: 'rx' }]);
-  const testo = (testa + '\n\n' + (bozza ? SEP + '\n' + bozza : 'Non sono riuscito a preparare una bozza: tocca "Scrivo io".')).slice(0, 4000);
+  const testo = (testa + '\n\n' + (bozza ? SEP + '\n' + bozza : 'Non sono riuscito a preparare una bozza: tocca "Scrivo io".' + (errore ? '\n(motivo: ' + errore + ')' : ''))).slice(0, 4000);
   await tg(env, 'sendMessage', { chat_id: env.TG_CHAT_ID, text: testo, reply_markup: { inline_keyboard: tastiera }, link_preview_options: { is_disabled: true } });
 }
 
