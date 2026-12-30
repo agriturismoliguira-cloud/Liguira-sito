@@ -148,6 +148,7 @@ async function richiesta(request, env, ctx) {
     arrivo: s('arrivo'), partenza: s('partenza'), notti: String(notti), ospiti: String(ospiti),
     totale: String(totale), acconto: String(Math.round(totale * ACCONTO)), colazione: String(colazione), cancGiorni: String(cancGiorni),
     esperienze: ex.testo, extraFissi: String(ex.fissi), extraRichiesta: String(ex.richiesta),
+    servizi: JSON.stringify((colazione ? [{ s: 'Colazione', q: ospiti * notti, p: COLAZIONE, t: 'fisso' }] : []).concat(ex.lista)),
     nome: s('nome'), cognome: s('cognome'), email: s('email'), telefono: s('telefono'), note: s('note'), novita: s('novita') ? 'sì' : '', lingua, pagamento: metodo, pagaOra: (metodo === 'paypal' && env.PAYPAL_SECRET) || (metodo === 'carta' && env.STRIPE_SECRET) ? 'si' : 'no',
     auto: auto ? 'si' : 'no',
   });
@@ -177,8 +178,11 @@ async function richiesta(request, env, ctx) {
 }
 
 // Esperienze scelte → importo che entra nel totale (fisse) e stima di quelle da confermare.
+// Nomi come nella scheda "Listino" del foglio Servizi ed Esperienze Li Guira.
+const LISTINO = { aperitivo: 'La Marenna (aperitivo al tramonto)', zainetto: 'Zainetto del Mugnaio', ebike: 'E-bike (giornata)',
+  pasta: 'Corso di pasta fresca', asado: 'Asado cilentano', bosco: 'Aperitivo in tenda' };
 function calcolaEsperienze(sel, ospiti, notti) {
-  const righe = [], out = { fissi: 0, richiesta: 0, testo: '' };
+  const righe = [], out = { fissi: 0, richiesta: 0, testo: '', lista: [] };
   const n = (v, max) => Math.max(0, Math.min(max, parseInt(v, 10) || 0));
   sel = sel && typeof sel === 'object' ? sel : {};
   for (const e of ESPERIENZE) {
@@ -189,6 +193,7 @@ function calcolaEsperienze(sel, ospiti, notti) {
     else { q = n(s.persone, ospiti); txt = `${q} ${q === 1 ? 'persona' : 'persone'}`; if (e.min && q < e.min) q = 0; }
     if (!q) continue;
     const imp = q * e.prezzo;
+    out.lista.push({ s: LISTINO[e.id] || e.nome, q, p: e.prezzo, t: e.tipo });
     if (e.tipo === 'fisso') { out.fissi += imp; righe.push(`${e.nome}: ${txt}, ${imp} €`); }
     else { out.richiesta += imp; righe.push(`${e.nome}: ${txt}, ${imp} € (da confermare, non incluso)`); }
   }

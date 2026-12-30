@@ -82,6 +82,7 @@ function doPost(e) {
     const nomeMetodo = paypal ? 'PayPal' : carta ? 'Carta (Stripe)' : auto ? 'Carta (link)' : bonifico ? 'Bonifico' : 'Revolut';
     set('Pagamento', nomeMetodo);
     sh.appendRow(riga);
+    try { registraServizi(id, p); } catch (err) { console.error('registraServizi: ' + err); }
     sh.getRange(sh.getLastRow(), C['Arrivo'], 1, 2).setNumberFormat('@').setValues([[p.arrivo, p.partenza]]);
     registraOspite({ nome: p.nome, cognome: p.cognome, telefono: p.telefono, email: p.email, lingua: p.lingua, alloggio: p.nomeAlloggio,
                      soggiorno: it(p.arrivo) + '→' + it(p.partenza), provenienza: 'sito', novita: p.novita, fonte: 'Prenotazione ' + id });
@@ -155,6 +156,7 @@ function pagato(p) {
     }
     sh.getRange(r.n, C['Stato']).setValue('confermata');
     sh.getRange(r.n, C['Blocco fino al']).setValue('');
+    statoServizi(r.id, 'prenotato');
     sh.getRange(r.n, C['Link pagamento']).setValue(p.riferimento + ' · ' + p.importo + ' €');
     sh.getRange(r.n, C['Pagamento']).setValue(p.metodo || 'PayPal');
     mailOspite(r.email, r.lingua, 'confermata', r);
@@ -221,9 +223,10 @@ function conferma(r) {
   const sh = foglio();
   sh.getRange(r.n, C['Stato']).setValue('confermata');
   sh.getRange(r.n, C['Blocco fino al']).setValue('');
+  statoServizi(r.id, 'prenotato');
   mailOspite(r.email, r.lingua, 'confermata', r);
 }
-function annulla(r) { foglio().getRange(r.n, C['Stato']).setValue('annullata'); }
+function annulla(r) { foglio().getRange(r.n, C['Stato']).setValue('annullata'); statoServizi(r.id, 'annullato'); }
 
 // Colonna "Azione": scegli dal menu a tendina (funziona anche dall'app Fogli sul telefono).
 function onEditAzione(e) {
@@ -675,4 +678,33 @@ function emailOspite(p) {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.to || '') || !p.body) return out({ ok: false, errore: 'dati mancanti' });
   invia({ to: p.to, subject: p.subject || 'Agriturismo Li Guira', body: p.body, name: 'Agriturismo Li Guira', replyTo: MITTENTE, bcc: DESTINATARIO });
   return out({ ok: true });
+}
+
+// ---------- Servizi ed esperienze: registro nel foglio "Servizi ed Esperienze Li Guira" ----------
+// Le esperienze e la colazione scelte sul sito diventano righe del Registro: "in attesa" finché l'acconto non è pagato,
+// poi "prenotato" (o "da confermare" per quelle su richiesta); "annullato" se la prenotazione viene annullata.
+const SERVIZI_ID = '1sTm6yelQWmGtDROkOcbMbZ-6plOZd2dwxCXbmklEpvQ';
+function registro() { return SpreadsheetApp.openById(SERVIZI_ID).getSheetByName('Registro'); }
+function registraServizi(id, p) {
+  let lista = []; try { lista = JSON.parse(p.servizi || '[]'); } catch (e) {}
+  if (!lista.length) return;
+  const sh = registro(), d = sh.getRange('D2:D').getValues();
+  let r = d.findIndex(x => x[0] === ''); r = (r < 0 ? d.length : r) + 2;
+  const quando = new Date(p.arrivo + 'T12:00:00'), ospite = (p.nome + ' ' + p.cognome).trim();
+  lista.forEach((x, i) => {
+    const richiesta = x.t === 'richiesta';
+    sh.getRange(r + i, 1, 1, 6).setValues([[quando, ospite, p.nomeAlloggio, x.s, +x.q, +x.p]]);
+    sh.getRange(r + i, 11, 1, 6).setValues([['sito', richiesta ? 'da confermare' : 'in attesa', 'da pagare', 'da emettere', id,
+      richiesta ? 'Su richiesta: da confermare con l\'ospite (non nel totale del soggiorno)' : 'Nel totale del soggiorno: si salda con il soggiorno']]);
+  });
+}
+function statoServizi(id, nuovo) {
+  try {
+    const sh = registro(), n = sh.getLastRow(); if (n < 2) return;
+    const v = sh.getRange(2, 12, n - 1, 4).getValues(); // L Stato … O ID prenotazione
+    v.forEach((x, i) => {
+      if (x[3] !== id) return;
+      if (nuovo === 'annullato' || x[0] === 'in attesa') sh.getRange(i + 2, 12).setValue(nuovo);
+    });
+  } catch (err) { console.error('statoServizi: ' + err); }
 }
