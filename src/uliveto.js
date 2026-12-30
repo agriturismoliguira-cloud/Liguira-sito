@@ -47,6 +47,13 @@ async function mandaTimelapse(env) {
     caption: `🌿 L'uliveto dal ${fmt(da)} al ${fmt(new Date(giorno))}.\nVersione quadrata per i social: ${BASE}timelapse/${giorno}-quadrato.mp4`,
     supports_streaming: true,
   });
+  // versione verticale per Reel e Storie (se c'è): arriva come video a parte, da salvare e pubblicare
+  const v = await fetch(`${BASE}timelapse/${giorno}-verticale.mp4`, { method: 'HEAD' }).catch(() => null);
+  if (v && v.ok) await tg(env, 'sendVideo', {
+    video: `${BASE}timelapse/${giorno}-verticale.mp4`,
+    caption: '📱 Versione verticale per Reel e Storie',
+    supports_streaming: true,
+  });
 }
 
 export async function scheduledUliveto(event, env) {
