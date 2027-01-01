@@ -17,7 +17,7 @@ const CANONICAL = 'liguira.it';
 
 // Percorsi serviti dal nuovo sito.
 const NEW_EXACT = new Set(['/', '/robots.txt', '/sitemap.xml', '/index.html', '/adotta', '/en', '/en/', '/en/index.html', '/de', '/de/', '/de/index.html']);
-const NEW_PREFIX = ['/privacy/', '/en/privacy/', '/de/privacy/', '/img/', '/video/', '/pdf/', '/ulivo/', '/adotta/', '/prenota/', '/alloggi/', '/en/prenota/', '/en/alloggi/', '/de/prenota/', '/de/alloggi/'];
+const NEW_PREFIX = ['/privacy/', '/en/privacy/', '/de/privacy/', '/img/', '/video/', '/pdf/', '/ulivo/', '/adotta/', '/prenota/', '/alloggi/', '/en/prenota/', '/en/alloggi/', '/de/prenota/', '/de/alloggi/', '/trekking/', '/en/hiking/', '/de/wandern/'];
 
 // Vecchie pagine del sito WordPress → sezioni del nuovo sito.
 const REDIRECTS = {

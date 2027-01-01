@@ -51,4 +51,10 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/alloggi/quercia/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/alloggi/quercia/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/alloggi/quercia/"/></url>
   <url><loc>https://liguira.it/de/alloggi/quercia/</loc><lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/alloggi/quercia/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/alloggi/quercia/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/alloggi/quercia/"/></url>
+  <url><loc>https://liguira.it/trekking/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/trekking/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/hiking/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/wandern/"/></url>
+  <url><loc>https://liguira.it/en/hiking/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/trekking/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/hiking/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/wandern/"/></url>
+  <url><loc>https://liguira.it/de/wandern/</loc><lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://liguira.it/trekking/"/><xhtml:link rel="alternate" hreflang="en" href="https://liguira.it/en/hiking/"/><xhtml:link rel="alternate" hreflang="de" href="https://liguira.it/de/wandern/"/></url>
 </urlset>

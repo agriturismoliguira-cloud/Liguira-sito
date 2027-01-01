@@ -192,6 +192,7 @@ T = [
 ('Per la strada, lo Zainetto del Mugnaio: prodotti locali per una sosta nel bosco. Chiedetelo al check-in.',
  "For the walk, the Miller's Backpack: local food for a break in the woods. Ask for it at check-in.",
  'Für unterwegs gibt es den Müller-Rucksack: regionale Produkte für eine Rast im Wald. Fragen Sie beim Check-in danach.'),
+('<a href="/trekking/">Tutti i sentieri e i trekking nei dintorni →</a>', '<a href="/en/hiking/">All trails and day hikes nearby →</a>', '<a href="/de/wandern/">Alle Wanderwege und Touren in der Umgebung →</a>'),
 ('<h3 class="col-h">In auto, nei dintorni</h3>', '<h3 class="col-h">A short drive away</h3>', '<h3 class="col-h">Mit dem Auto in der Umgebung</h3>'),
 ('<p>Kayak e trekking tra le gole. E i fusilli fatti a mano.</p>', '<p>Kayaking and hiking through the gorges. And handmade fusilli.</p>', '<p>Kajak und Wandern in der Schlucht. Und handgemachte Fusilli.</p>'),
 ('<p>Il borgo abbandonato, museo a cielo aperto.</p>', '<p>The abandoned village, an open-air museum.</p>', '<p>Das verlassene Dorf, ein Freilichtmuseum.</p>'),
