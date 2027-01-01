@@ -47,7 +47,18 @@ const REDIRECTS = {
   '/de/cilento-nationalpark/': '/de/#dintorni',
   '/de/gaestebewertungen/': '/de/#ospiti',
   '/de/kontact-anreise/': '/de/#contatti',
+  // Altri vecchi indirizzi segnalati come 404 da Search Console (gen 2027).
+  '/it/': '/',
+  '/appartamenti/': '/#alloggi',
+  '/de/unterkuenfte/': '/de/#alloggi',
+  '/home-2/sportenatura/': '/#esperienze',
+  '/home-2/recensioni/': '/#ospiti',
+  '/lagriturismo-e-online/': '/',
+  '/blog/': '/',
 };
+
+// Vecchie schede delle camere WordPress (/rooms/il-fienile/…) → scheda dell'alloggio nel nuovo sito.
+const ALLOGGI = ['casale', 'fienile', 'gardenia', 'nido', 'quercia', 'ulivo'];
 
 // Parametri che non riguardano WordPress (campagne, social): la home resta quella nuova.
 const TRACKING = /^(utm_\w+|fbclid|gclid|msclkid|ref|lang)$/;
@@ -100,6 +111,16 @@ export default {
 
     const key = path.endsWith('/') ? path : path + '/';
     if (REDIRECTS[key]) return Response.redirect('https://' + CANONICAL + REDIRECTS[key], 301);
+
+    const room = path.match(/^\/(?:(en|de)\/)?rooms\/([^/]+)/i);
+    if (room) {
+      const a = ALLOGGI.find(n => room[2].toLowerCase().includes(n));
+      const pre = room[1] ? '/' + room[1].toLowerCase() : '';
+      return Response.redirect('https://' + CANONICAL + pre + (a ? '/alloggi/' + a + '/' : '/#alloggi'), 301);
+    }
+
+    // Vecchi articoli del blog WordPress (/2025/03/25/…) → home.
+    if (/^\/20\d\d\//.test(path)) return Response.redirect('https://' + CANONICAL + '/', 301);
 
     // /prenota, /en/prenota, /alloggi… senza slash finale → stessa pagina con lo slash (altrimenti finirebbero a WordPress).
     if (NEW_PREFIX.includes(path + '/')) return Response.redirect('https://' + CANONICAL + path + '/' + url.search, 301);
